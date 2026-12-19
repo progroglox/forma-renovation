@@ -738,6 +738,9 @@
           set('sofa',71+nudge,-19,90,269,401);set('tvConsole',-3.5-nudge,-50,-90,103.5,432);
           set('coffeeTable',-50,-82,-90,270,467);set('rug',-12,-35,90,268,411);tableCenter();
         }
+        if(cycle===1){
+          if([0,1,4,7].includes(family))tableCenter();else tableRight();
+        }
         const originalChair=svg.querySelector('[data-object="diningChair"][data-chair-index="1"]');
         if(originalChair)originalChair.setAttribute('transform',transforms.diningChair);
         const secondChair=svg.querySelector('[data-object="diningChair"][data-chair-index="2"]');
