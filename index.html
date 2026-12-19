@@ -369,8 +369,7 @@
               <path class="door furniture" data-object="entranceDoor" tabindex="0" role="button" aria-label="Входная дверь" d="M186 133A67 67 0 0 1 253 66"/>
               <path d="M186 133L253 66" fill="none" stroke="#d7e3da" stroke-width="1.5" opacity=".65"/>
               <!-- Internal doors -->
-              <path d="M178 171L126 171" fill="none" stroke="#c7d7cc" stroke-width="3"/>
-              <path class="door furniture" data-object="hallDoor" tabindex="0" role="button" aria-label="Дверь из прихожей" d="M126 171A52 52 0 0 1 178 223"/>
+
               <path d="M219 239L219 187" fill="none" stroke="#c7d7cc" stroke-width="3"/>
               <path class="door furniture" data-object="bathroomDoor" tabindex="0" role="button" aria-label="Дверь ванной" d="M219 187A52 52 0 0 1 271 239"/>
               <!-- Balcony window / door opening -->
@@ -457,6 +456,10 @@
                 <circle cx="67" cy="302" r="5.5" fill="none" stroke="#d5ddd7" stroke-width="1.5"/><circle cx="80" cy="314" r="5.5" fill="none" stroke="#d5ddd7" stroke-width="1.5"/>
                 <circle cx="67" cy="302" r="2.2" fill="#aab7af"/><circle cx="80" cy="314" r="2.2" fill="#aab7af"/>
                 <rect x="51" y="287" width="44" height="42" rx="5" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="rangeHood" tabindex="0" role="button" aria-label="Кухонная вытяжка">
+                <path d="M58 286H88L85 290H61Z" fill="#77857c" stroke="#4d6156" stroke-width="1"/>
+                <rect x="54" y="283" width="38" height="11" rx="3" class="selection-line"/>
               </g>
               <g class="furniture" data-object="fridge" tabindex="0" role="button" aria-label="Холодильник">
                 <rect x="48" y="196" width="48" height="48" rx="4" fill="url(#woodGradient)" stroke="#6e7c70" stroke-width="2"/>
@@ -646,6 +649,26 @@
         {id:18,name:'Тёмный премиум',sub:'Шоколад · антрацит · бронза',description:'Шоколадные оттенки, тёмные фасады, мягкая обивка и бронзовые детали. Световые сценарии сохраняют уют.',features:['тёмный шпон','бронза','графитовый камень'],accent:'#b28c65',floorA:'#654d3e',floorB:'#352b27',cabinet:'#443832',sofa:'#56504d',rug:'#81766d',tile:'#5f625e',metal:'#9c7958',mood:'Камерная, глубокая и премиальная.'},
         {id:19,name:'Биофильный',sub:'Шалфей · натуральный дуб · зелень',description:'Мягкие зелёные оттенки, органичные формы, натуральные поверхности и живые растения.',features:['шалфейные фасады','натуральный дуб','растительные акценты'],accent:'#83a87a',floorA:'#b4a17e',floorB:'#887757',cabinet:'#c8c9ae',sofa:'#87947b',rug:'#d2cbb1',tile:'#c3c6b7',metal:'#788675',mood:'Спокойная, зелёная и естественная.'},
         {id:20,name:'Пудровый минимализм',sub:'Пудра · молочный · светлый ясень',description:'Светлая палитра с пудровыми акцентами, светлым деревом, лаконичными фасадами и мягким текстилем.',features:['светлый ясень','пудровые акценты','молочная керамика'],accent:'#c88f91',floorA:'#c9bba8',floorB:'#a99b89',cabinet:'#e9ddd7',sofa:'#bca5a1',rug:'#e1d4ce',tile:'#d8d1cc',metal:'#9a8b86',mood:'Мягкая, воздушная и деликатная.'}
+        {id:21,name:'Тихая архитектура',sub:'Натуральный дуб · известковый тон',description:'Спокойная архитектурная база: светлый дуб, тёплая минеральная стена и мягкая мебель без визуального шума.',features:['натуральный дуб','минеральная краска','шерстяной текстиль'],accent:'#8baf9c',floorA:'#c7b99d',floorB:'#a28d70',cabinet:'#ded4c1',sofa:'#9ca79c',rug:'#d9d0bf',tile:'#d2d0c6',metal:'#87978f',wallFinish:'#e7dfd1',wallTexture:'paint',mood:'Тихая, натуральная и собранная.'},
+        {id:22,name:'Лаймвош',sub:'Декоративная штукатурка · тёплая известь',description:'Матовая известковая поверхность с мягкими облачными переходами, натуральный дуб и спокойный лен. Штукатурка даёт стенам тактильную глубину без активного рисунка.',features:['известковая штукатурка','светлый дуб','лен и хлопок'],accent:'#b69b76',floorA:'#c4b391',floorB:'#9e896d',cabinet:'#d8cbb5',sofa:'#9b998b',rug:'#d9cdb9',tile:'#c9c4b7',metal:'#8c806f',wallFinish:'#d9cfbd',wallTexture:'limewash',mood:'Мягкая, естественная и очень тактильная.'},
+        {id:23,name:'Венецианская классика',sub:'Декоративная штукатурка · перламутровый камень',description:'Сдержанная венецианская штукатурка с тонкими минеральными переливами, молочные фасады, орех и сатиновая латунь. Эффект камня деликатный, не зеркальный.',features:['венецианская штукатурка','молочные фасады','сатиновая латунь'],accent:'#b89a72',floorA:'#c7b89d',floorB:'#9c876b',cabinet:'#e6ded0',sofa:'#a9a092',rug:'#ded5c5',tile:'#d4cec3',metal:'#a58c64',wallFinish:'#e4dbcb',wallTexture:'venetian',mood:'Элегантная, светлая и благородная.'},
+        {id:24,name:'Контемпорари грейдж',sub:'Грейдж · орех · чёрная графика',description:'Современный нейтральный интерьер с тёплым серо-бежевым фоном, ореховыми деталями и лаконичной чёрной фурнитурой.',features:['грейджевые стены','шпон ореха','чёрная фурнитура'],accent:'#8eaa9f',floorA:'#b5a58e',floorB:'#88745f',cabinet:'#c9c4b9',sofa:'#858a84',rug:'#cfc8ba',tile:'#bcbdb7',metal:'#515b56',wallFinish:'#d7d2c8',wallTexture:'paint',mood:'Современная, сдержанная и уютная.'},
+        {id:25,name:'Парижская квартира',sub:'Сливочный · дуб · состаренная латунь',description:'Лёгкая парижская эстетика без перегруженного декора: тонкие профили, тёплое дерево, молочные поверхности и несколько винтажных акцентов.',features:['сливочные стены','рамочные фасады','состаренная латунь'],accent:'#b89a71',floorA:'#c8b99c',floorB:'#9f8c70',cabinet:'#e8dfd0',sofa:'#b2a89a',rug:'#e0d7c8',tile:'#d6d0c6',metal:'#a68a62',wallFinish:'#e8e1d5',wallTexture:'paint',mood:'Лёгкая, камерная и чуть винтажная.'},
+        {id:26,name:'Японский модерн',sub:'Дымчатый ясень · графит · беж',description:'Более графичный японский минимализм: невысокие формы, спокойный текстиль, дымчатое дерево и точечные тёмные акценты.',features:['дымчатый ясень','низкие формы','натуральный текстиль'],accent:'#879b8e',floorA:'#9d907b',floorB:'#6e6253',cabinet:'#b5aa98',sofa:'#747d74',rug:'#bdb5a5',tile:'#aaa99f',metal:'#5b625d',wallFinish:'#d3cbbc',wallTexture:'paint',mood:'Уравновешенная, минималистичная и тёплая.'},
+        {id:27,name:'Травертин и дуб',sub:'Песочный камень · натуральный шпон',description:'Сочетание травертиновой фактуры, светлого дуба и мягких песочных тканей. Камень становится главным акцентом, сохраняя светлую атмосферу.',features:['травертин','светлый дуб','песочный текстиль'],accent:'#b69a77',floorA:'#c5b293',floorB:'#9d876b',cabinet:'#d8ccb8',sofa:'#a79d8d',rug:'#ded2be',tile:'#d0c8b9',metal:'#8d806e',wallFinish:'#e0d6c6',wallTexture:'plaster',mood:'Тёплая, природная и фактурная.'},
+        {id:28,name:'Песочный минимализм',sub:'Монохромный песок · мягкий дуб',description:'Почти монохромная песочная палитра, простые формы, тёплый пол и текстиль с выраженной тканевой фактурой.',features:['песочная палитра','матовые фасады','фактурный текстиль'],accent:'#c09b71',floorA:'#c8b99e',floorB:'#a18e73',cabinet:'#ddd2bf',sofa:'#aaa08f',rug:'#e0d5c3',tile:'#d4ccbe',metal:'#97846b',wallFinish:'#e4d9c8',wallTexture:'paint',mood:'Мягкая, светлая и спокойная.'},
+        {id:29,name:'Глубокая олива',sub:'Олива · орех · тёплый камень',description:'Насыщенные оливковые фасады, тёмный орех и каменная плитка. Светлый потолок и локальное освещение сохраняют ощущение воздуха.',features:['оливковые фасады','тёмный орех','камень'],accent:'#92a477',floorA:'#a88d6d',floorB:'#72583f',cabinet:'#69745e',sofa:'#77816d',rug:'#b8ae98',tile:'#b6b3a5',metal:'#6c765e',wallFinish:'#d8d2c3',wallTexture:'paint',mood:'Глубокая, природная и благородная.'},
+        {id:30,name:'Скандинавский графит',sub:'Белый дуб · графит · серый текстиль',description:'Светлая скандинавская база с графитовыми фасадами и более выразительным серым текстилем. Контраст остаётся аккуратным.',features:['выбеленный дуб','графитовые акценты','серый текстиль'],accent:'#8fa99d',floorA:'#c9c5b7',floorB:'#9b978a',cabinet:'#d9d9d2',sofa:'#747e79',rug:'#c8c9c2',tile:'#c4c7c3',metal:'#59645f',wallFinish:'#e5e5df',wallTexture:'paint',mood:'Свежая, графичная и функциональная.'},
+        {id:31,name:'Карамельный модерн',sub:'Карамель · сливки · орех',description:'Тёплая карамельная палитра, гладкие фасады, ореховые детали и мягкая обивка. Подходит для цельного уютного пространства.',features:['карамельные тона','орех','мягкие округлые формы'],accent:'#cf9869',floorA:'#bd9c78',floorB:'#8d6a4e',cabinet:'#dfc6a9',sofa:'#a9876f',rug:'#dfcbb4',tile:'#cfc2b0',metal:'#92775d',wallFinish:'#e4d1bb',wallTexture:'paint',mood:'Тёплая, домашняя и современная.'},
+        {id:32,name:'Терракотовая штукатурка',sub:'Декоративная глиняная фактура · дуб',description:'Акцентная стена с мягкой глиняной штукатуркой, тёплый дуб, молочные фасады и натуральный текстиль. Фактура матовая, с ручными переходами тона.',features:['глиняная штукатурка','терракотовый акцент','натуральный дуб'],accent:'#c77e60',floorA:'#b99572',floorB:'#876349',cabinet:'#e0d1bf',sofa:'#92796a',rug:'#d9c4ad',tile:'#cbbeb0',metal:'#806b5c',wallFinish:'#c88d72',wallTexture:'clay',mood:'Тёплая, выразительная и тактильная.'},
+        {id:33,name:'Пудровая неоклассика',sub:'Пудровый беж · молдинг · латунь',description:'Нежная неоклассика с тонкими рамками фасадов, светлым деревом и припылёнными розово-бежевыми акцентами.',features:['тонкие молдинги','пудровый текстиль','латунная фурнитура'],accent:'#c9979b',floorA:'#c8b8a7',floorB:'#9f8d7f',cabinet:'#e7dcd5',sofa:'#b9a2a0',rug:'#e0d4ce',tile:'#d6cfca',metal:'#a18a80',wallFinish:'#e7ddd7',wallTexture:'paint',mood:'Деликатная, светлая и элегантная.'},
+        {id:34,name:'Холодный минимализм',sub:'Серый камень · белый матовый · хром',description:'Сдержанный прохладный интерьер с серым камнем, белыми фасадами и хромированной фурнитурой. Вечером его смягчает тёплый свет.',features:['серый керамогранит','белые фасады','хром'],accent:'#91aaa5',floorA:'#a8aaa5',floorB:'#7c817d',cabinet:'#e2e4e1',sofa:'#8a9490',rug:'#c7cbc7',tile:'#b9bfbd',metal:'#8d9996',wallFinish:'#e5e7e4',wallTexture:'paint',mood:'Чистая, прохладная и лаконичная.'},
+        {id:35,name:'Орех и латунь',sub:'Насыщенный орех · молочный камень',description:'Более выразительный древесный интерьер с ореховым шпоном, светлым камнем и тонкой латунной фурнитурой.',features:['ореховый шпон','светлый камень','латунь'],accent:'#c3a16d',floorA:'#876448',floorB:'#553d2d',cabinet:'#7c604b',sofa:'#77776e',rug:'#b8aa96',tile:'#b8b2a7',metal:'#b4955e',wallFinish:'#ddd4c6',wallTexture:'paint',mood:'Насыщенная, тёплая и статусная.'},
+        {id:36,name:'Средиземноморский известняк',sub:'Минеральная фактура · светлый дуб',description:'Светлая известковая стена с тонким рельефом, песочный камень, выбеленное дерево и керамика ручной фактуры.',features:['минеральная штукатурка','известняк','выбеленный дуб'],accent:'#c58b67',floorA:'#c8b18e',floorB:'#a18768',cabinet:'#e5d8c4',sofa:'#a69a87',rug:'#dfd1bc',tile:'#d4c9b8',metal:'#98826b',wallFinish:'#e1d4c1',wallTexture:'limewash',mood:'Солнечная, натуральная и расслабленная.'},
+        {id:37,name:'Мягкая роскошь 2.0',sub:'Шампань · дымчатый дуб · бронза',description:'Премиальная нейтральная база с дымчатым дубом, шампань-камнем и бронзовыми акцентами без избыточного блеска.',features:['камень оттенка шампань','дымчатый дуб','бронза'],accent:'#c2a27d',floorA:'#b8a58d',floorB:'#85715c',cabinet:'#d8cbb8',sofa:'#9d9186',rug:'#d6c9b8',tile:'#c9c3b9',metal:'#9d8061',wallFinish:'#e1d7c9',wallTexture:'paint',mood:'Спокойная, премиальная и камерная.'},
+        {id:38,name:'Пыльный синий',sub:'Сине-серый · ясень · молочный',description:'Припылённый сине-серый цвет фасадов и текстиля сочетается с натуральным ясенем и тёплой светлой стеной.',features:['пыльно-синие акценты','натуральный ясень','молочная керамика'],accent:'#789eaa',floorA:'#c4baa7',floorB:'#9a8f7e',cabinet:'#c3d0ce',sofa:'#84999b',rug:'#d7d5cd',tile:'#c9d0cf',metal:'#75898c',wallFinish:'#e1e3df',wallTexture:'paint',mood:'Свежая, спокойная и немного морская.'},
+        {id:39,name:'Тёплый бетон',sub:'Микроцемент · дуб · чёрный металл',description:'Микроцементная фактура, тёплый дуб и лаконичные тёмные детали. Более мягкая и жилая версия индустриального интерьера.',features:['микроцемент','тёплый дуб','чёрная фурнитура'],accent:'#a18d7a',floorA:'#a99b87',floorB:'#766a5c',cabinet:'#b9b1a4',sofa:'#777a75',rug:'#c6bdb0',tile:'#aeb0aa',metal:'#4c5550',wallFinish:'#c7c2b9',wallTexture:'microcement',mood:'Фактурная, современная и спокойная.'},
+        {id:40,name:'Тёмный орех',sub:'Орех · антрацит · тёплая бронза',description:'Глубокий ореховый шпон, антрацитовые акценты и тёплый направленный свет. Тёмные поверхности сбалансированы спокойными стенами и потолком.',features:['тёмный орех','антрацит','бронза'],accent:'#b28c65',floorA:'#6e4c35',floorB:'#38291f',cabinet:'#514135',sofa:'#5d625c',rug:'#837a6e',tile:'#666964',metal:'#987451',wallFinish:'#d1c6b7',wallTexture:'paint',mood:'Глубокая, камерная и выразительная.'},
       ];
 
       const objects = {
@@ -658,6 +681,7 @@
         kitchen:{name:'Кухонный гарнитур',category:'Кухня-ниша · мебель',w:'240 см',d:'60 см',h:'90 см',clearance:'90–100 см перед фасадами',material:'МДФ / ЛДСП, столешница 38 мм',description:'Компактный линейный гарнитур с рабочей поверхностью, местами хранения и встроенной техникой. Состав модулей можно адаптировать под выводы коммуникаций.',icon:'kitchen'},
         kitchenSink:{name:'Мойка кухонная',category:'Кухня-ниша · сантехника',w:'50 см',d:'40 см',h:'20 см',clearance:'Рабочая зона от 40 см рядом',material:'Нержавеющая сталь или композит',description:'Одна чаша с компактным смесителем. Положение привязано к существующей зоне кухонной мойки на плане.',icon:'sink'},
         cooktop:{name:'Варочная панель',category:'Кухня-ниша · техника',w:'60 см',d:'52 см',h:'5 см',clearance:'Не менее 30 см до боковой стены',material:'Закалённое стекло / стеклокерамика',description:'Двух- или четырёхконфорочная панель подбирается по фактической ширине модуля и доступной электрической мощности.',icon:'cooktop'},
+        rangeHood:{name:'Кухонная вытяжка',category:'Кухня-ниша · техника',w:'60 см',d:'35 см',h:'20 см',clearance:'Высоту монтажа сверить с паспортом вытяжки и варочной панели',material:'Матовый металл, алюминиевый фильтр',description:'Компактная вытяжка расположена непосредственно над варочной панелью по исходной схеме кухни. Высоту монтажа и диаметр воздуховода необходимо сверить с выбранной моделью.',icon:'rangeHood'},
         fridge:{name:'Холодильник',category:'Кухня-ниша · техника',w:'60 см',d:'65 см',h:'185 см',clearance:'5–8 см для вентиляции',material:'Металл, эмалированное покрытие',description:'Отдельностоящий или встраиваемый холодильник стандартной ширины. Нужно учесть открывание двери и вентиляционные зазоры.',icon:'fridge'},
         airConditioner:{name:'Настенный кондиционер',category:'Климат · техника',w:'90 см',d:'22 см',h:'29 см',clearance:'Не перекрывать забор и выброс воздуха; оставить место для сервиса',material:'Матовый корпус, алюминиевые жалюзи, скрытая дренажная трасса',description:'Инверторный настенный кондиционер в жилой зоне. Положение внутреннего блока выбрано так, чтобы поток воздуха не дул прямо на спальное место. Точное место требует проверки трассы, дренажа и требований производителя.',icon:'airConditioner'},
         rug:{name:'Ковёр',category:'Гостиная · текстиль',w:'190 см',d:'130 см',h:'1 см',clearance:'Не перекрывать проход',material:'Шерсть / полиэстер, плотный ворс',description:'Ковёр визуально собирает зону отдыха и смягчает акустику. Подбирается в палитре выбранного ремонта.',icon:'rug'},
@@ -678,7 +702,6 @@
         outletFridge:{name:'Розетка холодильника',category:'Электрика · техника',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'За соседним модулем или сбоку, доступ для обслуживания',material:'Заземлённая розетка 16 А',description:'Отдельная точка питания холодильника. Следует оставить доступ к вилке и не зажимать розетку корпусом прибора.',icon:'outlet'},
         outletWasher:{name:'Розетка стиральной машины',category:'Электрика · ванная',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'Вне запрещённых зон, высоту согласовать с электриком',material:'Влагозащищённая розетка с УЗО/дифзащитой',description:'Питание стиральной машины предусмотрено с защитным отключением. Розетка должна находиться вне зон, где её положение запрещено правилами для ванной; окончательное место согласовать с электриком.',icon:'outlet'},
         entranceDoor:{name:'Входная дверь',category:'Двери · входная группа',w:'90 см',d:'5 см',h:'210 см',clearance:'Проверить дугу открывания и свободный проход',material:'Металлическая дверь, внутренняя панель под отделку',description:'Входная дверь с поворотной створкой. Направление и угол открывания в модели показывают принцип работы; фактическое направление нужно согласовать с коридором и требованиями здания.',icon:'door'},
-        hallDoor:{name:'Дверь из прихожей',category:'Двери · межкомнатные',w:'75 см',d:'4 см',h:'205 см',clearance:'Свободный проход не менее проектной ширины проёма',material:'Межкомнатное полотно, скрытые петли',description:'Дверь из прихожей в кухню-гостиную. Её дуга открывания должна оставаться свободной от шкафа и обувницы.',icon:'door'},
         bathroomDoor:{name:'Дверь ванной комнаты',category:'Двери · межкомнатные',w:'70 см',d:'4 см',h:'205 см',clearance:'Не пересекать зону сантехники и проход',material:'Влагостойкое полотно, скрытые петли',description:'Межкомнатная дверь ванной комнаты. В реальном проекте предпочтительно проверить открывание наружу и возможность свободного доступа в санузел.',icon:'door'},
         balconyDoor:{name:'Балконная дверь',category:'Двери · остекление',w:'90 см',d:'5 см',h:'210 см',clearance:'Сохранить доступ к створке и радиатору',material:'Стеклопакет в алюминиевом / ПВХ профиле',description:'Открываемая остеклённая створка между комнатой и балконом. Предусмотрена для проветривания и прохода на балкон.',icon:'door'}
       };
@@ -693,6 +716,7 @@
         washer:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M7 6h.01M10 6h.01"/>',
         kitchen:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 11h18m-9 0v9m-5-13h.01m10 0h.01"/>',
         cooktop:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2.2"/><circle cx="16" cy="9" r="2.2"/><circle cx="8" cy="16" r="2.2"/><circle cx="16" cy="16" r="2.2"/>',
+        rangeHood:'<path d="M4 8h16l-2 5H6L4 8Zm3 5v7m10-7v7M9 5h6"/>',
         fridge:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14m-3-5v3m0 5v4"/>',
         airConditioner:'<rect x="2" y="5" width="20" height="10" rx="2"/><path d="M5 9h14m-1 6-2 4m-3-4-1 4m-3-4-2 4"/>',
         rug:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 7h12M6 11h12M6 15h12"/>',
@@ -721,19 +745,19 @@
       }
       function applyStyle(){
         const s = styles[state.repair-1];
-        const vars = {'--repair-accent':s.accent,'--floor-a':s.floorA,'--floor-b':s.floorB,'--cabinet':s.cabinet,'--sofa':s.sofa,'--rug':s.rug,'--tile':s.tile,'--metal':s.metal};
+        const vars = {'--repair-accent':s.accent,'--floor-a':s.floorA,'--floor-b':s.floorB,'--cabinet':s.cabinet,'--sofa':s.sofa,'--rug':s.rug,'--tile':s.tile,'--metal':s.metal,'--wall-finish':s.wallFinish||'#e4e4dc'};
         apply2DLayout(s);
         Object.entries(vars).forEach(([k,v])=>root.style.setProperty(k,v));
         $('styleName').textContent = `${String(s.id).padStart(2,'0')} · ${s.name}`;
         $('styleSub').textContent = s.sub;
         $('styleDescription').textContent = s.description;
         $('styleFeatures').innerHTML = s.features.map(x=>`<span class="feature-chip">${x}</span>`).join('');
-        $('styleSwatch').innerHTML = [s.floorA,s.cabinet,s.sofa,s.accent].map(c=>`<i style="background:${c}"></i>`).join('');
+        $('styleSwatch').innerHTML = [s.floorA,s.cabinet,s.sofa,s.wallFinish||'#e4e4dc',s.accent].map(c=>`<i style="background:${c}"></i>`).join('');
         $('objectStyle').textContent = s.name;
         renderRepairButtons();
       }
       function apply2DLayout(style){
-        const index=Math.max(0,Math.min(19,Number(style.id)-1));
+        const index=(Math.max(1,Number(style.id)||1)-1)%20;
         const variants=[
           {x:0,y:0,tableX:18,tableY:0},{x:8,y:0,tableX:20,tableY:-2},
           {x:-8,y:2,tableX:15,tableY:3},{x:4,y:7,tableX:24,tableY:-3},
@@ -753,12 +777,8 @@
         set('tvConsole',169.5+sofaX,-170+sofaY,0,103.5,432);
         set('coffeeTable',sofaX,-133+sofaY,0,270,467);
         set('rug',sofaX,-42+sofaY,0,268,411);
-        const table=svg.querySelector('[data-object="diningTable"]');
-        if(table)table.setAttribute('transform',`translate(${v.tableX} ${v.tableY}) translate(109.5 382.5) scale(.92 1) translate(-109.5 -382.5)`);
-        const chair1=svg.querySelector('[data-object="diningChair"][data-chair-index="1"]');
-        if(chair1)chair1.setAttribute('transform',`translate(${v.tableX} ${v.tableY})`);
-        const chair2=svg.querySelector('[data-object="diningChair"][data-chair-index="2"]');
-        if(chair2)chair2.setAttribute('transform',`translate(${v.tableX} ${v.tableY+90})`);
+        // Keep the kitchen dining table and both chairs at the positions shown in the source plan.
+        ['diningTable','diningChair'].forEach(key=>svg.querySelectorAll('[data-object="'+key+'"]').forEach(node=>node.removeAttribute('transform')));
       }
       function mirrorX(x){return state.layout===1?x:440-x;}
       function updateLayout(){
@@ -792,7 +812,7 @@
         $('objectIcon').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${iconSvg[o.icon]||iconSvg.sofa}</svg>`;
         $('objectStyle').textContent=styles[state.repair-1].name;
         const isSofa=state.object==='sofa';
-        const canOpen=['wardrobe','shoeCabinet','kitchen','vanity','fridge','entranceDoor','hallDoor','bathroomDoor','balconyDoor'].includes(state.object);
+        const canOpen=['wardrobe','shoeCabinet','kitchen','vanity','fridge','entranceDoor','bathroomDoor','balconyDoor'].includes(state.object);
         $('objectAction').hidden=!(isSofa || canOpen && (state.view==='3d'||state.view==='firstPerson'));
         const opening=isSofa?state.sofaExpanded:window.FORMA3D?.isObjectOpen?.(state.object);
         const openingName=isSofa?'диван':state.object.toLowerCase().includes('door')?'дверь':state.object==='fridge'?'дверцу':state.object==='shoeCabinet'?'обувницу':'фасады';
@@ -911,7 +931,7 @@
           const saved=JSON.parse(localStorage.getItem('forma-renovation-v1')||'null');
           if(saved){
             if([1,2].includes(saved.layout))state.layout=saved.layout;
-            if(Number.isInteger(saved.repair)&&saved.repair>=1&&saved.repair<=20)state.repair=saved.repair;
+            if(Number.isInteger(saved.repair)&&saved.repair>=1&&saved.repair<=40)state.repair=saved.repair;
             if(objects[saved.object])state.object=saved.object;
             if(typeof saved.sofaExpanded==='boolean')state.sofaExpanded=saved.sofaExpanded;
             if(Number.isFinite(saved.brightness))state.brightness=Math.max(0,Math.min(100,saved.brightness));
