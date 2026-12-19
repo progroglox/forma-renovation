@@ -733,25 +733,32 @@
         renderRepairButtons();
       }
       function apply2DLayout(style){
-        const index=Math.max(0,Number(style.id)-1),family=index%10,cycle=Math.floor(index/10);
+        const index=Math.max(0,Math.min(19,Number(style.id)-1));
         const variants=[
-          {x:0,y:0},{x:8,y:0},{x:-8,y:2},{x:4,y:7},{x:-4,y:-5},
-          {x:10,y:3},{x:-10,y:3},{x:5,y:-7},{x:-5,y:6},{x:0,y:-4}
+          {x:0,y:0,tableX:18,tableY:0},{x:8,y:0,tableX:20,tableY:-2},
+          {x:-8,y:2,tableX:15,tableY:3},{x:4,y:7,tableX:24,tableY:-3},
+          {x:-4,y:-5,tableX:14,tableY:2},{x:10,y:3,tableX:22,tableY:4},
+          {x:-10,y:3,tableX:12,tableY:-4},{x:5,y:-7,tableX:26,tableY:1},
+          {x:-5,y:6,tableX:16,tableY:-2},{x:0,y:-4,tableX:25,tableY:3},
+          {x:7,y:8,tableX:11,tableY:5},{x:-7,y:-8,tableX:28,tableY:-4},
+          {x:12,y:-3,tableX:19,tableY:2},{x:-12,y:-2,tableX:13,tableY:-3},
+          {x:3,y:10,tableX:23,tableY:4},{x:-3,y:-10,tableX:17,tableY:-4},
+          {x:9,y:-6,tableX:27,tableY:1},{x:-9,y:6,tableX:10,tableY:-2},
+          {x:6,y:4,tableX:21,tableY:5},{x:-6,y:-4,tableX:15,tableY:-5}
         ];
-        const v=variants[family],shift=cycle?6:-6,sofaX=v.x+shift,sofaY=v.y;
+        const v=variants[index],sofaX=v.x,sofaY=v.y;
         const set=(key,tx,ty,angle,cx,cy)=>svg.querySelector('[data-object="'+key+'"]')?.setAttribute('transform',`translate(${tx} ${ty}) rotate(${angle} ${cx} ${cy})`);
-        // Keep the sofa aimed directly at the TV; all movement stays within the living room.
+        // Every renovation has its own layout; the sofa remains aimed at the television.
         set('sofa',sofaX,sofaY,0,269,401);
         set('tvConsole',169.5+sofaX,-170+sofaY,0,103.5,432);
         set('coffeeTable',sofaX,-133+sofaY,0,270,467);
         set('rug',sofaX,-42+sofaY,0,268,411);
-        const tableShift=18+(family%2===0?0:3)+(cycle?3:0)+shift*.1;
         const table=svg.querySelector('[data-object="diningTable"]');
-        if(table)table.setAttribute('transform',`translate(${tableShift} 0) translate(109.5 382.5) scale(.92 1) translate(-109.5 -382.5)`);
+        if(table)table.setAttribute('transform',`translate(${v.tableX} ${v.tableY}) translate(109.5 382.5) scale(.92 1) translate(-109.5 -382.5)`);
         const chair1=svg.querySelector('[data-object="diningChair"][data-chair-index="1"]');
-        if(chair1)chair1.setAttribute('transform',`translate(${tableShift} 0)`);
+        if(chair1)chair1.setAttribute('transform',`translate(${v.tableX} ${v.tableY})`);
         const chair2=svg.querySelector('[data-object="diningChair"][data-chair-index="2"]');
-        if(chair2)chair2.setAttribute('transform',`translate(${tableShift} 90)`);
+        if(chair2)chair2.setAttribute('transform',`translate(${v.tableX} ${v.tableY+90})`);
       }
       function mirrorX(x){return state.layout===1?x:440-x;}
       function updateLayout(){
