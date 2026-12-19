@@ -113,6 +113,10 @@
     #threeMount canvas { width:100%; height:100%; display:block; outline:none; }
     .scene-hud { position:absolute; z-index:2; left:15px; top:14px; display:flex; align-items:center; gap:8px; padding:8px 11px; border:1px solid rgba(225,245,232,.12); border-radius:999px; background:rgba(5,12,8,.68); backdrop-filter:blur(14px); color:#c6d9cd; font-size:9px; letter-spacing:.11em; pointer-events:none; }
     .scene-live { width:6px; height:6px; border-radius:50%; background:#63e5a5; box-shadow:0 0 10px #63e5a5; }
+    .scene-actions { position:absolute; z-index:9; top:12px; right:12px; display:flex; align-items:center; gap:6px; }
+    .scene-action-btn { border:1px solid rgba(220,243,229,.24); border-radius:999px; padding:8px 11px; background:rgba(5,13,9,.88); color:#e4f2e9; font-size:10px; font-weight:650; backdrop-filter:blur(12px); cursor:pointer; box-shadow:0 5px 16px rgba(0,0,0,.26); }
+    .scene-action-btn:active { background:rgba(51,157,107,.9); }
+    .scene-hud { max-width:calc(100% - 175px); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
     .scene-hud-divider { color:#71877a; }
     .scene-tip { color:#a0b0a5; background:rgba(5,12,8,.88); padding:10px 13px 12px; text-align:center; font-size:10px; line-height:1.45; }
     .fps-look-hint { position:absolute; z-index:5; top:54px; left:50%; transform:translateX(-50%); white-space:nowrap; padding:9px 13px; border:1px solid rgba(220,243,229,.16); border-radius:999px; background:rgba(5,12,8,.75); backdrop-filter:blur(12px); color:#d5e7db; font-size:9px; letter-spacing:.08em; pointer-events:none; }
@@ -135,7 +139,9 @@
     .object-action { margin-top:12px; width:100%; border:1px solid color-mix(in srgb,var(--repair-accent) 35%,transparent); border-radius:11px; padding:10px 12px; background:color-mix(in srgb,var(--repair-accent) 10%,transparent); color:#bdf3d5; font-size:11px; font-weight:700; cursor:pointer; }
     .object-action:hover { background:color-mix(in srgb,var(--repair-accent) 18%,transparent); }
     .view-toggle { flex-wrap:wrap; }
-    @media (max-width:760px) { .three-root { min-height:430px; } #threeMount { height:510px; min-height:430px; } .scene-hud { left:9px; top:9px; font-size:8px; gap:6px; } .scene-tip { font-size:9px; } .fps-look-stick { left:12px; bottom:58px; width:112px; height:112px; } .fps-look-stick-knob { width:44px; height:44px; } .fps-controls { right:12px; bottom:58px; grid-template-columns:repeat(3,42px); grid-template-rows:repeat(3,42px); gap:4px; } .fps-move-btn { width:42px; height:42px; } .fps-look-hint { top:49px; font-size:8px; } }
+    @media (max-width:760px) { .three-root { min-height:430px; } #threeMount { height:510px; min-height:430px; } .scene-hud { left:9px; top:9px; font-size:8px; gap:6px; } .scene-tip { font-size:9px; } .fps-look-stick { left:12px; bottom:58px; width:112px; height:112px; } .fps-look-stick-knob { width:44px; height:44px; } .scene-actions { top:10px; right:9px; gap:4px; }
+      .scene-action-btn { padding:7px 9px; font-size:9px; }
+      .fps-controls { right:12px; bottom:58px; grid-template-columns:repeat(3,42px); grid-template-rows:repeat(3,42px); gap:4px; } .fps-move-btn { width:42px; height:42px; } .fps-look-hint { top:49px; font-size:8px; } }
 
     .materials-board { width:100%; min-height:520px; padding:clamp(16px,3vw,28px); align-content:start; gap:12px; }
     .materials-board:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -537,6 +543,7 @@
             <rect id="lightOverlay" x="39" y="62" width="361" height="450"/>
           </svg>
           <div class="three-root" id="threeRoot" hidden>
+            <div class="scene-actions"><button class="scene-action-btn" type="button" id="sceneExitBtn" aria-label="Выйти из 3D и вернуться к плану">← К плану</button><button class="scene-action-btn" type="button" id="sceneResetBtn" aria-label="Сбросить положение камеры">↻ Вид</button></div>
             <div class="scene-hud"><span class="scene-live"></span><span>ИНТЕРАКТИВНАЯ 3D-СЦЕНА</span><span class="scene-hud-divider">·</span><span id="sceneLayoutLabel">Планировка 1</span></div>
             <div id="threeMount" aria-label="Трёхмерная модель квартиры"></div>
             <div class="fps-look-hint" id="fpsLookHint" hidden><span class="fps-look-dot"></span> ДЖОЙСТИКОМ ОСМАТРИВАЙТЕСЬ ПО СТОРОНАМ</div>
@@ -605,7 +612,14 @@
       </aside>
     </main>
 
-    <footer class="footer"><span>FORMA · Концепция планировки и интерьера</span><button class="reset-btn" id="resetBtn">Сбросить настройки</button></footer>
+    <footer class="footer">
+    <span>FORMA · Концепция планировки и интерьера</span>
+    <div class="footer-actions" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
+      <button class="reset-btn" id="resetBtn">Сбросить настройки</button>
+      <button class="reset-btn" id="cacheClearBtn">Очистить кэш сайта</button>
+    </div>
+    <div style="width:100%;font-size:9px;color:#66766c;line-height:1.45">Очистка удалит сохранённые настройки FORMA и локальные файлы кэша приложения.</div>
+  </footer>
   </div>
 
   <script>
@@ -956,6 +970,28 @@
         btn.addEventListener('pointerdown',start);btn.addEventListener('pointerup',stop);btn.addEventListener('pointercancel',stop);btn.addEventListener('lostpointercapture',stop);btn.addEventListener('contextmenu',e=>e.preventDefault());
       });
       document.querySelectorAll('.view-btn').forEach(btn=>btn.addEventListener('click',()=>setView(btn.dataset.view)));
+      $('sceneExitBtn').addEventListener('click',()=>setView('plan'));
+      $('sceneResetBtn').addEventListener('click',()=>window.FORMA3D?.resetView?.());
+      $('cacheClearBtn').addEventListener('click',async()=>{
+        const accepted=window.confirm('Очистить локальные данные FORMA? Сохраняемые выборы ремонта, освещения и планировки будут сброшены.');
+        if(!accepted)return;
+        try{localStorage.removeItem('forma-renovation-v1');}catch(e){}
+        try{for(let i=sessionStorage.length-1;i>=0;i--){const key=sessionStorage.key(i);if(key&&key.startsWith('forma-renovation'))sessionStorage.removeItem(key);}}catch(e){}
+        try{
+          if('caches' in window){
+            const names=await caches.keys();
+            await Promise.all(names.filter(name=>name.toLowerCase().includes('forma-renovation')).map(name=>caches.delete(name)));
+          }
+        }catch(e){}
+        try{
+          if(navigator.serviceWorker?.getRegistrations){
+            const registrations=await navigator.serviceWorker.getRegistrations();
+            await Promise.all(registrations.filter(reg=>{try{return new URL(reg.scope).pathname.includes('/forma-renovation/');}catch(e){return false;}}).map(reg=>reg.unregister()));
+          }
+        }catch(e){}
+        const cleanUrl=window.location.pathname+'?refresh='+Date.now()+window.location.hash;
+        window.location.replace(cleanUrl);
+      });
       $('resetBtn').addEventListener('click',()=>{
         Object.assign(state,{layout:1,repair:1,object:'sofa',sofaExpanded:false,brightness:75,temperature:3000,hour:18,view:'plan',lightGroups:{living:true,kitchen:true,bath:true},roomTemperatures:{living:3000,kitchen:4000,bath:4000}});
         applyStyle();setLayout(1);updateObjectSelection();updateLighting();setView('plan');saveState();
