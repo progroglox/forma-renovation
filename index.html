@@ -211,6 +211,9 @@
     #planSvg .area-label { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#e6f0e9; font-size:11px; font-weight:700; }
     #planSvg .door { fill:none; stroke:#aabbb0; stroke-width:2; stroke-dasharray:5 4; opacity:.7; cursor:pointer; }
     #planSvg .door.selected { stroke:var(--repair-accent); stroke-width:3.5; opacity:1; }
+    #planSvg .sofa-bed-plan { display:none; fill:var(--sofa); stroke:var(--repair-accent); stroke-width:1.8; opacity:.9; }
+    #planSvg .sofa-bed-plan-detail { display:none; fill:none; stroke:rgba(255,255,255,.55); stroke-width:1.2; }
+    #planSvg .sofa-bed-expanded .sofa-bed-plan,#planSvg .sofa-bed-expanded .sofa-bed-plan-detail { display:block; }
     #planSvg .plant-leaf { fill:#477c59; stroke:#284934; stroke-width:1; }
     #lightOverlay { fill:var(--light-overlay); opacity:var(--light-opacity); mix-blend-mode:soft-light; pointer-events:none; }
     #planSvg .object-caption { fill:#dce9df; font-size:8px; text-anchor:middle; opacity:.84; pointer-events:none; }
@@ -353,9 +356,9 @@
               <path d="M186 133L253 66" fill="none" stroke="#d7e3da" stroke-width="1.5" opacity=".65"/>
               <!-- Internal doors -->
               <path d="M178 171L126 171" fill="none" stroke="#c7d7cc" stroke-width="3"/>
-              <path class="door furniture" data-object="bathroomDoor" tabindex="0" role="button" aria-label="Дверь ванной" d="M126 171A52 52 0 0 1 178 223"/>
+              <path class="door furniture" data-object="hallDoor" tabindex="0" role="button" aria-label="Дверь из прихожей" d="M126 171A52 52 0 0 1 178 223"/>
               <path d="M219 239L219 187" fill="none" stroke="#c7d7cc" stroke-width="3"/>
-              <path class="door" d="M219 187A52 52 0 0 1 271 239"/>
+              <path class="door furniture" data-object="bathroomDoor" tabindex="0" role="button" aria-label="Дверь ванной" d="M219 187A52 52 0 0 1 271 239"/>
               <!-- Balcony window / door opening -->
               <path d="M145 512H270" stroke="#172c21" stroke-width="15"/>
               <rect x="145" y="503" width="125" height="15" class="window-frame" rx="1"/>
@@ -465,6 +468,7 @@
                 <rect x="202" y="374" width="65" height="53" rx="8" class="furn-cushion"/>
                 <rect x="271" y="374" width="65" height="53" rx="8" class="furn-cushion"/>
                 <path d="M268 377V424" stroke="rgba(35,45,38,.48)" stroke-width="2"/>
+                <rect x="193" y="429" width="152" height="70" rx="9" class="sofa-bed-plan"/><path d="M201 438H337M201 490H337" class="sofa-bed-plan-detail"/>
                 <rect x="187" y="359" width="164" height="84" rx="14" class="selection-line"/>
               </g>
               <g class="furniture" data-object="coffeeTable" tabindex="0" role="button" aria-label="Журнальный столик">
@@ -648,6 +652,7 @@
         outletFridge:{name:'Розетка холодильника',category:'Электрика · техника',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'За соседним модулем или сбоку, доступ для обслуживания',material:'Заземлённая розетка 16 А',description:'Отдельная точка питания холодильника. Следует оставить доступ к вилке и не зажимать розетку корпусом прибора.',icon:'outlet'},
         outletWasher:{name:'Розетка стиральной машины',category:'Электрика · ванная',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'Вне запрещённых зон, высоту согласовать с электриком',material:'Влагозащищённая розетка с УЗО/дифзащитой',description:'Питание стиральной машины предусмотрено с защитным отключением. Розетка должна находиться вне зон, где её положение запрещено правилами для ванной; окончательное место согласовать с электриком.',icon:'outlet'},
         entranceDoor:{name:'Входная дверь',category:'Двери · входная группа',w:'90 см',d:'5 см',h:'210 см',clearance:'Проверить дугу открывания и свободный проход',material:'Металлическая дверь, внутренняя панель под отделку',description:'Входная дверь с поворотной створкой. Направление и угол открывания в модели показывают принцип работы; фактическое направление нужно согласовать с коридором и требованиями здания.',icon:'door'},
+        hallDoor:{name:'Дверь из прихожей',category:'Двери · межкомнатные',w:'75 см',d:'4 см',h:'205 см',clearance:'Свободный проход не менее проектной ширины проёма',material:'Межкомнатное полотно, скрытые петли',description:'Дверь из прихожей в кухню-гостиную. Её дуга открывания должна оставаться свободной от шкафа и обувницы.',icon:'door'},
         bathroomDoor:{name:'Дверь ванной комнаты',category:'Двери · межкомнатные',w:'70 см',d:'4 см',h:'205 см',clearance:'Не пересекать зону сантехники и проход',material:'Влагостойкое полотно, скрытые петли',description:'Межкомнатная дверь ванной комнаты. В реальном проекте предпочтительно проверить открывание наружу и возможность свободного доступа в санузел.',icon:'door'},
         balconyDoor:{name:'Балконная дверь',category:'Двери · остекление',w:'90 см',d:'5 см',h:'210 см',clearance:'Сохранить доступ к створке и радиатору',material:'Стеклопакет в алюминиевом / ПВХ профиле',description:'Открываемая остеклённая створка между комнатой и балконом. Предусмотрена для проветривания и прохода на балкон.',icon:'door'}
       };
@@ -674,7 +679,7 @@
         outlet:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="11" r="1.2"/><circle cx="15" cy="11" r="1.2"/><path d="M12 15v2"/>'
       };
 
-      const state = {layout:1,repair:1,object:'sofa',brightness:75,temperature:3000,hour:18,view:'plan',lightGroups:{living:true,kitchen:true,bath:true},roomTemperatures:{living:3000,kitchen:4000,bath:4000}};
+      const state = {layout:1,repair:1,object:'sofa',sofaExpanded:false,brightness:75,temperature:3000,hour:18,view:'plan',lightGroups:{living:true,kitchen:true,bath:true},roomTemperatures:{living:3000,kitchen:4000,bath:4000}};
       const root = document.documentElement;
       const svg = document.getElementById('planSvg');
       const geometry = document.getElementById('aptGeometry');
@@ -781,19 +786,23 @@
         $('objectDescription').textContent=o.description;
         $('objectIcon').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${iconSvg[o.icon]||iconSvg.sofa}</svg>`;
         $('objectStyle').textContent=styles[state.repair-1].name;
-        const canOpen=['wardrobe','kitchen','vanity','fridge','entranceDoor','bathroomDoor','balconyDoor'].includes(state.object);
-        $('objectAction').hidden=!canOpen || state.view!=='3d' && state.view!=='firstPerson';
-        const opening=window.FORMA3D?.isObjectOpen?.(state.object);
-        const openingName=state.object.toLowerCase().includes('door')?'дверь':state.object==='fridge'?'дверцу':'фасады';
-        $('objectAction').textContent=opening?`Закрыть ${openingName}`:`Открыть ${openingName}`;
+        const isSofa=state.object==='sofa';
+        const canOpen=['wardrobe','shoeCabinet','kitchen','vanity','fridge','entranceDoor','hallDoor','bathroomDoor','balconyDoor'].includes(state.object);
+        $('objectAction').hidden=!(isSofa || canOpen && (state.view==='3d'||state.view==='firstPerson'));
+        const opening=isSofa?state.sofaExpanded:window.FORMA3D?.isObjectOpen?.(state.object);
+        const openingName=isSofa?'диван':state.object.toLowerCase().includes('door')?'дверь':state.object==='fridge'?'дверцу':state.object==='shoeCabinet'?'обувницу':'фасады';
+        $('objectAction').textContent=isSofa?(opening?'Сложить диван':'Разложить диван'):(opening?`Закрыть ${openingName}`:`Открыть ${openingName}`);
       }
+      function updateSofaBedPlan(){svg.querySelector('[data-object="sofa"]')?.classList.toggle('sofa-bed-expanded',Boolean(state.sofaExpanded));}
       function updateObjectSelection(){
+        updateSofaBedPlan();
         svg.querySelectorAll('[data-object]').forEach(el=>el.classList.toggle('selected',el.dataset.object===state.object));
         renderObject();
       }
       function setRepair(n){state.repair=n;applyStyle();updateObjectSelection();if(state.view==='materials')setView('materials');syncScene();}
       function setLayout(n){state.layout=n;updateLayout();if(state.view==='materials')setView('materials');syncScene();}
-      function syncScene(){window.dispatchEvent(new CustomEvent('forma:scene-update',{detail:{layout:state.layout,repair:state.repair,brightness:state.brightness,temperature:state.temperature,hour:state.hour,lightGroups:{...state.lightGroups},roomTemperatures:{...state.roomTemperatures},style:{...styles[state.repair-1]}}}));}
+      function syncScene(){window.dispatchEvent(new CustomEvent('forma:scene-update',{detail:{layout:state.layout,repair:state.repair,sofaExpanded:state.sofaExpanded,brightness:state.brightness,temperature:state.temperature,hour:state.hour,lightGroups:{...state.lightGroups},roomTemperatures:{...state.roomTemperatures},style:{...styles[state.repair-1]}}}));}
+      function toggleSofaBed(){state.sofaExpanded=!state.sofaExpanded;updateSofaBedPlan();renderObject();syncScene();saveState();}
       function selectObject(id){if(objects[id]){state.object=id;updateObjectSelection();saveState();}}
       function toggleLightGroup(room){if(!state.lightGroups[room])state.lightGroups[room]=true;else state.lightGroups[room]=false;updateLighting();saveState();}
       function cycleRoomTemperature(room){const values=[2200,2700,3000,3500,4000,5000,6500];const current=state.roomTemperatures[room]||state.temperature;const next=values[(values.indexOf(current)+1)%values.length];state.roomTemperatures[room]=next;state.temperature=next;updateLighting();saveState();}
@@ -895,6 +904,7 @@
             if([1,2].includes(saved.layout))state.layout=saved.layout;
             if(Number.isInteger(saved.repair)&&saved.repair>=1&&saved.repair<=20)state.repair=saved.repair;
             if(objects[saved.object])state.object=saved.object;
+            if(typeof saved.sofaExpanded==='boolean')state.sofaExpanded=saved.sofaExpanded;
             if(Number.isFinite(saved.brightness))state.brightness=Math.max(0,Math.min(100,saved.brightness));
             if(Number.isFinite(saved.temperature))state.temperature=Math.max(2200,Math.min(6500,saved.temperature));
             if(Number.isFinite(saved.hour))state.hour=Math.max(0,Math.min(23,saved.hour));
@@ -909,7 +919,7 @@
       svg.addEventListener('click',e=>{const target=e.target.closest('[data-object]');if(target){state.object=target.dataset.object;updateObjectSelection();saveState();}});
       svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-object]')){e.preventDefault();state.object=e.target.dataset.object;updateObjectSelection();saveState();}});
       $('daytime').addEventListener('input',e=>{state.hour=Number(e.target.value);updateLighting();saveState();});
-      $('objectAction').addEventListener('click',()=>window.FORMA3D?.toggleObject?.(state.object));
+      $('objectAction').addEventListener('click',()=>{if(state.object==='sofa')toggleSofaBed();else window.FORMA3D?.toggleObject?.(state.object);});
       document.querySelectorAll('[data-move]').forEach(btn=>{
         const start=e=>{e.preventDefault();window.FORMA3D?.startMove?.(btn.dataset.move);try{btn.setPointerCapture(e.pointerId);}catch(err){}};
         const stop=e=>{e.preventDefault();window.FORMA3D?.stopMove?.(btn.dataset.move);};
