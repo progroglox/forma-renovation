@@ -209,7 +209,8 @@
     #planSvg .bright-line { fill:none; stroke:rgba(255,255,255,.64); stroke-width:2; stroke-linecap:round; }
     #planSvg .label { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#c1d2c5; font-size:11px; letter-spacing:.08em; }
     #planSvg .area-label { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#e6f0e9; font-size:11px; font-weight:700; }
-    #planSvg .door { fill:none; stroke:#aabbb0; stroke-width:2; stroke-dasharray:5 4; opacity:.7; }
+    #planSvg .door { fill:none; stroke:#aabbb0; stroke-width:2; stroke-dasharray:5 4; opacity:.7; cursor:pointer; }
+    #planSvg .door.selected { stroke:var(--repair-accent); stroke-width:3.5; opacity:1; }
     #planSvg .plant-leaf { fill:#477c59; stroke:#284934; stroke-width:1; }
     #lightOverlay { fill:var(--light-overlay); opacity:var(--light-opacity); mix-blend-mode:soft-light; pointer-events:none; }
     #planSvg .object-caption { fill:#dce9df; font-size:8px; text-anchor:middle; opacity:.84; pointer-events:none; }
@@ -346,11 +347,11 @@
               <path class="wall-edge" d="M185 70V105 M185 172V232 M184 245H215 M292 245H393"/>
               <!-- Entrance door and swing -->
               <path d="M186 66V133" fill="none" stroke="#c5d3ca" stroke-width="4"/>
-              <path class="door" d="M186 133A67 67 0 0 1 253 66"/>
+              <path class="door furniture" data-object="entranceDoor" tabindex="0" role="button" aria-label="Входная дверь" d="M186 133A67 67 0 0 1 253 66"/>
               <path d="M186 133L253 66" fill="none" stroke="#d7e3da" stroke-width="1.5" opacity=".65"/>
               <!-- Internal doors -->
               <path d="M178 171L126 171" fill="none" stroke="#c7d7cc" stroke-width="3"/>
-              <path class="door" d="M126 171A52 52 0 0 1 178 223"/>
+              <path class="door furniture" data-object="bathroomDoor" tabindex="0" role="button" aria-label="Дверь ванной" d="M126 171A52 52 0 0 1 178 223"/>
               <path d="M219 239L219 187" fill="none" stroke="#c7d7cc" stroke-width="3"/>
               <path class="door" d="M219 187A52 52 0 0 1 271 239"/>
               <!-- Balcony window / door opening -->
@@ -364,7 +365,7 @@
               <path d="M105 629H395" stroke="#c3d5ca" stroke-width="1.5"/>
               <path d="M105 514V625M395 514V625" stroke="#62776a" stroke-width="5"/>
               <!-- Door arcs -->
-              <path class="door" d="M145 512A70 70 0 0 0 75 582"/>
+              <path class="door furniture" data-object="balconyDoor" tabindex="0" role="button" aria-label="Балконная дверь" d="M145 512A70 70 0 0 0 75 582"/>
               <path class="door" d="M270 512A70 70 0 0 1 340 582"/>
 
               <!-- Wardrobe in entry hall -->
@@ -770,7 +771,7 @@
         $('objectAction').textContent=opening?`Закрыть ${openingName}`:`Открыть ${openingName}`;
       }
       function updateObjectSelection(){
-        svg.querySelectorAll('.furniture').forEach(el=>el.classList.toggle('selected',el.dataset.object===state.object));
+        svg.querySelectorAll('[data-object]').forEach(el=>el.classList.toggle('selected',el.dataset.object===state.object));
         renderObject();
       }
       function setRepair(n){state.repair=n;applyStyle();updateObjectSelection();if(state.view==='materials')setView('materials');syncScene();}
