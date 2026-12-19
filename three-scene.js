@@ -261,9 +261,16 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     const next=mode==='firstPerson'?'firstPerson':'orbit';
     if(next==='firstPerson'){
       if(!fpsInitialized){fpsPosition.set(config.layout===2 ? .35 : -.35,1.58,2.10);fpsYaw=0;fpsPitch=-.10;fpsInitialized=true;}
-      cameraMode='firstPerson';if(controls)controls.enabled=false;if(rightWall)rightWall.visible=true;if(ceilingMesh)ceilingMesh.visible=true;applyFpsCamera();
+      cameraMode='firstPerson';
+      // The app can switch tabs before the lazy 3D scene has been created.
+      // Keep the intended mode and apply it once createScene supplies the camera.
+      if(!initialized||!camera)return;
+      if(controls)controls.enabled=false;if(rightWall)rightWall.visible=true;if(ceilingMesh)ceilingMesh.visible=true;applyFpsCamera();
     }else{
-      cameraMode='orbit';fpsDragging=null;heldMoves.clear();lookStickX=lookStickY=0;if(controls){controls.enabled=true;camera.position.set(7.5,5.8,8.6);controls.target.set(0,1.0,.05);controls.update();}if(rightWall)rightWall.visible=false;if(ceilingMesh)ceilingMesh.visible=false;
+      cameraMode='orbit';fpsDragging=null;heldMoves.clear();lookStickX=lookStickY=0;
+      if(!initialized||!camera)return;
+      if(controls){controls.enabled=true;camera.position.set(7.5,5.8,8.6);controls.target.set(0,1.0,.05);controls.update();}
+      if(rightWall)rightWall.visible=false;if(ceilingMesh)ceilingMesh.visible=false;
     }
   }
   function startMove(direction){if(cameraMode==='firstPerson')heldMoves.add(direction);}
