@@ -289,7 +289,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     if(z>2.96&&z<3.12&&Math.abs(localX)>.62)return true;
     const dividerCross=(z< -1.02&&z> -1.15);
     if(dividerCross&&(localX<.72||localX>1.76))return true;
-    const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.30],kitchen:[1.95,.66],fridge:[.58,.62],bathtub:[.76,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:config.sofaExpanded?[2.04,1.9]:[2.04,.86],tvConsole:[1.46,.44],diningTable:[1,.62],diningChair:[.52,.52]};
+    const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.30],kitchen:[1.35,.61],fridge:[.58,.62],bathtub:[.76,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:config.sofaExpanded?[2.04,1.9]:[2.04,.86],tvConsole:[1.46,.44],diningTable:[1,.62],diningChair:[.48,.48]};
     for(const [id,size] of Object.entries(footprints)){for(const g of sceneGroups[id]||[]){const w=Math.abs(Math.cos(g.rotation.y))*size[0]+Math.abs(Math.sin(g.rotation.y))*size[1],d=Math.abs(Math.sin(g.rotation.y))*size[0]+Math.abs(Math.cos(g.rotation.y))*size[1];if(Math.abs(localX-g.position.x)<w/2+.16&&Math.abs(z-g.position.z)<d/2+.16)return true;}}
     return false;
   }
@@ -311,29 +311,27 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   function onPointerDown(e){if(!renderer)return;const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(apartment.children,true).find(h=>{let p=h.object;while(p&&p!==apartment){if(p.userData?.action||p.userData?.objectId)return true;p=p.parent;}return false;});if(!hit)return;let node=hit.object;while(node&&node!==apartment&&!node.userData?.action&&!node.userData?.objectId)node=node.parent;if(!node||node===apartment)return;const d=node.userData||{};if(d.action==='toggle'){window.FORMA_APP?.toggleLightGroup?.(d.room);return;}if(d.action==='temperature'){window.FORMA_APP?.cycleRoomTemperature?.(d.room);return;}if(d.objectId){window.FORMA_APP?.selectObject?.(d.objectId);showSelection(node);}}
   function showSelection(node){let root=node;while(root.parent&&root.parent!==apartment)root=root.parent;if(selectedHelper){scene.remove(selectedHelper);selectedHelper.geometry?.dispose?.();selectedHelper.material?.dispose?.();}selectedHelper=new THREE.BoxHelper(root,new THREE.Color(config.style?.accent||'#55d69a'));selectedHelper.material.depthTest=false;selectedHelper.material.transparent=true;selectedHelper.material.opacity=.85;scene.add(selectedHelper);}
   const repairLayoutFamilies=[
-    {sofa:[0,1.45,Math.PI],tv:[0,-.85,0],coffee:[0,.48],rug:[0,.82],table:[.80,-.10,0],chairs:[[0,-.10,Math.PI/2],[1.60,-.10,-Math.PI/2]],plant:[1.58,-.72]},
-    {sofa:[-.82,.95,Math.PI/2],tv:[1.77,.95,-Math.PI/2],coffee:[.18,.95,Math.PI/2],rug:[-.35,.95,Math.PI/2],table:[.80,-.10,0],chairs:[[0,-.10,Math.PI/2],[1.60,-.10,-Math.PI/2]],plant:[1.55,-.75]},
-    {sofa:[.82,.95,-Math.PI/2],tv:[-1.77,.95,Math.PI/2],coffee:[-.18,.95,-Math.PI/2],rug:[.35,.95,Math.PI/2],table:[0,-.18,0],chairs:[[-.72,-.18,Math.PI/2],[.72,-.18,-Math.PI/2]],plant:[-1.55,-.75]},
-    {sofa:[0,1.55,Math.PI],tv:[0,-.75,0],coffee:[0,.60],rug:[0,.90],table:[0,-.22,0],chairs:[[-.72,-.22,Math.PI/2],[.72,-.22,-Math.PI/2]],plant:[-1.58,-.74]},
-    {sofa:[0,1.85,Math.PI],tv:[0,-.83,0],coffee:[0,.74],rug:[0,1.04],table:[.80,-.05,0],chairs:[[0,-.05,Math.PI/2],[1.60,-.05,-Math.PI/2]],plant:[1.58,-.74]},
-    {sofa:[.82,1.30,-Math.PI/2],tv:[-1.77,1.30,Math.PI/2],coffee:[-.05,1.05,Math.PI/2],rug:[0,1.15,Math.PI/2],table:[0,-.12,0],chairs:[[-.72,-.12,Math.PI/2],[.72,-.12,-Math.PI/2]],plant:[-1.55,-.75]},
-    {sofa:[-.82,1.30,Math.PI/2],tv:[1.77,1.30,-Math.PI/2],coffee:[.05,1.05,-Math.PI/2],rug:[0,1.15,Math.PI/2],table:[0,-.12,0],chairs:[[-.72,-.12,Math.PI/2],[.72,-.12,-Math.PI/2]],plant:[1.55,-.75]},
-    {sofa:[0,1.08,Math.PI],tv:[0,-1.00,0],coffee:[0,.28],rug:[0,.65],table:[.82,-.18,0],chairs:[[.10,-.18,Math.PI/2],[1.54,-.18,-Math.PI/2]],plant:[-1.58,-.74]},
-    {sofa:[-.82,1.75,Math.PI/2],tv:[1.77,1.75,-Math.PI/2],coffee:[.18,1.75,Math.PI/2],rug:[-.35,1.75,Math.PI/2],table:[0,-.20,0],chairs:[[-.72,-.20,Math.PI/2],[.72,-.20,-Math.PI/2]],plant:[1.55,-.75]},
-    {sofa:[.82,1.75,-Math.PI/2],tv:[-1.77,1.75,Math.PI/2],coffee:[-.18,1.75,-Math.PI/2],rug:[.35,1.75,Math.PI/2],table:[0,-.20,0],chairs:[[-.72,-.20,Math.PI/2],[.72,-.20,-Math.PI/2]],plant:[-1.55,-.75]}
+    {sofa:[.55,1.60,Math.PI],tv:[.55,-.35,0],coffee:[.55,.65],rug:[.55,1.08],table:[-1.25,1.30,0],chairs:[[-1.25,.70,0],[-1.25,1.90,Math.PI]],plant:[1.72,.80]},
+    {sofa:[.45,1.55,Math.PI],tv:[.45,-.40,0],coffee:[.45,.62],rug:[.45,1.02],table:[-1.25,1.28,0],chairs:[[-1.25,.68,0],[-1.25,1.88,Math.PI]],plant:[1.72,.72]},
+    {sofa:[.65,1.60,Math.PI],tv:[.65,-.35,0],coffee:[.65,.65],rug:[.65,1.08],table:[-1.30,1.34,0],chairs:[[-1.30,.74,0],[-1.30,1.94,Math.PI]],plant:[1.72,.88]},
+    {sofa:[.55,1.72,Math.PI],tv:[.55,-.25,0],coffee:[.55,.72],rug:[.55,1.15],table:[-1.22,1.32,0],chairs:[[-1.22,.72,0],[-1.22,1.92,Math.PI]],plant:[1.74,.78]},
+    {sofa:[.45,1.65,Math.PI],tv:[.45,-.30,0],coffee:[.45,.68],rug:[.45,1.12],table:[-1.28,1.26,0],chairs:[[-1.28,.66,0],[-1.28,1.86,Math.PI]],plant:[1.72,.72]},
+    {sofa:[.60,1.55,Math.PI],tv:[.60,-.40,0],coffee:[.60,.62],rug:[.60,1.02],table:[-1.20,1.30,0],chairs:[[-1.20,.70,0],[-1.20,1.90,Math.PI]],plant:[1.74,.84]},
+    {sofa:[.35,1.55,Math.PI],tv:[.35,-.40,0],coffee:[.35,.62],rug:[.35,1.02],table:[-1.28,1.28,0],chairs:[[-1.28,.68,0],[-1.28,1.88,Math.PI]],plant:[1.72,.90]},
+    {sofa:[.70,1.62,Math.PI],tv:[.70,-.33,0],coffee:[.70,.67],rug:[.70,1.10],table:[-1.24,1.34,0],chairs:[[-1.24,.74,0],[-1.24,1.94,Math.PI]],plant:[1.74,.75]},
+    {sofa:[.50,1.70,Math.PI],tv:[.50,-.27,0],coffee:[.50,.70],rug:[.50,1.14],table:[-1.30,1.30,0],chairs:[[-1.30,.70,0],[-1.30,1.90,Math.PI]],plant:[1.72,.82]},
+    {sofa:[.60,1.48,Math.PI],tv:[.60,-.47,0],coffee:[.60,.58],rug:[.60,.98],table:[-1.22,1.26,0],chairs:[[-1.22,.66,0],[-1.22,1.86,Math.PI]],plant:[1.74,.88]}
   ];
   function setGroupPose(id,positions,rotations){(sceneGroups[id]||[]).forEach((g,i)=>{const p=positions[i]||positions[0],r=rotations[i]??rotations[0]??0;g.position.set(p[0],0,p[1]);g.rotation.y=r;});}
   function applyRepairLayout(repair){
     const index=Math.max(1,Math.min(20,Number(repair)||1))-1,family=index%10,cycle=Math.floor(index/10);
-    const p=repairLayoutFamilies[family],nudge=cycle===0?-.055:.055,tableNudge=cycle===0?-.035:.035;
-    setGroupPose('sofa',[[p.sofa[0],p.sofa[1]+nudge]],[p.sofa[2]]);setGroupPose('tvConsole',[[p.tv[0],p.tv[1]-nudge]],[p.tv[2]]);
-    setGroupPose('coffeeTable',[[p.coffee[0],p.coffee[1]]],[p.coffee[2]||0]);setGroupPose('rug',[[p.rug[0],p.rug[1]]],[p.rug[2]||0]);
-    const baseTableRight=[0,1,4,7].includes(family);
-    const tableRight=cycle===0?baseTableRight:!baseTableRight;
-    const tableX=tableRight ? 0.80 : 0,tableZ=p.table[1]+tableNudge;
-    setGroupPose('diningTable',[[tableX,tableZ]],[0]);
-    const chairXs=tableRight?[0,1.60]:[-.72,.72];
-    setGroupPose('diningChair',chairXs.map(x=>[x,tableZ]),[Math.PI/2,-Math.PI/2]);
+    const p=repairLayoutFamilies[family],variantShift=cycle===0?-.035:.035;
+    setGroupPose('sofa',[[p.sofa[0]+variantShift,p.sofa[1]]],[p.sofa[2]]);
+    setGroupPose('tvConsole',[[p.tv[0]+variantShift,p.tv[1]]],[p.tv[2]]);
+    setGroupPose('coffeeTable',[[p.coffee[0]+variantShift,p.coffee[1]]],[0]);
+    setGroupPose('rug',[[p.rug[0]+variantShift,p.rug[1]]],[0]);
+    setGroupPose('diningTable',[[p.table[0],p.table[1]]],[p.table[2]||0]);
+    setGroupPose('diningChair',p.chairs.map(c=>[c[0],c[1]]),p.chairs.map(c=>c[2]));
     setGroupPose('plant',[[p.plant[0],p.plant[1]]],[0]);
   }
   function syncFromConfig(next){const previousLayout=config.layout,previousRepair=config.repair,previousSofaExpanded=config.sofaExpanded,previousView=config.view;config={...config,...next};if(!initialized||!scene)return;if(previousView!==config.view&&config.view)setMode(config.view==='firstPerson'?'firstPerson':'orbit');if(previousRepair!==config.repair)applyRepairLayout(config.repair);if(previousSofaExpanded!==config.sofaExpanded)setSofaBedState(config.sofaExpanded);if(cameraMode==='firstPerson'&&previousLayout!==config.layout){fpsPosition.x*=-1;fpsYaw*=-1;}updateStyleMaterials();Object.entries(roomLights).forEach(([room,items])=>{const on=config.lightGroups?.[room]!==false,temp=config.roomTemperatures?.[room]||config.temperature||3000,color=new THREE.Color(palette[temp]||palette[3000]);items.forEach(item=>{item.light.color.copy(color);item.light.intensity=on?(room==='bath'?8:room==='kitchen'?10:13):0;if(item.diffuser){item.diffuser.material.emissive.copy(color);item.diffuser.material.emissiveIntensity=on?1.5:.03;}});const sw=roomSwitches[room];if(sw){sw.rocker.material.color.setHex(on?0x9be8bd:0xc4cbc6);sw.knob.material.color.copy(color);sw.knob.material.emissive.copy(color);sw.knob.material.emissiveIntensity=.22;}});const h=Number(config.hour??18),daylight=Math.max(0,Math.sin((h-6)/12*Math.PI)),night=h<5||h>=22,sky=night?0x15263a:h<7?0xc68a7a:h<11?0xa9d2dc:h<17?0x9dcbd7:h<20?0xd58b6d:0x3d4c73;scene.background.setHex(sky);if(outside?.children?.[0]?.material?.color)outside.children[0].material.color.setHex(sky);sun.intensity=night?.12:.35+daylight*2.15;sun.color.setHex(h<7||h>=17?0xffbd91:0xfff4df);hemi.intensity=night?.28:.48+daylight*.62;if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson')applyFpsCamera();const label=document.getElementById('sceneLayoutLabel');if(label)label.textContent='Планировка '+(config.layout||1);}
