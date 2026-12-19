@@ -122,10 +122,10 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   }
   function makeBathroom(parent,finish){
     const porcelain=mat(0xf4f5f0,.18),steel=mat(0x89948e,.24,.68),wood=mat(finish,.43);
-    const tub=selectableGroup(parent,'bathtub',1.60,-2.05),shell=mat(0xf0f2ed,.24,.08),water=mat(0x9fc3c5,.13,.32,{transparent:true,opacity:.8});
-    tub.rotation.y=Math.PI/2;box(tub,1.68,.46,.76,shell,[0,.24,0]);box(tub,1.57,.055,.65,mat(0xdde8e6,.2),[0,.47,0]);box(tub,1.49,.018,.57,water,[0,.48,0],{castShadow:false});
+    const tub=selectableGroup(parent,'bathtub',1.65,-2.05),shell=mat(0xf0f2ed,.24,.08),water=mat(0x9fc3c5,.13,.32,{transparent:true,opacity:.8});
+    tub.rotation.y=Math.PI/2;box(tub,1.68,.46,.70,shell,[0,.24,0]);box(tub,1.57,.055,.60,mat(0xdde8e6,.2),[0,.47,0]);box(tub,1.49,.018,.54,water,[0,.48,0],{castShadow:false});
     const bathTap=mat(0xbfc9c5,.13,.94);cylinder(tub,.014,.15,bathTap,[.60,.55,-.30]);const tubSpout=new THREE.CatmullRomCurve3([new THREE.Vector3(.60,.62,-.30),new THREE.Vector3(.60,.70,-.22),new THREE.Vector3(.56,.70,-.12),new THREE.Vector3(.48,.62,-.12)]);addMesh(tub,new THREE.TubeGeometry(tubSpout,18,.014,10,false),bathTap,[0,0,0]);cylinder(tub,.026,.018,bathTap,[.60,.56,-.30],[Math.PI/2,0,0]);
-    const vanity=selectableGroup(parent,'vanity',.15,-1.55);box(vanity,.66,.68,.46,wood,[0,.34,0]);box(vanity,.72,.075,.51,mat(0xf2f2eb,.2),[0,.72,0]);box(vanity,.40,.04,.27,mat(0xb4c4bf,.18,.28),[0,.77,.02]);
+    const vanity=selectableGroup(parent,'vanity',.07,-1.75);box(vanity,.66,.68,.46,wood,[0,.34,0]);box(vanity,.72,.075,.51,mat(0xf2f2eb,.2),[0,.72,0]);box(vanity,.40,.04,.27,mat(0xb4c4bf,.18,.28),[0,.77,.02]);
     const basin=mat(0xf5f5ef,.16,.08),mirror=mat(0xe4eeeb,.075,.94);addMesh(vanity,new THREE.SphereGeometry(.18,32,18,0,Math.PI*2,0,Math.PI/2),basin,[0,.79,.02]).scale.set(1,.34,.8);
     cylinder(vanity,.013,.095,steel,[0,.85,-.13]);const tapCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.90,-.13),new THREE.Vector3(0,1.01,-.11),new THREE.Vector3(0,1.04,-.04),new THREE.Vector3(0,.94,.02)]);addMesh(vanity,new THREE.TubeGeometry(tapCurve,20,.013,10,false),steel,[0,0,0]);
     box(vanity,.62,.72,.035,mirror,[0,1.48,-.255],{castShadow:false});box(vanity,.04,.72,.025,steel,[-.32,1.48,-.235],{castShadow:false});box(vanity,.04,.72,.025,steel,[.32,1.48,-.235],{castShadow:false});
@@ -134,7 +134,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     const wc=selectableGroup(parent,'toilet',.22,-2.48);box(wc,.40,.28,.53,porcelain,[0,.14,0]);addMesh(wc,new THREE.SphereGeometry(.22,32,20),porcelain,[0,.45,-.08]);
     const seat=mat(0xffffff,.22),seatRing=addMesh(wc,new THREE.TorusGeometry(.165,.018,10,40),seat,[0,.59,.02],{rotation:[Math.PI/2,0,0]});seatRing.scale.set(1,1.28,1);
     box(wc,.39,.06,.12,mat(0xe2e7e2,.18),[0,.77,-.22]);box(wc,.38,.54,.12,porcelain,[0,.88,-.25]);box(wc,.20,.035,.025,steel,[0,1.17,-.18],{castShadow:false});
-    const washer=selectableGroup(parent,'washer',.82,-1.55),body=mat(0xe7ebe8,.3,.1),dark=mat(0x283330,.16,.25),glass=mat(0x76908c,.14,.38,{transparent:true,opacity:.65});
+    const washer=selectableGroup(parent,'washer',.92,-1.85),body=mat(0xe7ebe8,.3,.1),dark=mat(0x283330,.16,.25),glass=mat(0x76908c,.14,.38,{transparent:true,opacity:.65});
     box(washer,.58,.84,.57,body,[0,.42,0]);cylinder(washer,.205,.025,dark,[0,.40,.30],[Math.PI/2,0,0],48);cylinder(washer,.16,.018,glass,[0,.40,.318],[Math.PI/2,0,0],48);
   }
   function makeSofa(parent,finish){
@@ -147,15 +147,15 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     box(g,.13,.55,.88,dark,[-.84,.55,.02]);box(g,.13,.55,.88,dark,[.84,.55,.02]);
     for(const x of [-.64,.64])box(g,.03,.03,.34,piping,[x,.58,.37],{castShadow:false});
     const slide=new THREE.Group();slide.userData.objectId='sofa';slide.position.set(0,.12,-.45);slide.visible=Boolean(config.sofaExpanded);g.add(slide);
-    box(slide,1.72,.11,1.88,deck,[0,0,.05]);
-    box(slide,1.62,.19,1.80,mattress,[0,.15,.05]);
-    for(const x of [-.43,.43])box(slide,.68,.10,.27,mat(0xe5dfd3,.92),[x,.28,-.63]);
+    box(slide,1.52,.11,1.92,deck,[0,0,.05]);
+    box(slide,1.42,.19,1.82,mattress,[0,.15,.05]);
+    for(const x of [-.38,.38])box(slide,.62,.10,.27,mat(0xe5dfd3,.92),[x,.28,-.63]);
     animatedDoors.set(slide,{open:Boolean(config.sofaExpanded),target:config.sofaExpanded?1:0,slide:true,closedZ:-.45,openZ:.42,backrest,cushions});
     return g;
   }
   function makeDining(parent,finish){
     const table=selectableGroup(parent,'diningTable',-1.0,-.55),top=mat(finish,.35),legs=mat(0x514638,.5);
-    box(table,1,.07,.62,top,[0,.74,0]);for(const x of [-.42,.42])for(const z of [-.24,.24])box(table,.055,.72,.055,legs,[x,.36,z]);
+    box(table,.95,.07,.60,top,[0,.74,0]);for(const x of [-.39,.39])for(const z of [-.23,.23])box(table,.055,.72,.055,legs,[x,.36,z]);
     const makeChair=()=>{const chair=selectableGroup(parent,'diningChair',-1,.03),fabric=mat(config.style?.sofa||0x99978c,.85);
       box(chair,.48,.12,.48,fabric,[0,.47,0]);box(chair,.48,.56,.08,fabric,[0,.78,-.20]);
       for(const x of [-.18,.18])for(const z of [-.17,.17])box(chair,.035,.45,.035,legs,[x,.22,z]);return chair;};
@@ -163,9 +163,9 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   }
   function makeCoffeeTable(parent,finish){
     const g=selectableGroup(parent,'coffeeTable',0,.48),wood=mat(finish,.34),metal=mat(0x554f43,.46,.38);
-    box(g,.92,.065,.54,wood,[0,.43,0]);
-    box(g,.84,.025,.46,mat(0xebe6db,.32),[0,.478,0]);
-    for(const x of [-.38,.38])for(const z of [-.20,.20])box(g,.045,.40,.045,metal,[x,.20,z]);
+    box(g,.90,.065,.52,wood,[0,.43,0]);
+    box(g,.82,.025,.44,mat(0xebe6db,.32),[0,.478,0]);
+    for(const x of [-.36,.36])for(const z of [-.19,.19])box(g,.045,.40,.045,metal,[x,.20,z]);
     return g;
   }
   function makeMedia(parent,finish){
@@ -239,7 +239,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     function lamp(room,x,z){addMesh(apartment,new THREE.CylinderGeometry(.16,.18,.055,48),mat(0x242d28,.3,.65),[x,2.46,z]);const diffuser=addMesh(apartment,new THREE.CircleGeometry(.135,48),new THREE.MeshStandardMaterial({color:0xfff0d7,emissive:0xffd7a5,emissiveIntensity:1.3,roughness:.2}),[x,2.425,z],{rotation:[-Math.PI/2,0,0],castShadow:false});const light=new THREE.PointLight(0xffd0a0,12,5.2,2);light.position.set(x,2.24,z);apartment.add(light);if(!roomLights[room])roomLights[room]=[];roomLights[room].push({light,diffuser});}
     lamp('living',.55,1.0);lamp('living',.55,-.25);lamp('kitchen',-1.55,-.05);lamp('bath',1.05,-2.1);cylinder(apartment,.018,.48,mat(0x4a5049,.25,.6),[-.78,2.18,-.55]);cylinder(apartment,.19,.10,mat(0x9e8a68,.3,.55),[-.78,1.92,-.55]);const pendant=new THREE.PointLight(0xffd4a3,10,3.4,2);pendant.position.set(-.78,1.84,-.55);apartment.add(pendant);roomLights.living.push({light:pendant,diffuser:null});
     addWallControl(apartment,'switchLiving','living',-2.005,1.03,2.28,Math.PI/2);addWallControl(apartment,'switchKitchen','kitchen',-2.005,1.03,-.25,Math.PI/2);addWallControl(apartment,'switchBath','bath',2.005,1.03,-1.30,-Math.PI/2);
-    addOutlet(apartment,'outletTV',2.004,.30,-.85,-Math.PI/2);addOutlet(apartment,'outletSofa',-2.004,.30,1.85,Math.PI/2);addOutlet(apartment,'outletCounter',-2.005,1.04,-.15,Math.PI/2);addOutlet(apartment,'outletFridge',-2.005,.30,-1.02,Math.PI/2);addOutlet(apartment,'outletWasher',-.465,1.10,-1.55,Math.PI/2);
+    addOutlet(apartment,'outletTV',2.004,.30,-.85,-Math.PI/2);addOutlet(apartment,'outletSofa',-2.004,.30,1.85,Math.PI/2);addOutlet(apartment,'outletCounter',-2.005,1.04,-.15,Math.PI/2);addOutlet(apartment,'outletFridge',-2.005,.30,-1.02,Math.PI/2);addOutlet(apartment,'outletWasher',.92,.34,-1.045,0);
     applyRepairLayout(initial.repair||1);if(initial.sofaExpanded)setSofaBedState(true);syncFromConfig(initial);if(initial.view==='firstPerson')setMode('firstPerson');renderer.domElement.addEventListener('pointerdown',onPointerDown);renderer.domElement.addEventListener('pointerdown',onLookStart);renderer.domElement.addEventListener('pointermove',onLookMove);renderer.domElement.addEventListener('pointerup',onLookEnd);renderer.domElement.addEventListener('pointercancel',onLookEnd);animate();resize();}
   function addWall(parent,w,h,d,pos,material){return box(parent,w,h,d,material,pos);}
   function makeSwingDoor(parent,id,x,z,width,height,material,openAngle){
@@ -289,7 +289,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     if(z>2.96&&z<3.12&&Math.abs(localX)>.62)return true;
     const dividerCross=(z< -1.02&&z> -1.15);
     if(dividerCross&&(localX<.75||localX>1.445))return true;
-    const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.30],kitchen:[1.35,.61],fridge:[.58,.62],bathtub:[.76,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:config.sofaExpanded?[1.80,1.9]:[1.80,.86],tvConsole:[1.18,.44],diningTable:[1,.62],diningChair:[.48,.48]};
+    const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.30],kitchen:[1.35,.61],fridge:[.58,.62],bathtub:[.76,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:config.sofaExpanded?[1.80,1.9]:[1.80,.86],tvConsole:[1.18,.44],diningTable:[.95,.60],diningChair:[.48,.48]};
     for(const [id,size] of Object.entries(footprints)){for(const g of sceneGroups[id]||[]){const w=Math.abs(Math.cos(g.rotation.y))*size[0]+Math.abs(Math.sin(g.rotation.y))*size[1],d=Math.abs(Math.sin(g.rotation.y))*size[0]+Math.abs(Math.cos(g.rotation.y))*size[1];if(Math.abs(localX-g.position.x)<w/2+.16&&Math.abs(z-g.position.z)<d/2+.16)return true;}}
     return false;
   }
@@ -330,8 +330,8 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     setGroupPose('tvConsole',[[p.tv[0]+variantShift,p.tv[1]]],[p.tv[2]]);
     setGroupPose('coffeeTable',[[p.coffee[0]+variantShift,p.coffee[1]]],[0]);
     setGroupPose('rug',[[p.rug[0]+variantShift,p.rug[1]]],[0]);
-    setGroupPose('diningTable',[[p.table[0],p.table[1]]],[p.table[2]||0]);
-    setGroupPose('diningChair',p.chairs.map(c=>[c[0],c[1]]),p.chairs.map(c=>c[2]));
+    setGroupPose('diningTable',[[p.table[0]+.20,p.table[1]]],[p.table[2]||0]);
+    setGroupPose('diningChair',p.chairs.map(c=>[c[0]+.20,c[1]]),p.chairs.map(c=>c[2]));
     setGroupPose('plant',[[p.plant[0],p.plant[1]]],[0]);
   }
   function syncFromConfig(next){const previousLayout=config.layout,previousRepair=config.repair,previousSofaExpanded=config.sofaExpanded,previousView=config.view;config={...config,...next};if(!initialized||!scene)return;if(previousView!==config.view&&config.view)setMode(config.view==='firstPerson'?'firstPerson':'orbit');if(previousRepair!==config.repair)applyRepairLayout(config.repair);if(previousSofaExpanded!==config.sofaExpanded)setSofaBedState(config.sofaExpanded);if(cameraMode==='firstPerson'&&previousLayout!==config.layout){fpsPosition.x*=-1;fpsYaw*=-1;}updateStyleMaterials();Object.entries(roomLights).forEach(([room,items])=>{const on=config.lightGroups?.[room]!==false,temp=config.roomTemperatures?.[room]||config.temperature||3000,color=new THREE.Color(palette[temp]||palette[3000]);items.forEach(item=>{item.light.color.copy(color);item.light.intensity=on?(room==='bath'?8:room==='kitchen'?10:13):0;if(item.diffuser){item.diffuser.material.emissive.copy(color);item.diffuser.material.emissiveIntensity=on?1.5:.03;}});const sw=roomSwitches[room];if(sw){sw.rocker.material.color.setHex(on?0x9be8bd:0xc4cbc6);sw.knob.material.color.copy(color);sw.knob.material.emissive.copy(color);sw.knob.material.emissiveIntensity=.22;}});const h=Number(config.hour??18),daylight=Math.max(0,Math.sin((h-6)/12*Math.PI)),night=h<5||h>=22,sky=night?0x15263a:h<7?0xc68a7a:h<11?0xa9d2dc:h<17?0x9dcbd7:h<20?0xd58b6d:0x3d4c73;scene.background.setHex(sky);if(outside?.children?.[0]?.material?.color)outside.children[0].material.color.setHex(sky);sun.intensity=night?.12:.35+daylight*2.15;sun.color.setHex(h<7||h>=17?0xffbd91:0xfff4df);hemi.intensity=night?.28:.48+daylight*.62;if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson')applyFpsCamera();const label=document.getElementById('sceneLayoutLabel');if(label)label.textContent='Планировка '+(config.layout||1);}
