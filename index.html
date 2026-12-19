@@ -697,8 +697,8 @@
         $('objectDescription').textContent=o.description;
         $('objectIcon').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${iconSvg[o.icon]||iconSvg.sofa}</svg>`;
         $('objectStyle').textContent=styles[state.repair-1].name;
-        const canOpen=['wardrobe','shoeCabinet','kitchen','vanity','tvConsole'].includes(state.object);
-        $('objectAction').hidden=!canOpen;
+        const canOpen=['wardrobe','kitchen','vanity'].includes(state.object);
+        $('objectAction').hidden=!canOpen || state.view!=='3d';
         $('objectAction').textContent=window.FORMA3D?.isObjectOpen?.(state.object)?'Закрыть фасады':'Открыть фасады';
       }
       function updateObjectSelection(){
@@ -776,6 +776,7 @@
           $('planWrap').style.background=`linear-gradient(145deg,${s.floorA}22,${s.accent}17),radial-gradient(ellipse at 48% 42%,#18271e,#0c130f 72%)`;
         } else if(view==='3d') {
           $('stageTitle').textContent=`3D-визуализация · вариант ${state.layout}`;
+          renderObject();
           $('stageSubtitle').textContent='Перспектива · нажимайте на мебель, электроустановку и выключатели';
           $('planSvg').style.display='none';
           $('threeRoot').hidden=false;
@@ -842,5 +843,9 @@
       syncScene();
     })();
   </script>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}
+  </script>
+  <script type="module" src="./three-scene.js"></script>
 </body>
 </html>
