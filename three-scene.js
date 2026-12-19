@@ -38,7 +38,25 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   function selectableGroup(parent,id,x=0,z=0){const g=new THREE.Group();g.userData.objectId=id;g.position.set(x,0,z);parent.add(g);selectable.push(g);if(!sceneGroups[id])sceneGroups[id]=[];sceneGroups[id].push(g);return g;}
   function woodTexture(base){const c=document.createElement('canvas');c.width=512;c.height=512;const ctx=c.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,512,512);for(let i=0;i<42;i++){const y=i*13+Math.random()*5;ctx.strokeStyle=i%3?'rgba(75,53,31,.10)':'rgba(255,255,255,.13)';ctx.lineWidth=i%5===0?2:1;ctx.beginPath();ctx.moveTo(0,y);for(let x=0;x<=512;x+=32)ctx.lineTo(x,y+Math.sin((x+i)*.037)*2.1+Math.random()*1.2);ctx.stroke();}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2.4,3.8);return t;}
   function tileTexture(base){const c=document.createElement('canvas');c.width=512;c.height=512;const ctx=c.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,512,512);ctx.strokeStyle='rgba(70,80,74,.22)';ctx.lineWidth=3;for(let x=0;x<=512;x+=128){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,512);ctx.stroke();}for(let y=0;y<=512;y+=128){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(512,y);ctx.stroke();}ctx.strokeStyle='rgba(255,255,255,.17)';ctx.lineWidth=2;for(let x=4;x<512;x+=128)for(let y=4;y<512;y+=128){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+116,y+116);ctx.stroke();}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.8,2.5);return t;}
-  function makeWardrobe(parent,finish){const g=selectableGroup(parent,'wardrobe',-1.68,-2.28),body=mat(finish,.48),inner=mat(0x5b5146,.8),handle=mat(0xb9a57e,.24,.72);g.rotation.y=Math.PI/2;box(g,1.22,2.32,.59,body,[0,1.16,0]);box(g,1.13,2.20,.025,inner,[0,1.16,.306],{castShadow:false});for(let i=0;i<2;i++){const hinge=new THREE.Group();hinge.position.set(i===0?-.61:0,1.16,.325);g.add(hinge);box(hinge,.605,2.19,.045,body,[.3025,0,0]);cylinder(hinge,.012,.06,handle,[i===0?.52:.085,0,.056],[Math.PI/2,0,0],20);animatedDoors.set(hinge,{open:false,target:0,openAngle:i===0?-1.12:1.12});}box(g,1.1,.035,.43,inner,[0,1.85,0]);cylinder(g,.018,1.02,handle,[.13,2.04,-.11],[0,0,Math.PI/2],20);return g;}
+  function makeWardrobe(parent,finish){
+    const g=selectableGroup(parent,'wardrobe',-1.68,-2.28),body=mat(finish,.42),inner=mat(0x5b5146,.8),handle=mat(0xb9a57e,.18,.82);
+    g.rotation.y=Math.PI/2;
+    box(g,1.22,2.32,.59,body,[0,1.16,0]);box(g,1.13,2.20,.025,inner,[0,1.16,.306],{castShadow:false});
+    for(let i=0;i<2;i++){
+      const hinge=new THREE.Group();hinge.position.set(i===0?-.61:0,1.16,.325);g.add(hinge);
+      box(hinge,.605,2.19,.045,body,[.3025,0,0]);
+      cylinder(hinge,.012,.06,handle,[i===0?.52:.085,0,.056],[Math.PI/2,0,0],20);
+      for(const y of [-.84,.84]){
+        cylinder(hinge,.018,.065,handle,[i===0?.055:.55,y,-.015],[Math.PI/2,0,0],18);
+        box(hinge,.045,.07,.018,mat(0x7d8981,.26,.68),[i===0?.065:.54,y,.045],{castShadow:false});
+      }
+      animatedDoors.set(hinge,{open:false,target:0,openAngle:i===0?-1.12:1.12});
+    }
+    // Hanging rail and a quiet illuminated interior visible when the doors open.
+    cylinder(g,.014,1.02,handle,[.13,2.04,-.11],[0,0,Math.PI/2],24);
+    for(let i=0;i<4;i++){const hanger=new THREE.Group();g.add(hanger);hanger.position.set(-.34+i*.22,1.91,.05);const metal=mat(0xb8c1bc,.22,.78);cylinder(hanger,.008,.18,metal,[0,-.08,0],[0,0,Math.PI/2],12);box(hanger,.012,.20,.012,mat(0x9a8d7b,.8),[0,-.19,0]);}
+    return g;
+  }
   function makeKitchen(parent,finish){
     const g=selectableGroup(parent,'kitchen',-1.55,-.25),base=mat(finish,.4),steel=mat(0x89928d,.24,.82),dark=mat(0x303a36,.22,.38);
     g.rotation.y=Math.PI/2;
