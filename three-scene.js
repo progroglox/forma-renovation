@@ -37,7 +37,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   function box(parent,w,h,d,material,position,options={}){return addMesh(parent,new THREE.BoxGeometry(w,h,d),material,position,options);}
   function cylinder(parent,r,h,material,position,rotation=[0,0,0],segments=32){return addMesh(parent,new THREE.CylinderGeometry(r,r,h,segments),material,position,{rotation});}
   function selectableGroup(parent,id,x=0,z=0){const g=new THREE.Group();g.userData.objectId=id;g.position.set(x,0,z);parent.add(g);selectable.push(g);if(!sceneGroups[id])sceneGroups[id]=[];sceneGroups[id].push(g);return g;}
-  function woodTexture(base){const c=document.createElement('canvas');c.width=512;c.height=512;const ctx=c.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,512,512);for(let i=0;i<42;i++){const y=i*13+Math.random()*5;ctx.strokeStyle=i%3?'rgba(75,53,31,.10)':'rgba(255,255,255,.13)';ctx.lineWidth=i%5===0?2:1;ctx.beginPath();ctx.moveTo(0,y);for(let x=0;x<=512;x+=32)ctx.lineTo(x,y+Math.sin((x+i)*.037)*2.1+Math.random()*1.2);ctx.stroke();}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2.4,3.8);return t;}
+  function woodTexture(base){const c=document.createElement('canvas');c.width=512;c.height=512;const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,512,512);for(let i=0;i<42;i++){const y=i*13+Math.random()*5;ctx.strokeStyle=i%3?'rgba(75,53,31,.10)':'rgba(255,255,255,.13)';ctx.lineWidth=i%5===0?2:1;ctx.beginPath();ctx.moveTo(0,y);for(let x=0;x<=512;x+=32)ctx.lineTo(x,y+Math.sin((x+i)*.037)*2.1+Math.random()*1.2);ctx.stroke();}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2.4,3.8);return t;}
   function tileTexture(base){const c=document.createElement('canvas');c.width=512;c.height=512;const ctx=c.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,512,512);ctx.strokeStyle='rgba(70,80,74,.22)';ctx.lineWidth=3;for(let x=0;x<=512;x+=128){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,512);ctx.stroke();}for(let y=0;y<=512;y+=128){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(512,y);ctx.stroke();}ctx.strokeStyle='rgba(255,255,255,.17)';ctx.lineWidth=2;for(let x=4;x<512;x+=128)for(let y=4;y<512;y+=128){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+116,y+116);ctx.stroke();}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.8,2.5);return t;}
   function wallFinishMaps(base,type){
     const c=document.createElement('canvas');c.width=512;c.height=512;const ctx=c.getContext('2d');
@@ -109,13 +109,13 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     }
     // Sink stays toward the entry end; the two-burner hob stays lower in the niche, exactly as drawn.
     const sinkGroup=new THREE.Group();sinkGroup.userData.objectId='kitchenSink';g.add(sinkGroup);
-    box(sinkGroup,.40,.018,.30,mat(0x8e9995,.2,.72),[.42,.995,-.06]);
-    box(sinkGroup,.33,.018,.23,mat(0x27332e,.17,.48),[.42,1.005,-.06]);
+    box(sinkGroup,.50,.018,.36,mat(0x8e9995,.2,.72),[.42,.995,-.06]);
+    box(sinkGroup,.42,.018,.28,mat(0x27332e,.17,.48),[.42,1.005,-.06]);
     cylinder(sinkGroup,.014,.16,steel,[.60,1.08,-.16]);
     const faucetCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(.60,1.15,-.16),new THREE.Vector3(.60,1.25,-.13),new THREE.Vector3(.54,1.28,-.05),new THREE.Vector3(.46,1.22,-.05)]);
     addMesh(sinkGroup,new THREE.TubeGeometry(faucetCurve,24,.014,10,false),steel,[0,0,0]);
     const hobGroup=new THREE.Group();hobGroup.userData.objectId='cooktop';g.add(hobGroup);
-    box(hobGroup,.62,.035,.53,mat(0x202522,.12,.48),[-.36,.968,0]);
+    box(hobGroup,.60,.035,.52,mat(0x202522,.12,.48),[-.36,.968,0]);
     for(const x of [-.48,-.23])for(const z of [-.13,.12])cylinder(hobGroup,.09,.007,mat(0x454a48,.16,.38),[x,.99,z],[0,0,0],40);
     // Compact under-cabinet extractor directly above the hob, not in the walking aisle.
     const hood=selectableGroup(parent,'rangeHood',-1.68,.39);hood.rotation.y=Math.PI/2;
@@ -127,17 +127,17 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     // Refrigerator sits at the head of the same run, not opposite the base cabinets.
     const fridge=selectableGroup(parent,'fridge',-1.68,-1.02),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
     fridge.rotation.y=Math.PI/2;
-    box(fridge,.54,1.82,.045,white,[0,.94,-.285]);
-    box(fridge,.045,1.82,.60,white,[-.27,.94,0]);box(fridge,.045,1.82,.60,white,[.27,.94,0]);
-    box(fridge,.58,.055,.62,white,[0,.035,0]);box(fridge,.58,.055,.62,white,[0,1.845,0]);
-    box(fridge,.50,1.70,.012,inner,[0,.94,-.255],{castShadow:false});
+    box(fridge,.56,1.82,.045,white,[0,.94,-.305]);
+    box(fridge,.045,1.82,.65,white,[-.28,.94,0]);box(fridge,.045,1.82,.65,white,[.28,.94,0]);
+    box(fridge,.60,.055,.65,white,[0,.035,0]);box(fridge,.60,.055,.65,white,[0,1.845,0]);
+    box(fridge,.56,1.70,.012,inner,[0,.94,-.275],{castShadow:false});
     for(const y of [.48,.91,1.31]){
-      box(fridge,.51,.025,.51,glass,[0,y,0],{castShadow:false});
-      box(fridge,.50,.014,.035,mat(0x9ca9a2,.18,.5),[0,y+.018,.23],{castShadow:false});
+      box(fridge,.55,.025,.56,glass,[0,y,0],{castShadow:false});
+      box(fridge,.54,.014,.035,mat(0x9ca9a2,.18,.5),[0,y+.018,.25],{castShadow:false});
     }
     for(const y of [.16,.34]){
-      box(fridge,.49,.13,.48,bin,[0,y,.045]);
-      box(fridge,.49,.018,.025,mat(0x9daea7,.22,.24),[0,y+.065,.29],{castShadow:false});
+      box(fridge,.53,.13,.51,bin,[0,y,.045]);
+      box(fridge,.53,.018,.025,mat(0x9daea7,.22,.24),[0,y+.065,.30],{castShadow:false});
     }
     const bottle=mat(0x8cb5a2,.2,.08),juice=mat(0xd6a15f,.24,.03),jar=mat(0xdce3dc,.22,.06),food=mat(0x9cae78,.8);
     for(const [x,z] of [[-.16,.08],[.05,.08],[.18,.08]]){
@@ -149,8 +149,8 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     for(const x of [-.15,0,.15])addMesh(fridge,new THREE.SphereGeometry(.055,16,12),food,[x,1.43,.08]);
     const fridgeLamp=new THREE.PointLight(0xffefcf,2.4,1.9,2);fridgeLamp.position.set(-.20,1.62,.12);fridge.add(fridgeLamp);
     const hinge=new THREE.Group();hinge.position.set(-.29,.94,.325);fridge.add(hinge);
-    box(hinge,.58,1.82,.045,mat(0xf0f2ef,.24,.12),[.29,0,0]);
-    box(hinge,.53,1.73,.012,mat(0xf8f8f3,.42),[.29,0,-.026],{castShadow:false});
+    box(hinge,.60,1.82,.045,mat(0xf0f2ef,.24,.12),[.30,0,0]);
+    box(hinge,.56,1.73,.012,mat(0xf8f8f3,.42),[.30,0,-.026],{castShadow:false});
     for(const y of [-.52,.02,.52]){
       box(hinge,.43,.10,.10,bin,[.29,y,-.095]);
       box(hinge,.43,.018,.018,steel,[.29,y-.04,-.15],{castShadow:false});
@@ -164,17 +164,17 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     const tub=selectableGroup(parent,'bathtub',1.65,-2.05),shell=mat(0xf0f2ed,.24,.08),water=mat(0x9fc3c5,.13,.32,{transparent:true,opacity:.8});
     tub.rotation.y=Math.PI/2;box(tub,1.68,.46,.70,shell,[0,.24,0]);box(tub,1.57,.055,.60,mat(0xdde8e6,.2),[0,.47,0]);box(tub,1.49,.018,.54,water,[0,.48,0],{castShadow:false});
     const bathTap=mat(0xbfc9c5,.13,.94);cylinder(tub,.014,.15,bathTap,[.60,.55,-.30]);const tubSpout=new THREE.CatmullRomCurve3([new THREE.Vector3(.60,.62,-.30),new THREE.Vector3(.60,.70,-.22),new THREE.Vector3(.56,.70,-.12),new THREE.Vector3(.48,.62,-.12)]);addMesh(tub,new THREE.TubeGeometry(tubSpout,18,.014,10,false),bathTap,[0,0,0]);cylinder(tub,.026,.018,bathTap,[.60,.56,-.30],[Math.PI/2,0,0]);
-    const vanity=selectableGroup(parent,'vanity',.07,-1.75);box(vanity,.66,.68,.46,wood,[0,.34,0]);box(vanity,.72,.075,.51,mat(0xf2f2eb,.2),[0,.72,0]);box(vanity,.40,.04,.27,mat(0xb4c4bf,.18,.28),[0,.77,.02]);
+    const vanity=selectableGroup(parent,'vanity',.07,-1.75);box(vanity,.60,.68,.44,wood,[0,.34,0]);box(vanity,.66,.075,.48,mat(0xf2f2eb,.2),[0,.72,0]);box(vanity,.40,.04,.27,mat(0xb4c4bf,.18,.28),[0,.77,.02]);
     const basin=mat(0xf5f5ef,.16,.08),mirror=mat(0xe4eeeb,.075,.94);addMesh(vanity,new THREE.SphereGeometry(.18,32,18,0,Math.PI*2,0,Math.PI/2),basin,[0,.79,.02]).scale.set(1,.34,.8);
     cylinder(vanity,.013,.095,steel,[0,.85,-.13]);const tapCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.90,-.13),new THREE.Vector3(0,1.01,-.11),new THREE.Vector3(0,1.04,-.04),new THREE.Vector3(0,.94,.02)]);addMesh(vanity,new THREE.TubeGeometry(tapCurve,20,.013,10,false),steel,[0,0,0]);
-    box(vanity,.62,.72,.035,mirror,[0,1.48,-.255],{castShadow:false});box(vanity,.04,.72,.025,steel,[-.32,1.48,-.235],{castShadow:false});box(vanity,.04,.72,.025,steel,[.32,1.48,-.235],{castShadow:false});
+    box(vanity,.58,.72,.035,mirror,[0,1.48,-.245],{castShadow:false});box(vanity,.035,.72,.025,steel,[-.30,1.48,-.225],{castShadow:false});box(vanity,.035,.72,.025,steel,[.30,1.48,-.225],{castShadow:false});
     for(const x of [-.12,.12]){const door=new THREE.Group();door.position.set(x-.12,.36,.235);vanity.add(door);box(door,.24,.59,.025,wood,[.12,0,0]);cylinder(door,.012,.045,steel,[.205,0,.027],[Math.PI/2,0,0],16);animatedDoors.set(door,{open:false,target:0,openAngle:-.78});}
     // Mirror frame and high-reflectance glass are modelled above the basin.
-    const wc=selectableGroup(parent,'toilet',.22,-2.48);box(wc,.40,.28,.53,porcelain,[0,.14,0]);addMesh(wc,new THREE.SphereGeometry(.22,32,20),porcelain,[0,.45,-.08]);
+    const wc=selectableGroup(parent,'toilet',.22,-2.48);box(wc,.40,.28,.62,porcelain,[0,.14,0]);addMesh(wc,new THREE.SphereGeometry(.22,32,20),porcelain,[0,.45,-.08]);
     const seat=mat(0xffffff,.22),seatRing=addMesh(wc,new THREE.TorusGeometry(.165,.018,10,40),seat,[0,.59,.02],{rotation:[Math.PI/2,0,0]});seatRing.scale.set(1,1.28,1);
     box(wc,.39,.06,.12,mat(0xe2e7e2,.18),[0,.77,-.22]);box(wc,.38,.54,.12,porcelain,[0,.88,-.25]);box(wc,.20,.035,.025,steel,[0,1.17,-.18],{castShadow:false});
     const washer=selectableGroup(parent,'washer',.92,-1.85),body=mat(0xe7ebe8,.3,.1),dark=mat(0x283330,.16,.25),glass=mat(0x76908c,.14,.38,{transparent:true,opacity:.65});
-    box(washer,.58,.84,.57,body,[0,.42,0]);cylinder(washer,.205,.025,dark,[0,.40,.30],[Math.PI/2,0,0],48);cylinder(washer,.16,.018,glass,[0,.40,.318],[Math.PI/2,0,0],48);
+    box(washer,.60,.84,.48,body,[0,.42,0]);cylinder(washer,.205,.025,dark,[0,.40,.255],[Math.PI/2,0,0],48);cylinder(washer,.16,.018,glass,[0,.40,.273],[Math.PI/2,0,0],48);
   }
   function makeSofa(parent,finish){
     const g=selectableGroup(parent,'sofa',.55,1.60),fabric=mat(finish,.91),dark=mat(0x464d47,.78),piping=mat(0xc8c1ad,.82),deck=mat(0x6a726a,.65),mattress=mat(finish,.88);
@@ -194,7 +194,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   }
   function makeDining(parent,finish){
     const table=selectableGroup(parent,'diningTable',-1.0,-.55),top=mat(finish,.35),legs=mat(0x514638,.5);
-    box(table,.95,.07,.60,top,[0,.74,0]);for(const x of [-.39,.39])for(const z of [-.23,.23])box(table,.055,.72,.055,legs,[x,.36,z]);
+    box(table,1.00,.07,.60,top,[0,.74,0]);for(const x of [-.42,.42])for(const z of [-.23,.23])box(table,.055,.72,.055,legs,[x,.36,z]);
     const makeChair=()=>{const chair=selectableGroup(parent,'diningChair',-1,.03),fabric=mat(config.style?.sofa||0x99978c,.85);
       box(chair,.45,.12,.50,fabric,[0,.47,0]);box(chair,.45,.56,.08,fabric,[0,.78,-.21]);
       for(const x of [-.17,.17])for(const z of [-.18,.18])box(chair,.035,.45,.035,legs,[x,.22,z]);return chair;};
