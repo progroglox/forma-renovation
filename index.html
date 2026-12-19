@@ -115,6 +115,12 @@
     .scene-live { width:6px; height:6px; border-radius:50%; background:#63e5a5; box-shadow:0 0 10px #63e5a5; }
     .scene-hud-divider { color:#71877a; }
     .scene-tip { color:#a0b0a5; background:rgba(5,12,8,.88); padding:10px 13px 12px; text-align:center; font-size:10px; line-height:1.45; }
+    .fps-look-hint { position:absolute; z-index:5; top:54px; left:50%; transform:translateX(-50%); white-space:nowrap; padding:9px 13px; border:1px solid rgba(220,243,229,.16); border-radius:999px; background:rgba(5,12,8,.75); backdrop-filter:blur(12px); color:#d5e7db; font-size:9px; letter-spacing:.08em; pointer-events:none; }
+    .fps-look-dot { display:inline-block; width:6px; height:6px; margin-right:6px; border-radius:50%; background:#63e5a5; box-shadow:0 0 9px #63e5a5; }
+    .fps-controls { position:absolute; z-index:6; right:14px; bottom:62px; display:grid; grid-template-columns:repeat(3,44px); grid-template-rows:repeat(3,44px); gap:5px; touch-action:none; }
+    .fps-controls[hidden],.fps-look-hint[hidden] { display:none !important; }
+    .fps-move-btn { width:44px; height:44px; border:1px solid rgba(220,243,229,.25); border-radius:13px; color:#e7f2eb; background:rgba(5,13,9,.75); backdrop-filter:blur(12px); box-shadow:0 5px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.1); font-size:23px; line-height:1; cursor:pointer; padding:0; opacity:1; touch-action:none; user-select:none; -webkit-user-select:none; }
+    .fps-move-btn:active { background:rgba(55,178,119,.82); border-color:#79e0ad; transform:scale(.96); }
     .scene-error { margin:16px; padding:13px; border:1px solid rgba(255,155,122,.24); border-radius:12px; color:#ffc0a8; background:rgba(150,55,34,.12); font-size:12px; }
     .physical-control-note { display:flex; gap:10px; align-items:flex-start; padding:12px; border:1px solid rgba(72,214,154,.16); border-radius:13px; background:rgba(72,214,154,.055); margin-bottom:15px; }
     .physical-note-icon { flex:0 0 28px; height:28px; display:grid; place-items:center; border-radius:9px; color:#07150e; background:linear-gradient(145deg,#8af0bd,#25a875); font-size:18px; }
@@ -124,7 +130,7 @@
     .object-action { margin-top:12px; width:100%; border:1px solid color-mix(in srgb,var(--repair-accent) 35%,transparent); border-radius:11px; padding:10px 12px; background:color-mix(in srgb,var(--repair-accent) 10%,transparent); color:#bdf3d5; font-size:11px; font-weight:700; cursor:pointer; }
     .object-action:hover { background:color-mix(in srgb,var(--repair-accent) 18%,transparent); }
     .view-toggle { flex-wrap:wrap; }
-    @media (max-width:760px) { .three-root { min-height:430px; } #threeMount { height:470px; min-height:390px; } .scene-hud { left:9px; top:9px; font-size:8px; gap:6px; } .scene-tip { font-size:9px; } }
+    @media (max-width:760px) { .three-root { min-height:430px; } #threeMount { height:510px; min-height:430px; } .scene-hud { left:9px; top:9px; font-size:8px; gap:6px; } .scene-tip { font-size:9px; } .fps-controls { right:12px; bottom:58px; grid-template-columns:repeat(3,42px); grid-template-rows:repeat(3,42px); gap:4px; } .fps-move-btn { width:42px; height:42px; } .fps-look-hint { top:49px; font-size:8px; } }
 
     .materials-board { width:100%; min-height:520px; padding:clamp(16px,3vw,28px); align-content:start; gap:12px; }
     .materials-board:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -287,7 +293,8 @@
           <div><div class="stage-title" id="stageTitle">Планировка · вариант 1</div><div class="stage-subtitle" id="stageSubtitle">Вид сверху · нажмите на предмет, чтобы узнать размеры</div></div>
           <div class="view-toggle" role="group" aria-label="Режим просмотра">
             <button class="view-btn active" data-view="plan" aria-pressed="true">План</button>
-            <button class="view-btn" data-view="3d" aria-pressed="false">3D</button>
+            <button class="view-btn" data-view="3d" aria-pressed="false">3D визуализация</button>
+            <button class="view-btn" data-view="firstPerson" aria-pressed="false">3D первое лицо</button>
             <button class="view-btn" data-view="materials" aria-pressed="false">Материалы</button>
           </div>
         </div>
@@ -514,6 +521,12 @@
           <div class="three-root" id="threeRoot" hidden>
             <div class="scene-hud"><span class="scene-live"></span><span>ИНТЕРАКТИВНАЯ 3D-СЦЕНА</span><span class="scene-hud-divider">·</span><span id="sceneLayoutLabel">Планировка 1</span></div>
             <div id="threeMount" aria-label="Трёхмерная модель квартиры"></div>
+            <div class="fps-look-hint" id="fpsLookHint" hidden><span class="fps-look-dot"></span> СВАЙПОМ ОСМАТРИВАЙТЕСЬ ПО СТОРОНАМ</div>
+            <div class="fps-controls" id="fpsControls" hidden aria-label="Перемещение по квартире">
+              <span></span><button class="fps-move-btn" data-move="forward" aria-label="Вперёд">↑</button><span></span>
+              <button class="fps-move-btn" data-move="left" aria-label="Влево">←</button><span></span><button class="fps-move-btn" data-move="right" aria-label="Вправо">→</button>
+              <span></span><button class="fps-move-btn" data-move="back" aria-label="Назад">↓</button><span></span>
+            </div>
             <div class="scene-tip">Перетаскивайте для поворота · двумя пальцами меняйте масштаб · нажимайте на предметы, выключатели и розетки</div>
             <div class="scene-error" id="sceneError" hidden>Не удалось запустить 3D-графику. Откройте страницу в актуальном Safari или Chrome.</div>
           </div>
@@ -589,7 +602,17 @@
         {id:7,name:'Мягкая роскошь',sub:'Кремовый камень · бронза',description:'Более выразительный премиальный интерьер: камень с мягким рисунком, спокойные кремовые ткани, бронзовые детали и тщательно выстроенный свет.',features:['камень под мрамор','бронза','мягкие панели'],accent:'#c69b74',floorA:'#c9bda9',floorB:'#9e8e7d',cabinet:'#e2d6c6',sofa:'#b9a99a',rug:'#e5d9c7',tile:'#d9d2c8',metal:'#9d8064',mood:'Мягкая, камерная и немного роскошная.'},
         {id:8,name:'Стиль середины века',sub:'Орех · олива · терракота',description:'Мебель с характерными округлыми силуэтами, ореховый шпон, приглушённый оливковый и терракотовый. Интерьер выглядит живым и индивидуальным.',features:['ореховый шпон','оливковый текстиль','терракотовые акценты'],accent:'#d07b57',floorA:'#ad8e6c',floorB:'#846747',cabinet:'#9d7855',sofa:'#7d8065',rug:'#c7ae8f',tile:'#bcb4a7',metal:'#766b5b',mood:'Насыщенная, тёплая и немного ретро.'},
         {id:9,name:'Эко-минимализм',sub:'Натуральные материалы · зелень',description:'Природная палитра, фактурное дерево, камень и живые растения. Пространство остаётся лаконичным, но выглядит более органичным и расслабленным.',features:['натуральный шпон','камень','растения'],accent:'#86b77a',floorA:'#b6ad8d',floorB:'#8b8767',cabinet:'#d3c7a7',sofa:'#89967b',rug:'#d3cbb0',tile:'#c4c6b7',metal:'#78866f',mood:'Свежая, природная и расслабляющая.'},
-        {id:10,name:'Монохром',sub:'Чёрный · белый · серый',description:'Чёткая монохромная композиция с графитовыми фасадами, нейтральными стенами и акцентом на геометрию. Тёплый свет добавляет глубину и уют.',features:['графитовые фасады','серый камень','контрастная графика'],accent:'#a6b8b0',floorA:'#aaa9a4',floorB:'#666a68',cabinet:'#c5c7c3',sofa:'#5b6561',rug:'#b8bbb5',tile:'#a8adaa',metal:'#4d5954',mood:'Строгая, лаконичная и графичная.'}
+        {id:10,name:'Монохром',sub:'Чёрный · белый · серый',description:'Чёткая монохромная композиция с графитовыми фасадами, нейтральными стенами и акцентом на геометрию. Тёплый свет добавляет глубину и уют.',features:['графитовые фасады','серый камень','контрастная графика'],accent:'#a6b8b0',floorA:'#aaa9a4',floorB:'#666a68',cabinet:'#c5c7c3',sofa:'#5b6561',rug:'#b8bbb5',tile:'#a8adaa',metal:'#4d5954',mood:'Строгая, лаконичная и графичная.'},
+        {id:11,name:'Мид-сенчури',sub:'Орех · олива · геометрия',description:'Низкая мебель, тёплый шпон ореха, оливковые оттенки и выразительные геометрические детали.',features:['ореховый шпон','оливковый текстиль','латунная фурнитура'],accent:'#c18a57',floorA:'#a9825e',floorB:'#76563d',cabinet:'#9d7553',sofa:'#79836c',rug:'#c2ac8c',tile:'#b9b2a6',metal:'#8c7458',mood:'Винтажная, тёплая и характерная.'},
+        {id:12,name:'Ваби-саби',sub:'Песок · известь · природная фактура',description:'Естественные фактуры, минеральные поверхности, мягкие неровности и сдержанная природная гамма.',features:['известковая штукатурка','натуральный лен','светлый дуб'],accent:'#a58c70',floorA:'#b9a98e',floorB:'#8d7c65',cabinet:'#c9bca6',sofa:'#a59b89',rug:'#d4c8b3',tile:'#c7c0b3',metal:'#81796b',mood:'Тихая, тактильная и созерцательная.'},
+        {id:13,name:'Ар-деко',sub:'Глубокие тона · латунь · камень',description:'Выразительные тёмные акценты, благородный камень, латунная фурнитура и бархатистые поверхности.',features:['тёмный орех','латунь','камень с рисунком'],accent:'#c6a15f',floorA:'#735c49',floorB:'#42352d',cabinet:'#4c4138',sofa:'#58665f',rug:'#9b8b72',tile:'#8f8980',metal:'#b4955c',mood:'Насыщенная, вечерняя и элегантная.'},
+        {id:14,name:'Средиземноморский',sub:'Тёплый камень · терракота · известь',description:'Кремовые стены, песочные и терракотовые оттенки, натуральное дерево и прохладная плитка.',features:['терракота','песочный камень','светлое дерево'],accent:'#c97955',floorA:'#c3a47e',floorB:'#a77f5f',cabinet:'#e0d1b7',sofa:'#b9a38b',rug:'#d8c6a9',tile:'#d2c7b5',metal:'#907b63',mood:'Солнечная, лёгкая и гостеприимная.'},
+        {id:15,name:'Прибрежный',sub:'Морская дымка · выбеленное дерево',description:'Серо-голубые оттенки, выбеленное дерево, светлый текстиль и мягкие природные контрасты.',features:['выбеленный дуб','голубовато-серый текстиль','матовая керамика'],accent:'#6fa8b5',floorA:'#c9c4b4',floorB:'#a5a18f',cabinet:'#e4e0d4',sofa:'#91a8a8',rug:'#e0ded2',tile:'#c9d0ce',metal:'#758a89',mood:'Свежая, светлая и расслабленная.'},
+        {id:16,name:'Брутализм',sub:'Архитектурный бетон · графит',description:'Честные фактуры, серые поверхности, тёмные металлические детали и минимальный декор.',features:['микроцемент','графитовый металл','дымчатое дерево'],accent:'#87918d',floorA:'#8e918c',floorB:'#626762',cabinet:'#777d79',sofa:'#555e5b',rug:'#9da19b',tile:'#929894',metal:'#454e4a',mood:'Архитектурная, строгая и фактурная.'},
+        {id:17,name:'Современная классика',sub:'Сливочный · дуб · мягкая симметрия',description:'Тонкие профили фасадов, светлый дуб, спокойные ткани и аккуратные металлические детали.',features:['рамочные фасады','светлый дуб','сатиновая латунь'],accent:'#b99a69',floorA:'#c8b99d',floorB:'#a58d70',cabinet:'#e5dccb',sofa:'#b7aa98',rug:'#e2d7c5',tile:'#d5d0c5',metal:'#a58b60',mood:'Уравновешенная, спокойная и благородная.'},
+        {id:18,name:'Тёмный премиум',sub:'Шоколад · антрацит · бронза',description:'Шоколадные оттенки, тёмные фасады, мягкая обивка и бронзовые детали. Световые сценарии сохраняют уют.',features:['тёмный шпон','бронза','графитовый камень'],accent:'#b28c65',floorA:'#654d3e',floorB:'#352b27',cabinet:'#443832',sofa:'#56504d',rug:'#81766d',tile:'#5f625e',metal:'#9c7958',mood:'Камерная, глубокая и премиальная.'},
+        {id:19,name:'Биофильный',sub:'Шалфей · натуральный дуб · зелень',description:'Мягкие зелёные оттенки, органичные формы, натуральные поверхности и живые растения.',features:['шалфейные фасады','натуральный дуб','растительные акценты'],accent:'#83a87a',floorA:'#b4a17e',floorB:'#887757',cabinet:'#c8c9ae',sofa:'#87947b',rug:'#d2cbb1',tile:'#c3c6b7',metal:'#788675',mood:'Спокойная, зелёная и естественная.'},
+        {id:20,name:'Пудровый минимализм',sub:'Пудра · молочный · светлый ясень',description:'Светлая палитра с пудровыми акцентами, светлым деревом, лаконичными фасадами и мягким текстилем.',features:['светлый ясень','пудровые акценты','молочная керамика'],accent:'#c88f91',floorA:'#c9bba8',floorB:'#a99b89',cabinet:'#e9ddd7',sofa:'#bca5a1',rug:'#e1d4ce',tile:'#d8d1cc',metal:'#9a8b86',mood:'Мягкая, воздушная и деликатная.'}
       ];
 
       const objects = {
@@ -762,7 +785,7 @@
           board.hidden=false;
           board.innerHTML=`
             <div class="materials-intro">
-              <div class="materials-kicker">РЕМОНТ ${String(s.id).padStart(2,'0')} / 10</div>
+              <div class="materials-kicker">РЕМОНТ ${String(s.id).padStart(2,'0')} / 20</div>
               <h3 class="materials-heading">${s.name}</h3>
               <p class="materials-copy">${s.description}</p>
             </div>
@@ -774,18 +797,21 @@
           $('stageLegend').textContent='Палитра выбранного ремонта';
           $('stageHelp').textContent='Отделочные материалы и фактуры';
           $('planWrap').style.background=`linear-gradient(145deg,${s.floorA}22,${s.accent}17),radial-gradient(ellipse at 48% 42%,#18271e,#0c130f 72%)`;
-        } else if(view==='3d') {
-          $('stageTitle').textContent=`3D-визуализация · вариант ${state.layout}`;
+        } else if(view==='3d' || view==='firstPerson') {
+          $('stageTitle').textContent=view==='firstPerson'?`3D первое лицо · вариант ${state.layout}`:`3D-визуализация · вариант ${state.layout}`;
           renderObject();
           $('stageSubtitle').textContent='Перспектива · нажимайте на мебель, электроустановку и выключатели';
           $('planSvg').style.display='none';
           $('threeRoot').hidden=false;
           board.hidden=true;
           $('stageLegend').textContent='Интерактивная модель квартиры';
-          $('stageHelp').textContent='Вращение · масштаб · выбор объектов';
+          $('stageHelp').textContent=view==='firstPerson'?'Перемещение стрелками · обзор свайпом':'Вращение · масштаб · выбор объектов';
+          $('fpsControls').hidden=view!=='firstPerson';$('fpsLookHint').hidden=view!=='firstPerson';
+          window.FORMA3D?.setMode?.(view==='firstPerson'?'firstPerson':'orbit');
           $('planWrap').style.background='radial-gradient(ellipse at 48% 42%,#18271e,#0c130f 72%)';
           window.FORMA3D?.resize?.();
         } else {
+          $('fpsControls').hidden=true;$('fpsLookHint').hidden=true;window.FORMA3D?.setMode?.('orbit');
           $('threeRoot').hidden=true;
           $('stageTitle').textContent=`Планировка · вариант ${state.layout}`;
           $('stageSubtitle').textContent=state.layout===1?'Вид сверху · кухня слева':'Зеркальный вариант · кухня справа';
@@ -804,7 +830,7 @@
           const saved=JSON.parse(localStorage.getItem('forma-renovation-v1')||'null');
           if(saved){
             if([1,2].includes(saved.layout))state.layout=saved.layout;
-            if(Number.isInteger(saved.repair)&&saved.repair>=1&&saved.repair<=10)state.repair=saved.repair;
+            if(Number.isInteger(saved.repair)&&saved.repair>=1&&saved.repair<=20)state.repair=saved.repair;
             if(objects[saved.object])state.object=saved.object;
             if(Number.isFinite(saved.brightness))state.brightness=Math.max(0,Math.min(100,saved.brightness));
             if(Number.isFinite(saved.temperature))state.temperature=Math.max(2200,Math.min(6500,saved.temperature));
@@ -821,6 +847,11 @@
       svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-object]')){e.preventDefault();state.object=e.target.dataset.object;updateObjectSelection();saveState();}});
       $('daytime').addEventListener('input',e=>{state.hour=Number(e.target.value);updateLighting();saveState();});
       $('objectAction').addEventListener('click',()=>window.FORMA3D?.toggleObject?.(state.object));
+      document.querySelectorAll('[data-move]').forEach(btn=>{
+        const start=e=>{e.preventDefault();window.FORMA3D?.startMove?.(btn.dataset.move);try{btn.setPointerCapture(e.pointerId);}catch(err){}};
+        const stop=e=>{e.preventDefault();window.FORMA3D?.stopMove?.(btn.dataset.move);};
+        btn.addEventListener('pointerdown',start);btn.addEventListener('pointerup',stop);btn.addEventListener('pointercancel',stop);btn.addEventListener('lostpointercapture',stop);btn.addEventListener('contextmenu',e=>e.preventDefault());
+      });
       document.querySelectorAll('.view-btn').forEach(btn=>btn.addEventListener('click',()=>setView(btn.dataset.view)));
       $('resetBtn').addEventListener('click',()=>{
         Object.assign(state,{layout:1,repair:1,object:'sofa',brightness:75,temperature:3000,hour:18,view:'plan',lightGroups:{living:true,kitchen:true,bath:true},roomTemperatures:{living:3000,kitchen:4000,bath:4000}});
