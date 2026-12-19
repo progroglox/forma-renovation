@@ -166,14 +166,19 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   const repairLayoutFamilies=[
     {sofa:[0,1.45,Math.PI],tv:[0,-.85,0],coffee:[0,.48],rug:[0,.82],table:[.80,-.10,0],chairs:[[0,-.10,Math.PI/2],[1.60,-.10,-Math.PI/2]],plant:[1.58,-.72]},
     {sofa:[-.82,.95,Math.PI/2],tv:[1.77,.95,-Math.PI/2],coffee:[.18,.95,Math.PI/2],rug:[-.35,.95,Math.PI/2],table:[.80,-.10,0],chairs:[[0,-.10,Math.PI/2],[1.60,-.10,-Math.PI/2]],plant:[1.55,-.75]},
-    {sofa:[.82,.95,-Math.PI/2],tv:[-1.77,.95,Math.PI/2],coffee:[-.18,.95,-Math.PI/2],rug:[.35,.95,Math.PI/2],table:[-.80,-.10,0],chairs:[[-1.60,-.10,Math.PI/2],[0,-.10,-Math.PI/2]],plant:[-1.55,-.75]},
-    {sofa:[0,1.55,Math.PI],tv:[0,-.75,0],coffee:[0,.60],rug:[0,.90],table:[.80,-.05,0],chairs:[[0,-.05,Math.PI/2],[1.60,-.05,-Math.PI/2]],plant:[-1.58,-.74]},
-    {sofa:[0,1.85,Math.PI],tv:[0,-.83,0],coffee:[0,.74],rug:[0,1.04],table:[-.80,-.05,0],chairs:[[-1.60,-.05,Math.PI/2],[0,-.05,-Math.PI/2]],plant:[1.58,-.74]}
+    {sofa:[.82,.95,-Math.PI/2],tv:[-1.77,.95,Math.PI/2],coffee:[-.18,.95,-Math.PI/2],rug:[.35,.95,Math.PI/2],table:[0,-.18,0],chairs:[[-.72,-.18,Math.PI/2],[.72,-.18,-Math.PI/2]],plant:[-1.55,-.75]},
+    {sofa:[0,1.55,Math.PI],tv:[0,-.75,0],coffee:[0,.60],rug:[0,.90],table:[0,-.22,0],chairs:[[-.72,-.22,Math.PI/2],[.72,-.22,-Math.PI/2]],plant:[-1.58,-.74]},
+    {sofa:[0,1.85,Math.PI],tv:[0,-.83,0],coffee:[0,.74],rug:[0,1.04],table:[.80,-.05,0],chairs:[[0,-.05,Math.PI/2],[1.60,-.05,-Math.PI/2]],plant:[1.58,-.74]},
+    {sofa:[.82,1.30,-Math.PI/2],tv:[-1.77,1.30,Math.PI/2],coffee:[-.05,1.05,Math.PI/2],rug:[0,1.15,Math.PI/2],table:[0,-.12,0],chairs:[[-.72,-.12,Math.PI/2],[.72,-.12,-Math.PI/2]],plant:[-1.55,-.75]},
+    {sofa:[-.82,1.30,Math.PI/2],tv:[1.77,1.30,-Math.PI/2],coffee:[.05,1.05,-Math.PI/2],rug:[0,1.15,Math.PI/2],table:[0,-.12,0],chairs:[[-.72,-.12,Math.PI/2],[.72,-.12,-Math.PI/2]],plant:[1.55,-.75]},
+    {sofa:[0,1.08,Math.PI],tv:[0,-1.00,0],coffee:[0,.28],rug:[0,.65],table:[.82,-.18,0],chairs:[[.10,-.18,Math.PI/2],[1.54,-.18,-Math.PI/2]],plant:[-1.58,-.74]},
+    {sofa:[-.82,1.75,Math.PI/2],tv:[1.77,1.75,-Math.PI/2],coffee:[.18,1.75,Math.PI/2],rug:[-.35,1.75,Math.PI/2],table:[0,-.20,0],chairs:[[-.72,-.20,Math.PI/2],[.72,-.20,-Math.PI/2]],plant:[1.55,-.75]},
+    {sofa:[.82,1.75,-Math.PI/2],tv:[-1.77,1.75,Math.PI/2],coffee:[-.18,1.75,-Math.PI/2],rug:[.35,1.75,Math.PI/2],table:[0,-.20,0],chairs:[[-.72,-.20,Math.PI/2],[.72,-.20,-Math.PI/2]],plant:[-1.55,-.75]}
   ];
   function setGroupPose(id,positions,rotations){(sceneGroups[id]||[]).forEach((g,i)=>{const p=positions[i]||positions[0],r=rotations[i]??rotations[0]??0;g.position.set(p[0],0,p[1]);g.rotation.y=r;});}
   function applyRepairLayout(repair){
-    const index=Math.max(1,Math.min(20,Number(repair)||1))-1,family=index%5,cycle=Math.floor(index/5);
-    const p=repairLayoutFamilies[family],nudge=(cycle-1.5)*.12,tableNudge=(cycle-1.5)*.10;
+    const index=Math.max(1,Math.min(20,Number(repair)||1))-1,family=index%10,cycle=Math.floor(index/10);
+    const p=repairLayoutFamilies[family],nudge=(cycle-.5)*.08,tableNudge=(cycle-.5)*.06;
     setGroupPose('sofa',[[p.sofa[0],p.sofa[1]+nudge]],[p.sofa[2]]);setGroupPose('tvConsole',[[p.tv[0],p.tv[1]-nudge]],[p.tv[2]]);
     setGroupPose('coffeeTable',[[p.coffee[0],p.coffee[1]]],[p.coffee[2]||0]);setGroupPose('rug',[[p.rug[0],p.rug[1]]],[p.rug[2]||0]);
     setGroupPose('diningTable',[[p.table[0]+tableNudge,p.table[1]]],[p.table[2]||0]);setGroupPose('diningChair',p.chairs.map(c=>[c[0]+tableNudge,c[1]]),p.chairs.map(c=>c[2]));
