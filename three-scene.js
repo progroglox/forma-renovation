@@ -6,7 +6,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   const mount=document.getElementById('threeMount'), errorBox=document.getElementById('sceneError');
   if(!mount)return;
   let renderer,scene,camera,controls,raycaster,pointer,apartment,outside,sun,hemi,initialized=false,selectedHelper=null;
-  let cameraMode='orbit',fpsYaw=0,fpsPitch=-.04,fpsInitialized=false,fpsDragging=null,rightWall=null;
+  let cameraMode='orbit',fpsYaw=0,fpsPitch=-.04,fpsInitialized=false,fpsDragging=null,rightWall=null,ceilingMesh=null,lookStickX=0,lookStickY=0,roomFill=null;
   const fpsPosition=new THREE.Vector3(1.12,1.62,2.55),heldMoves=new Set();
   let config=window.FORMA_APP?.getSnapshot?.()||{layout:1,repair:1,brightness:75,temperature:3000,hour:18,lightGroups:{living:true,kitchen:true,bath:true},roomTemperatures:{living:3000,kitchen:4000,bath:4000},style:{floorA:'#c7b995',cabinet:'#e8dfcb',sofa:'#9ca69a',rug:'#dcd4c2',tile:'#d8d8cf',accent:'#55d69a'}};
   const selectable=[],roomLights={},roomSwitches={},animatedDoors=new Map(),styledMaterials=[],sceneGroups={};
@@ -118,13 +118,16 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   function createScene(initial){if(initialized)return;initialized=true;scene=new THREE.Scene();scene.background=new THREE.Color(0x172b3b);camera=new THREE.PerspectiveCamera(42,1,.1,80);camera.position.set(7.5,5.8,8.6);
     renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.setSize(mount.clientWidth||720,mount.clientHeight||560);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.06;renderer.domElement.setAttribute('aria-label','3D-модель квартиры; перетаскивайте для вращения');mount.appendChild(renderer.domElement);
     controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.0,.05);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=5.2;controls.maxDistance=14;controls.maxPolarAngle=1.45;controls.update();camera.rotation.order='YXZ';raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();
-    hemi=new THREE.HemisphereLight(0xd9e8e1,0x2d342b,.9);scene.add(hemi);sun=new THREE.DirectionalLight(0xffe2bf,2.1);sun.position.set(-4.5,8,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=8;sun.shadow.camera.bottom=-8;sun.shadow.bias=-.00015;scene.add(sun);
+    hemi=new THREE.HemisphereLight(0xe6efe8,0x485347,1.15);scene.add(hemi);scene.add(new THREE.AmbientLight(0xffffff,.34));sun=new THREE.DirectionalLight(0xffe2bf,2.1);sun.position.set(-4.5,8,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=8;sun.shadow.camera.bottom=-8;sun.shadow.bias=-.00015;scene.add(sun);
     addMesh(scene,new THREE.PlaneGeometry(30,30),mat(0x101713,.97),[0,-.08,0],{rotation:[-Math.PI/2,0,0],castShadow:false,receiveShadow:true});
     outside=new THREE.Group();scene.add(outside);const skyMat=new THREE.MeshBasicMaterial({color:0x9ab8c5});addMesh(outside,new THREE.PlaneGeometry(8,3.2),skyMat,[0,2.15,5.25],{castShadow:false});for(let i=0;i<8;i++){const h=.7+(i%4)*.43,b=box(outside,.42,h,.25,mat(0x52676b,.9),[-3+i*.86,h/2+.6,5.1],{castShadow:false});for(let yy=.75;yy<h+.45;yy+=.25)box(outside,.055,.07,.014,mat(0xd6cda8,.35,.1,{emissive:0x5f4b24,emissiveIntensity:.12}),[-3.15+i*.86,yy,4.96],{castShadow:false});}
     apartment=new THREE.Group();scene.add(apartment);const s=initial.style||{},woodMap=woodTexture(s.floorA||'#c7b995'),floorMat=new THREE.MeshStandardMaterial({map:woodMap,roughness:.7}),tileMap=tileTexture(s.tile||'#d8d8cf'),tileMat=new THREE.MeshStandardMaterial({map:tileMap,roughness:.32,metalness:.03}),wall=mat(0xe4e4dc,.88),trim=mat(0xf0eee7,.7),darkTrim=mat(0x3e4c45,.52);floorMaterial3D=floorMat;tileMaterial3D=tileMat;
     box(apartment,4.1,.12,6.35,floorMat,[0,-.06,0]);box(apartment,4.05,.10,2.05,tileMat,[1.03,-.015,-2.08]);
     addWall(apartment,2,2.55,.13,[1.04,1.275,-3.11],wall);addWall(apartment,.13,2.55,2.05,[2.04,1.275,-2.05],wall);addWall(apartment,.13,2.55,1.25,[.03,1.275,-2.70],wall);addWall(apartment,.72,2.55,.13,[.39,1.275,-1.04],wall);addWall(apartment,.55,2.55,.13,[1.72,1.275,-1.04],wall);
     addWall(apartment,.13,2.65,6.35,[-2.08,1.325,0],wall);rightWall=addWall(apartment,.13,2.65,6.35,[2.08,1.325,0],wall);rightWall.visible=false;
+    ceilingMesh=box(apartment,4.08,.12,6.28,mat(0xecebe4,.94),[0,2.66,0],{castShadow:false,receiveShadow:true});ceilingMesh.visible=false;
+    addWall(apartment,4.0,.12,.13,[0,.06,3.12],wall);addWall(apartment,4.0,.42,.13,[0,2.40,3.12],wall);
+    roomFill=new THREE.PointLight(0xffe5c7,5.5,8,2);roomFill.position.set(0,2.25,.25);apartment.add(roomFill);
     // Entrance hall matching the original plan: separate vestibule, storage wall and open passage to the living area.
     box(apartment,1.78,.025,1.76,tileMat,[-1.16,-.005,-2.23],{castShadow:false});
     addWall(apartment,.13,2.55,1.78,[-.20,1.275,-2.23],wall);
@@ -147,7 +150,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
     lamp('living',-.4,1.1);lamp('living',.9,-.35);lamp('kitchen',-1.35,-.2);lamp('bath',1.05,-2.1);cylinder(apartment,.018,.48,mat(0x4a5049,.25,.6),[-.78,2.18,-.55]);cylinder(apartment,.19,.10,mat(0x9e8a68,.3,.55),[-.78,1.92,-.55]);const pendant=new THREE.PointLight(0xffd4a3,10,3.4,2);pendant.position.set(-.78,1.84,-.55);apartment.add(pendant);roomLights.living.push({light:pendant,diffuser:null});
     addWallControl(apartment,'switchLiving','living',-2.005,1.03,2.28,Math.PI/2);addWallControl(apartment,'switchKitchen','kitchen',-2.005,1.03,-.35,Math.PI/2);addWallControl(apartment,'switchBath','bath',2.005,1.03,-1.30,-Math.PI/2);
     addOutlet(apartment,'outletTV',2.004,.30,-.85,-Math.PI/2);addOutlet(apartment,'outletSofa',-2.004,.30,1.85,Math.PI/2);addOutlet(apartment,'outletCounter',-2.005,1.04,-.15,Math.PI/2);addOutlet(apartment,'outletFridge',-2.005,.30,-1.08,Math.PI/2);addOutlet(apartment,'outletWasher',.025,1.10,-2.72,Math.PI/2);
-    applyRepairLayout(initial.repair||1);if(initial.sofaExpanded)setSofaBedState(true);syncFromConfig(initial);renderer.domElement.addEventListener('pointerdown',onPointerDown);renderer.domElement.addEventListener('pointerdown',onLookStart);renderer.domElement.addEventListener('pointermove',onLookMove);renderer.domElement.addEventListener('pointerup',onLookEnd);renderer.domElement.addEventListener('pointercancel',onLookEnd);animate();resize();}
+    applyRepairLayout(initial.repair||1);if(initial.sofaExpanded)setSofaBedState(true);syncFromConfig(initial);if(initial.view==='firstPerson')setMode('firstPerson');renderer.domElement.addEventListener('pointerdown',onPointerDown);renderer.domElement.addEventListener('pointerdown',onLookStart);renderer.domElement.addEventListener('pointermove',onLookMove);renderer.domElement.addEventListener('pointerup',onLookEnd);renderer.domElement.addEventListener('pointercancel',onLookEnd);animate();resize();}
   function addWall(parent,w,h,d,pos,material){return box(parent,w,h,d,material,pos);}
   function makeSwingDoor(parent,id,x,z,width,height,material,openAngle){
     const g=selectableGroup(parent,id,x,z),hinge=new THREE.Group();g.add(hinge);
@@ -162,14 +165,15 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   function setMode(mode){
     const next=mode==='firstPerson'?'firstPerson':'orbit';
     if(next==='firstPerson'){
-      if(!fpsInitialized){fpsPosition.set(config.layout===2?-.25:.25,1.62,2.35);fpsYaw=0;fpsPitch=-.04;fpsInitialized=true;}
-      cameraMode='firstPerson';if(controls)controls.enabled=false;if(rightWall)rightWall.visible=true;applyFpsCamera();
+      if(!fpsInitialized){fpsPosition.set(config.layout===2 ? .35 : -.35,1.58,2.10);fpsYaw=0;fpsPitch=-.10;fpsInitialized=true;}
+      cameraMode='firstPerson';if(controls)controls.enabled=false;if(rightWall)rightWall.visible=true;if(ceilingMesh)ceilingMesh.visible=true;applyFpsCamera();
     }else{
-      cameraMode='orbit';fpsDragging=null;heldMoves.clear();if(controls){controls.enabled=true;camera.position.set(7.5,5.8,8.6);controls.target.set(0,1.0,.05);controls.update();}if(rightWall)rightWall.visible=false;
+      cameraMode='orbit';fpsDragging=null;heldMoves.clear();lookStickX=lookStickY=0;if(controls){controls.enabled=true;camera.position.set(7.5,5.8,8.6);controls.target.set(0,1.0,.05);controls.update();}if(rightWall)rightWall.visible=false;if(ceilingMesh)ceilingMesh.visible=false;
     }
   }
   function startMove(direction){if(cameraMode==='firstPerson')heldMoves.add(direction);}
   function stopMove(direction){heldMoves.delete(direction);}
+  function setLookStick(x,y){lookStickX=THREE.MathUtils.clamp(Number(x)||0,-1,1);lookStickY=THREE.MathUtils.clamp(Number(y)||0,-1,1);}
   function isBlocked(x,z){
     const localX=config.layout===2?-x:x;
     if(localX< -1.86||localX>1.86||z< -2.94||z>4.18)return true;
@@ -184,6 +188,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   }
   function updateFirstPerson(dt){
     if(cameraMode!=='firstPerson')return;
+    if(Math.abs(lookStickX)>.025||Math.abs(lookStickY)>.025){fpsYaw-=lookStickX*1.75*dt;fpsPitch=THREE.MathUtils.clamp(fpsPitch+lookStickY*1.25*dt,-1.18,1.05);}
     const forward=(heldMoves.has('forward')?1:0)-(heldMoves.has('back')?1:0);
     const side=(heldMoves.has('right')?1:0)-(heldMoves.has('left')?1:0);
     if(forward||side){
@@ -224,7 +229,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
     setGroupPose('diningChair',chairXs.map(x=>[x,tableZ]),[Math.PI/2,-Math.PI/2]);
     setGroupPose('plant',[[p.plant[0],p.plant[1]]],[0]);
   }
-  function syncFromConfig(next){const previousLayout=config.layout,previousRepair=config.repair,previousSofaExpanded=config.sofaExpanded;config={...config,...next};if(!initialized||!scene)return;if(previousRepair!==config.repair)applyRepairLayout(config.repair);if(previousSofaExpanded!==config.sofaExpanded)setSofaBedState(config.sofaExpanded);if(cameraMode==='firstPerson'&&previousLayout!==config.layout){fpsPosition.x*=-1;fpsYaw*=-1;}updateStyleMaterials();Object.entries(roomLights).forEach(([room,items])=>{const on=config.lightGroups?.[room]!==false,temp=config.roomTemperatures?.[room]||config.temperature||3000,color=new THREE.Color(palette[temp]||palette[3000]);items.forEach(item=>{item.light.color.copy(color);item.light.intensity=on?(room==='bath'?8:room==='kitchen'?10:13):0;if(item.diffuser){item.diffuser.material.emissive.copy(color);item.diffuser.material.emissiveIntensity=on?1.5:.03;}});const sw=roomSwitches[room];if(sw){sw.rocker.material.color.setHex(on?0x9be8bd:0xc4cbc6);sw.knob.material.color.copy(color);sw.knob.material.emissive.copy(color);sw.knob.material.emissiveIntensity=.22;}});const h=Number(config.hour??18),daylight=Math.max(0,Math.sin((h-6)/12*Math.PI)),night=h<5||h>=22,sky=night?0x15263a:h<7?0xc68a7a:h<11?0xa9d2dc:h<17?0x9dcbd7:h<20?0xd58b6d:0x3d4c73;scene.background.setHex(sky);if(outside?.children?.[0]?.material?.color)outside.children[0].material.color.setHex(sky);sun.intensity=night?.12:.35+daylight*2.15;sun.color.setHex(h<7||h>=17?0xffbd91:0xfff4df);hemi.intensity=night?.28:.48+daylight*.62;if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson')applyFpsCamera();const label=document.getElementById('sceneLayoutLabel');if(label)label.textContent='Планировка '+(config.layout||1);}
+  function syncFromConfig(next){const previousLayout=config.layout,previousRepair=config.repair,previousSofaExpanded=config.sofaExpanded,previousView=config.view;config={...config,...next};if(!initialized||!scene)return;if(previousView!==config.view&&config.view)setMode(config.view==='firstPerson'?'firstPerson':'orbit');if(previousRepair!==config.repair)applyRepairLayout(config.repair);if(previousSofaExpanded!==config.sofaExpanded)setSofaBedState(config.sofaExpanded);if(cameraMode==='firstPerson'&&previousLayout!==config.layout){fpsPosition.x*=-1;fpsYaw*=-1;}updateStyleMaterials();Object.entries(roomLights).forEach(([room,items])=>{const on=config.lightGroups?.[room]!==false,temp=config.roomTemperatures?.[room]||config.temperature||3000,color=new THREE.Color(palette[temp]||palette[3000]);items.forEach(item=>{item.light.color.copy(color);item.light.intensity=on?(room==='bath'?8:room==='kitchen'?10:13):0;if(item.diffuser){item.diffuser.material.emissive.copy(color);item.diffuser.material.emissiveIntensity=on?1.5:.03;}});const sw=roomSwitches[room];if(sw){sw.rocker.material.color.setHex(on?0x9be8bd:0xc4cbc6);sw.knob.material.color.copy(color);sw.knob.material.emissive.copy(color);sw.knob.material.emissiveIntensity=.22;}});const h=Number(config.hour??18),daylight=Math.max(0,Math.sin((h-6)/12*Math.PI)),night=h<5||h>=22,sky=night?0x15263a:h<7?0xc68a7a:h<11?0xa9d2dc:h<17?0x9dcbd7:h<20?0xd58b6d:0x3d4c73;scene.background.setHex(sky);if(outside?.children?.[0]?.material?.color)outside.children[0].material.color.setHex(sky);sun.intensity=night?.12:.35+daylight*2.15;sun.color.setHex(h<7||h>=17?0xffbd91:0xfff4df);hemi.intensity=night?.28:.48+daylight*.62;if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson')applyFpsCamera();const label=document.getElementById('sceneLayoutLabel');if(label)label.textContent='Планировка '+(config.layout||1);}
   function objectDoors(id){return [...animatedDoors.entries()].filter(([door])=>{let p=door;while(p){if(p.userData?.objectId===id)return true;p=p.parent;}return false;});}
   function setSofaBedState(open){const key=[...animatedDoors.keys()].find(o=>o.userData?.objectId==='sofa'&&animatedDoors.get(o)?.slide);if(key){const state=animatedDoors.get(key);state.open=Boolean(open);state.target=open?1:0;}const coffee=sceneGroups.coffeeTable?.[0];if(coffee)coffee.visible=!open;}
   function toggleObject(id){const list=objectDoors(id);if(!list.length)return;const open=!list[0][1].open;list.forEach(([door,d])=>{d.open=open;d.target=open?1:0;});if(id==='sofa')setSofaBedState(open);const btn=document.getElementById('objectAction');if(btn){const noun=id==='sofa'?'диван':id.toLowerCase().includes('door')?'дверь':id==='fridge'?'дверцу':id==='shoeCabinet'?'обувницу':'фасады';btn.textContent=open?(id==='sofa'?'Сложить диван':`Закрыть ${noun}`):(id==='sofa'?'Разложить диван':`Открыть ${noun}`);}}
@@ -241,7 +246,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!initialized&&window.FORMA_APP?.getSnapshot){config=window.FORMA_APP.getSnapshot();createScene(config);}if(entries.some(e=>e.isIntersecting))resize();});
   observer.observe(document.getElementById('threeRoot'));
   if(!document.getElementById('threeRoot')?.hidden)createScene(config);
-  window.FORMA3D={resize,toggleObject,isObjectOpen,setMode,startMove,stopMove,setSofaBedState};
+  window.FORMA3D={resize,toggleObject,isObjectOpen,setMode,startMove,stopMove,setLookStick,setSofaBedState};
   window.addEventListener('orientationchange',()=>setTimeout(resize,150));
   setTimeout(()=>{if(!initialized&&window.FORMA_APP)config=window.FORMA_APP.getSnapshot();},500);
 })();
