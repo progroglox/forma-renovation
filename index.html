@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07100d" />
+  <meta name="description" content="Интерактивный подбор ремонта и расстановка мебели для двух вариантов планировки квартиры." />
+  <title>FORMA — ремонт квартиры</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b09;
+      --surface: #0e1511;
+      --surface-2: #131d17;
+      --surface-3: #19251e;
+      --line: rgba(215, 237, 224, .10);
+      --muted: #91a197;
+      --text: #edf5ef;
+      --emerald: #48d69a;
+      --emerald-soft: rgba(72,214,154,.13);
+      --radius: 22px;
+      --repair-accent: #45d6a0;
+      --floor-a: #b7ad94;
+      --floor-b: #968b73;
+      --cabinet: #e6decb;
+      --sofa: #9c9b8a;
+      --rug: #d7d0bd;
+      --tile: #d1d1c8;
+      --metal: #8c9a91;
+      --outside-a: #9db8c0;
+      --outside-b: #d5c7a6;
+      --light-overlay: #ffd9a1;
+      --light-opacity: .08;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(800px 460px at 88% -8%, rgba(32,111,76,.17), transparent 60%),
+        radial-gradient(620px 420px at -12% 28%, rgba(29,78,59,.13), transparent 60%),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .app { max-width: 1500px; margin: 0 auto; padding: 22px clamp(14px, 2.8vw, 42px) 48px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:26px; }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+    .brand-mark { width:42px; height:42px; display:grid; place-items:center; border-radius:14px; color:#07150e; background:linear-gradient(145deg,#8af0bd,#25a875); box-shadow:0 8px 26px rgba(34,190,124,.2); }
+    .brand-mark svg { width:23px; height:23px; }
+    .brand-name { font-size:17px; font-weight:800; letter-spacing:.19em; line-height:1.05; }
+    .brand-sub { color:var(--muted); font-size:10px; letter-spacing:.16em; margin-top:5px; text-transform:uppercase; }
+    .top-meta { display:flex; align-items:center; gap:9px; color:#bac9bf; font-size:12px; }
+    .status-dot { width:7px; height:7px; border-radius:50%; background:#50d99e; box-shadow:0 0 12px rgba(80,217,158,.75); }
+    .meta-pill { border:1px solid var(--line); background:rgba(255,255,255,.025); border-radius:999px; padding:9px 13px; }
+    .intro { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin:0 0 22px; }
+    .eyebrow { color:#78cba2; font-size:10px; text-transform:uppercase; letter-spacing:.19em; font-weight:700; margin-bottom:9px; }
+    h1 { font-size:clamp(28px,4vw,43px); letter-spacing:-.045em; line-height:1.03; margin:0; font-weight:760; }
+    .intro-copy { color:var(--muted); max-width:510px; font-size:13px; line-height:1.55; margin:10px 0 0; }
+    .area-summary { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+    .area-box { background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); border:1px solid var(--line); border-radius:16px; padding:11px 14px; min-width:105px; }
+    .area-box strong { display:block; font-size:19px; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+    .area-box span { display:block; color:var(--muted); font-size:10px; margin-top:3px; }
+    .workspace { display:grid; grid-template-columns:minmax(255px, .76fr) minmax(410px, 1.4fr) minmax(260px,.78fr); align-items:start; gap:15px; }
+    .panel { background:linear-gradient(155deg,rgba(21,31,25,.96),rgba(12,18,14,.96)); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 16px 42px rgba(0,0,0,.18); overflow:hidden; }
+    .panel-pad { padding:18px; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:13px; }
+    .section-title { font-size:13px; font-weight:730; letter-spacing:-.01em; }
+    .section-note { color:#819187; font-size:10px; }
+    .step-index { color:#6f8d7b; font-size:10px; letter-spacing:.11em; }
+    .selector-block + .selector-block { margin-top:23px; padding-top:21px; border-top:1px solid var(--line); }
+    .layout-choices { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .layout-btn { cursor:pointer; position:relative; border:1px solid rgba(255,255,255,.78); background:#f7faf7; color:#17231b; border-radius:14px; min-height:78px; padding:11px 12px; text-align:left; transition:transform .2s,border-color .2s,background .2s,box-shadow .2s; }
+    .layout-btn:hover { transform:translateY(-2px); }
+    .layout-btn .layout-num { display:block; font-size:22px; line-height:1; font-weight:800; }
+    .layout-btn .layout-caption { display:block; font-size:10px; opacity:.72; margin-top:7px; }
+    .layout-btn .layout-mini { position:absolute; width:27px; height:39px; right:12px; top:16px; border:2px solid currentColor; border-radius:3px; opacity:.48; }
+    .layout-btn .layout-mini:before { content:""; position:absolute; top:12px; left:0; right:0; border-top:1px solid currentColor; }
+    .layout-btn .layout-mini:after { content:""; position:absolute; top:0; bottom:0; left:12px; border-left:1px solid currentColor; }
+    .layout-btn[data-layout="1"].active { color:#071a12; background:linear-gradient(135deg,#83edb6,#35c88c); border-color:#83edb6; box-shadow:0 8px 24px rgba(53,200,140,.18); }
+    .layout-btn[data-layout="2"].active { color:#071823; background:linear-gradient(135deg,#83ddec,#47b9d1); border-color:#83ddec; box-shadow:0 8px 24px rgba(71,185,209,.18); }
+    .layout-btn:focus-visible,.repair-btn:focus-visible,.view-btn:focus-visible,.furniture:focus-visible,button:focus-visible,input:focus-visible { outline:2px solid #8af0bd; outline-offset:3px; }
+    .repair-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
+    .repair-btn { cursor:pointer; border:1px solid rgba(255,255,255,.88); color:#17211b; background:#f8faf8; border-radius:11px; height:40px; font-size:13px; font-weight:750; transition:transform .18s,filter .18s,box-shadow .18s; }
+    .repair-btn:hover { transform:translateY(-2px); filter:brightness(.94); }
+    .repair-btn.active { color:#08110c; border-color:transparent; box-shadow:0 5px 16px rgba(0,0,0,.23); }
+    .style-card { margin-top:16px; padding:14px; border-radius:16px; background:rgba(255,255,255,.035); border:1px solid var(--line); }
+    .style-top { display:flex; gap:11px; align-items:center; }
+    .style-swatch { display:flex; gap:4px; padding:5px; background:rgba(255,255,255,.055); border-radius:10px; }
+    .style-swatch i { width:16px; height:24px; border-radius:5px; display:block; }
+    .style-name { font-size:13px; font-weight:740; }
+    .style-sub { color:var(--muted); font-size:10px; margin-top:4px; }
+    .style-description { color:#acbbb1; font-size:11px; line-height:1.5; margin:11px 0 0; }
+    .features { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+    .feature-chip { padding:6px 8px; border-radius:999px; color:#b9c9be; border:1px solid var(--line); font-size:9px; }
+    .stage-panel { padding:14px; }
+    .stage-top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:4px 4px 13px; }
+    .stage-title { font-size:14px; font-weight:750; }
+    .stage-subtitle { color:var(--muted); font-size:10px; margin-top:4px; }
+    .view-toggle { display:flex; background:#090f0b; border:1px solid var(--line); border-radius:11px; padding:3px; gap:3px; flex-shrink:0; }
+    .view-btn { border:0; color:#91a096; background:transparent; border-radius:8px; padding:7px 10px; font-size:10px; cursor:pointer; }
+    .view-btn.active { color:#06150d; background:#71dfa9; font-weight:750; }
+    .plan-wrap { position:relative; overflow:hidden; border-radius:17px; border:1px solid rgba(220,243,229,.1); background:radial-gradient(ellipse at 48% 42%,#18271e,#0c130f 72%); min-height:460px; display:flex; justify-content:center; align-items:center; padding:8px; }
+    #planSvg { width:100%; max-height:760px; display:block; }
+    .plan-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 4px 1px; color:#8fa096; font-size:10px; }
+    .three-root { width:100%; min-height:560px; position:relative; overflow:hidden; border-radius:17px; border:1px solid rgba(220,243,229,.1); background:radial-gradient(ellipse at 50% 40%,#26372d,#0a100d 76%); }
+    .three-root:not([hidden]) { display:flex; flex-direction:column; }
+    #threeMount { width:100%; height:560px; min-height:430px; position:relative; touch-action:none; }
+    #threeMount canvas { width:100%; height:100%; display:block; outline:none; }
+    .scene-hud { position:absolute; z-index:2; left:15px; top:14px; display:flex; align-items:center; gap:8px; padding:8px 11px; border:1px solid rgba(225,245,232,.12); border-radius:999px; background:rgba(5,12,8,.68); backdrop-filter:blur(14px); color:#c6d9cd; font-size:9px; letter-spacing:.11em; pointer-events:none; }
+    .scene-live { width:6px; height:6px; border-radius:50%; background:#63e5a5; box-shadow:0 0 10px #63e5a5; }
+    .scene-hud-divider { color:#71877a; }
+    .scene-tip { color:#a0b0a5; background:rgba(5,12,8,.88); padding:10px 13px 12px; text-align:center; font-size:10px; line-height:1.45; }
+    .scene-error { margin:16px; padding:13px; border:1px solid rgba(255,155,122,.24); border-radius:12px; color:#ffc0a8; background:rgba(150,55,34,.12); font-size:12px; }
+    .physical-control-note { display:flex; gap:10px; align-items:flex-start; padding:12px; border:1px solid rgba(72,214,154,.16); border-radius:13px; background:rgba(72,214,154,.055); margin-bottom:15px; }
+    .physical-note-icon { flex:0 0 28px; height:28px; display:grid; place-items:center; border-radius:9px; color:#07150e; background:linear-gradient(145deg,#8af0bd,#25a875); font-size:18px; }
+    .physical-control-note strong,.physical-control-note span { display:block; }
+    .physical-control-note strong { font-size:11px; color:#dcece2; margin-bottom:4px; }
+    .physical-control-note span { color:#99aca0; font-size:10px; line-height:1.5; }
+    .object-action { margin-top:12px; width:100%; border:1px solid color-mix(in srgb,var(--repair-accent) 35%,transparent); border-radius:11px; padding:10px 12px; background:color-mix(in srgb,var(--repair-accent) 10%,transparent); color:#bdf3d5; font-size:11px; font-weight:700; cursor:pointer; }
+    .object-action:hover { background:color-mix(in srgb,var(--repair-accent) 18%,transparent); }
+    .view-toggle { flex-wrap:wrap; }
+    @media (max-width:760px) { .three-root { min-height:430px; } #threeMount { height:470px; min-height:390px; } .scene-hud { left:9px; top:9px; font-size:8px; gap:6px; } .scene-tip { font-size:9px; } }
+
+    .materials-board { width:100%; min-height:520px; padding:clamp(16px,3vw,28px); align-content:start; gap:12px; }
+    .materials-board:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .materials-intro { grid-column:1/-1; padding:4px 2px 9px; }
+    .materials-kicker { color:var(--repair-accent); font-size:9px; letter-spacing:.16em; font-weight:800; text-transform:uppercase; }
+    .materials-heading { margin:8px 0 7px; color:#edf5ef; font-size:clamp(18px,2.2vw,24px); letter-spacing:-.04em; }
+    .materials-copy { color:#9eafa4; font-size:11px; line-height:1.55; max-width:620px; margin:0; }
+    .material-card { border:1px solid rgba(220,243,229,.11); background:rgba(255,255,255,.035); border-radius:15px; padding:12px; min-width:0; }
+    .material-sample { height:76px; border-radius:10px; border:1px solid rgba(255,255,255,.16); box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 14px rgba(0,0,0,.12); }
+    .material-name { font-size:11px; font-weight:700; margin-top:10px; }
+    .material-detail { font-size:9px; color:#91a197; line-height:1.45; margin-top:4px; }
+    .materials-footnote { grid-column:1/-1; padding:11px 12px; border:1px solid rgba(72,214,154,.16); background:rgba(72,214,154,.06); border-radius:12px; color:#a7c3b2; font-size:10px; line-height:1.5; }
+    .legend { display:flex; align-items:center; gap:7px; }
+    .legend-dot { width:7px; height:7px; border-radius:50%; background:var(--repair-accent); box-shadow:0 0 8px var(--repair-accent); }
+    .plan-help { text-align:right; }
+    .detail-panel .panel-pad { padding:18px; }
+    .selected-object { display:flex; align-items:center; gap:11px; margin:0 0 15px; }
+    .object-icon { width:40px; height:40px; border-radius:13px; display:grid; place-items:center; color:var(--repair-accent); background:color-mix(in srgb,var(--repair-accent) 14%,transparent); border:1px solid color-mix(in srgb,var(--repair-accent) 32%,transparent); }
+    .object-icon svg { width:19px; height:19px; }
+    .object-title { font-weight:760; font-size:15px; }
+    .object-category { font-size:10px; color:var(--muted); margin-top:4px; }
+    .size-label { color:#8b9b91; font-size:9px; letter-spacing:.13em; text-transform:uppercase; margin-bottom:9px; }
+    .dimension-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+    .dimension { padding:10px 9px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--line); }
+    .dimension strong { display:block; font-size:15px; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+    .dimension span { display:block; color:#829188; font-size:9px; margin-top:4px; }
+    .object-description { color:#aab8af; font-size:11px; line-height:1.55; margin:13px 0 0; }
+    .spec-divider { border:0; border-top:1px solid var(--line); margin:17px 0; }
+    .spec-list { display:grid; gap:10px; }
+    .spec-row { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; font-size:10px; }
+    .spec-row span { color:#87978d; }
+    .spec-row strong { text-align:right; color:#d5e0d8; font-weight:600; }
+    .hint-box { display:flex; gap:9px; padding:11px; border-radius:13px; background:rgba(72,214,154,.075); border:1px solid rgba(72,214,154,.16); color:#a9c7b5; font-size:10px; line-height:1.45; margin-top:15px; }
+    .hint-box svg { flex:0 0 15px; width:15px; height:15px; color:#65daa1; }
+    .lighting-panel { margin-top:15px; }
+    .lighting-panel .panel-pad { padding:17px 18px; }
+    .lighting-title-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+    .live-badge { font-size:9px; color:#68dca3; background:rgba(72,214,154,.1); border:1px solid rgba(72,214,154,.16); border-radius:999px; padding:5px 8px; }
+    .control + .control { margin-top:16px; }
+    .control-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; }
+    .control-head label { color:#c8d5cd; font-size:11px; }
+    .control-value { color:#7de0aa; font-size:11px; font-variant-numeric:tabular-nums; }
+    input[type="range"] { display:block; width:100%; accent-color:#55d59a; cursor:pointer; height:17px; background:transparent; }
+    .range-ends { display:flex; justify-content:space-between; color:#68796f; font-size:9px; margin-top:2px; }
+    .time-readout { display:flex; align-items:center; justify-content:space-between; margin-top:7px; border-radius:11px; background:rgba(255,255,255,.035); padding:9px 10px; }
+    .time-readout strong { font-size:13px; font-variant-numeric:tabular-nums; }
+    .time-readout span { font-size:10px; color:var(--muted); }
+    .time-icon { color:#f0c77c; font-size:15px; margin-right:6px; }
+    .bottom-note { color:#74857a; font-size:10px; text-align:center; line-height:1.5; margin:16px 8px 0; }
+    .footer { margin-top:22px; display:flex; justify-content:space-between; align-items:center; gap:14px; color:#68776e; font-size:10px; padding:0 3px; }
+    .reset-btn { background:transparent; color:#94a69a; border:1px solid var(--line); padding:8px 11px; border-radius:10px; cursor:pointer; font-size:10px; }
+    .reset-btn:hover { color:#e7f2eb; border-color:rgba(255,255,255,.25); }
+    .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    /* SVG plan — material and lighting layers */
+    #planSvg .outside { fill:url(#outsideGradient); stroke:#26372d; stroke-width:3; }
+    #planSvg .floor { fill:url(#floorGradient); }
+    #planSvg .bath-floor { fill:url(#tileGradient); }
+    #planSvg .wall { fill:none; stroke:#2b4939; stroke-width:13; stroke-linecap:square; stroke-linejoin:miter; }
+    #planSvg .wall-thin { fill:none; stroke:#41634e; stroke-width:7; stroke-linecap:square; }
+    #planSvg .wall-edge { fill:none; stroke:rgba(216,236,221,.35); stroke-width:1.2; }
+    #planSvg .window-frame { fill:#d8e6e1; stroke:#5c796b; stroke-width:2; }
+    #planSvg .window-glass { fill:url(#glassGradient); stroke:#829e91; stroke-width:1; }
+    #planSvg .furniture { cursor:pointer; transition:filter .18s,opacity .18s; filter:url(#softShadow); outline:none; }
+    #planSvg .furniture:hover { filter:url(#hoverShadow); }
+    #planSvg .furniture.selected { filter:url(#selectedShadow); }
+    #planSvg .furniture.selected .selection-line { opacity:1; }
+    #planSvg .furniture:focus .selection-line { opacity:1; }
+    #planSvg .selection-line { fill:none; stroke:var(--repair-accent); stroke-width:3; stroke-dasharray:5 4; opacity:0; pointer-events:none; }
+    #planSvg .furn-base { fill:var(--cabinet); stroke:#756d5d; stroke-width:2; }
+    #planSvg .furn-dark { fill:#716f63; stroke:#333b34; stroke-width:2; }
+    #planSvg .furn-cushion { fill:var(--sofa); stroke:rgba(35,42,37,.55); stroke-width:2; }
+    #planSvg .furn-soft { fill:var(--rug); stroke:rgba(80,76,65,.4); stroke-width:1.3; }
+    #planSvg .hardware { fill:var(--metal); stroke:#4a5b51; stroke-width:1.4; }
+    #planSvg .detail-line { fill:none; stroke:rgba(52,63,55,.65); stroke-width:1.5; }
+    #planSvg .bright-line { fill:none; stroke:rgba(255,255,255,.64); stroke-width:2; stroke-linecap:round; }
+    #planSvg .label { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#c1d2c5; font-size:11px; letter-spacing:.08em; }
+    #planSvg .area-label { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#e6f0e9; font-size:11px; font-weight:700; }
+    #planSvg .door { fill:none; stroke:#aabbb0; stroke-width:2; stroke-dasharray:5 4; opacity:.7; }
+    #planSvg .plant-leaf { fill:#477c59; stroke:#284934; stroke-width:1; }
+    #lightOverlay { fill:var(--light-overlay); opacity:var(--light-opacity); mix-blend-mode:soft-light; pointer-events:none; }
+    #planSvg .object-caption { fill:#dce9df; font-size:8px; text-anchor:middle; opacity:.84; pointer-events:none; }
+    @media (max-width:1120px) {
+      .workspace { grid-template-columns:minmax(230px,.72fr) minmax(390px,1.3fr); }
+      .detail-column { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+      .lighting-panel { margin-top:0; }
+    }
+    @media (max-width:760px) {
+      .app { padding:15px 12px 30px; }
+      .topbar { margin-bottom:22px; }
+      .top-meta .meta-pill { display:none; }
+      .intro { display:block; margin-bottom:17px; }
+      .area-summary { justify-content:flex-start; margin-top:14px; }
+      .area-box { flex:1; min-width:0; }
+      .area-box strong { font-size:17px; }
+      .workspace { display:flex; flex-direction:column; gap:12px; }
+      .selector-column,.stage-panel,.detail-column { width:100%; }
+      .selector-column { order:0; }
+      .stage-panel { order:1; padding:10px; }
+      .detail-column { order:2; display:flex; flex-direction:column; }
+      .panel-pad { padding:15px; }
+      .selector-block + .selector-block { margin-top:17px; padding-top:16px; }
+      .style-card { margin-top:12px; }
+      .plan-wrap { min-height:390px; padding:3px; }
+      #planSvg { max-height:620px; width:100%; }
+      .stage-top { padding:4px 3px 11px; }
+      .plan-foot { font-size:9px; }
+      .footer { align-items:flex-start; flex-direction:column; }
+    }
+    @media (max-width:390px) {
+      .repair-grid { gap:5px; }
+      .repair-btn { height:37px; }
+      .layout-btn { min-height:72px; }
+      .plan-wrap { min-height:340px; }
+      .dimension { padding:9px 6px; }
+      .dimension strong { font-size:13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5h5.2c3.1 0 4.8 1.4 4.8 4 0 2.5-1.7 4-4.8 4H4m9-8h7v14m-7-7h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div><div class="brand-name">FORMA</div><div class="brand-sub">ПЛАНИРОВЩИК РЕМОНТА</div></div>
+      </div>
+      <div class="top-meta"><span class="status-dot"></span><span class="meta-pill">26,31 м² · 2 ПЛАНИРОВКИ</span></div>
+    </header>
+
+<main class="workspace">
+      <aside class="selector-column panel">
+        <div class="panel-pad">
+          <section class="selector-block">
+            <div class="section-head"><div class="section-title">Планировка</div><div class="step-index">01 / 02</div></div>
+            <div class="layout-choices" role="group" aria-label="Выбор планировки">
+              <button class="layout-btn active" data-layout="1" aria-pressed="true"><span class="layout-num">01</span><span class="layout-caption">Вариант · кухня слева</span><i class="layout-mini" aria-hidden="true"></i></button>
+              <button class="layout-btn" data-layout="2" aria-pressed="false"><span class="layout-num">02</span><span class="layout-caption">Вариант · кухня справа</span><i class="layout-mini" aria-hidden="true"></i></button>
+            </div>
+          </section>
+          <section class="selector-block">
+            <div class="section-head"><div class="section-title">Вариант ремонта</div><div class="step-index">02 / 02</div></div>
+            <div class="repair-grid" id="repairGrid" role="group" aria-label="Выбор из десяти вариантов ремонта"></div>
+            <div class="style-card" id="styleCard" aria-live="polite">
+              <div class="style-top">
+                <div class="style-swatch" id="styleSwatch"><i></i><i></i><i></i><i></i></div>
+                <div><div class="style-name" id="styleName">Скандинавский</div><div class="style-sub" id="styleSub">Светлый дуб · мягкие фактуры</div></div>
+              </div>
+              <p class="style-description" id="styleDescription">Светлая база, натуральное дерево, спокойный текстиль и простые формы. Интерьер выглядит воздушным и не перегружает небольшую площадь.</p>
+              <div class="features" id="styleFeatures"><span class="feature-chip">светлый дуб</span><span class="feature-chip">матовые фасады</span><span class="feature-chip">тёплый текстиль</span></div>
+            </div>
+          </section>
+          <div class="bottom-note">Все десять вариантов адаптированы под выбранную планировку. Санузел во всех проектах — с ванной.</div>
+        </div>
+      </aside>
+
+      <section class="stage-panel panel">
+        <div class="stage-top">
+          <div><div class="stage-title" id="stageTitle">Планировка · вариант 1</div><div class="stage-subtitle" id="stageSubtitle">Вид сверху · нажмите на предмет, чтобы узнать размеры</div></div>
+          <div class="view-toggle" role="group" aria-label="Режим просмотра">
+            <button class="view-btn active" data-view="plan" aria-pressed="true">План</button>
+            <button class="view-btn" data-view="3d" aria-pressed="false">3D</button>
+            <button class="view-btn" data-view="materials" aria-pressed="false">Материалы</button>
+          </div>
+        </div>
+        <div class="plan-wrap" id="planWrap">
+          <svg id="planSvg" viewBox="0 0 440 660" role="img" aria-label="Интерактивная планировка квартиры с мебелью">
+            <defs>
+              <linearGradient id="floorGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--floor-a)"/><stop offset="1" stop-color="var(--floor-b)"/></linearGradient>
+              <linearGradient id="tileGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--tile)"/><stop offset="1" stop-color="#969c94"/></linearGradient>
+              <linearGradient id="outsideGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--outside-a)"/><stop offset="1" stop-color="var(--outside-b)"/></linearGradient>
+              <linearGradient id="glassGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f1ed"/><stop offset=".48" stop-color="#a9d1d0"/><stop offset="1" stop-color="#668f91"/></linearGradient>
+              <linearGradient id="tubGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbffff"/><stop offset=".45" stop-color="#dfe9e6"/><stop offset="1" stop-color="#aabcb5"/></linearGradient>
+              <linearGradient id="woodGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--cabinet)"/><stop offset="1" stop-color="var(--floor-b)"/></linearGradient>
+              <linearGradient id="upholsteryGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--sofa)"/><stop offset="1" stop-color="#59645d"/></linearGradient>
+              <linearGradient id="counterGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1eee5"/><stop offset=".5" stop-color="var(--cabinet)"/><stop offset="1" stop-color="#a39a87"/></linearGradient>
+              <pattern id="woodLines" width="34" height="18" patternUnits="userSpaceOnUse"><path d="M0 5H34 M0 14H34" stroke="rgba(56,48,35,.12)" stroke-width=".8"/><path d="M9 0V5 M26 5V14 M17 14V18" stroke="rgba(56,48,35,.08)" stroke-width=".7"/></pattern>
+              <pattern id="tileLines" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="rgba(70,80,74,.23)" stroke-width="1"/><path d="M4 4L24 24" stroke="rgba(255,255,255,.14)" stroke-width=".8"/></pattern>
+              <filter id="softShadow" x="-30%" y="-30%" width="170%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/><feOffset dy="3" dx="1" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="hoverShadow" x="-40%" y="-40%" width="190%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/><feOffset dy="2" dx="0" result="offset"/><feFlood flood-color="#75edb4" flood-opacity=".55"/><feComposite in2="offset" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="selectedShadow" x="-40%" y="-40%" width="190%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/><feOffset dy="2" dx="0" result="offset"/><feFlood flood-color="var(--repair-accent)" flood-opacity=".7"/><feComposite in2="offset" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g id="outsideScene">
+              <rect x="0" y="0" width="440" height="660" fill="#0a110d"/>
+              <rect class="outside" x="105" y="514" width="290" height="111" rx="2"/>
+              <path d="M111 520H389V619H111Z" fill="url(#outsideGradient)" opacity=".8"/>
+              <path d="M111 553Q165 530 216 550T389 545V619H111Z" fill="#526b5c" opacity=".19"/>
+              <path d="M112 584Q178 563 235 585T389 576" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+              <g id="balconyObjects">
+                <path d="M130 590h52v15h-52z" fill="var(--cabinet)" stroke="#5d685f" stroke-width="2"/>
+                <path d="M137 590v-15h38v15" fill="none" stroke="#5d685f" stroke-width="2"/>
+                <ellipse cx="348" cy="587" rx="15" ry="9" fill="#526456"/>
+                <path class="plant-leaf" d="M348 581q-22-20-10-28q16 4 10 28q2-24 17-28q8 13-17 28q20-9 25 4q-12 9-25-4"/>
+              </g>
+            </g>
+            <g id="aptGeometry">
+              <!-- Floor fields -->
+              <rect class="floor" x="39" y="62" width="361" height="450"/>
+              <rect x="39" y="62" width="361" height="450" fill="url(#woodLines)" opacity=".55"/>
+              <rect class="bath-floor" x="178" y="65" width="222" height="174"/>
+              <rect x="178" y="65" width="222" height="174" fill="url(#tileLines)" opacity=".65"/>
+              <rect x="39" y="65" width="139" height="123" fill="rgba(255,255,255,.08)"/>
+              <rect x="39" y="188" width="139" height="151" fill="rgba(255,255,255,.045)"/>
+              <!-- Walls and openings -->
+              <path class="wall" d="M39 66H186 M253 66H400V512H39V66"/>
+              <path class="wall" d="M178 66V106 M178 171V239"/>
+              <path class="wall" d="M178 239H219 M286 239H400"/>
+              <path class="wall-thin" d="M39 188H116 M154 188H178 M39 339H132 M161 339H178"/>
+              <path class="wall-edge" d="M45 73H180 M260 73H393V506H45V73"/>
+              <path class="wall-edge" d="M185 70V105 M185 172V232 M184 245H215 M292 245H393"/>
+              <!-- Entrance door and swing -->
+              <path d="M186 66V133" fill="none" stroke="#c5d3ca" stroke-width="4"/>
+              <path class="door" d="M186 133A67 67 0 0 1 253 66"/>
+              <path d="M186 133L253 66" fill="none" stroke="#d7e3da" stroke-width="1.5" opacity=".65"/>
+              <!-- Internal doors -->
+              <path d="M178 171L126 171" fill="none" stroke="#c7d7cc" stroke-width="3"/>
+              <path class="door" d="M126 171A52 52 0 0 1 178 223"/>
+              <path d="M219 239L219 187" fill="none" stroke="#c7d7cc" stroke-width="3"/>
+              <path class="door" d="M219 187A52 52 0 0 1 271 239"/>
+              <!-- Balcony window / door opening -->
+              <path d="M145 512H270" stroke="#172c21" stroke-width="15"/>
+              <rect x="145" y="503" width="125" height="15" class="window-frame" rx="1"/>
+              <rect x="150" y="505" width="54" height="10" class="window-glass"/>
+              <rect x="210" y="505" width="55" height="10" class="window-glass"/>
+              <path d="M205 504V517" stroke="#587365" stroke-width="2"/>
+              <!-- Balcony rails -->
+              <path d="M105 625H395" stroke="#62776a" stroke-width="6"/>
+              <path d="M105 629H395" stroke="#c3d5ca" stroke-width="1.5"/>
+              <path d="M105 514V625M395 514V625" stroke="#62776a" stroke-width="5"/>
+              <!-- Door arcs -->
+              <path class="door" d="M145 512A70 70 0 0 0 75 582"/>
+              <path class="door" d="M270 512A70 70 0 0 1 340 582"/>
+
+              <!-- Wardrobe in entry hall -->
+              <g class="furniture" data-object="wardrobe" tabindex="0" role="button" aria-label="Шкаф в прихожей">
+                <rect x="53" y="91" width="104" height="56" rx="4" class="furn-base"/>
+                <rect x="58" y="96" width="45" height="46" rx="2" fill="url(#woodGradient)" stroke="#807762"/>
+                <rect x="107" y="96" width="45" height="46" rx="2" fill="url(#woodGradient)" stroke="#807762"/>
+                <path d="M102 97V142M110 97V142" class="detail-line"/>
+                <circle cx="98" cy="119" r="2" class="hardware"/><circle cx="113" cy="119" r="2" class="hardware"/>
+                <rect x="49" y="87" width="112" height="64" rx="5" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="shoeCabinet" tabindex="0" role="button" aria-label="Обувница">
+                <rect x="52" y="157" width="82" height="24" rx="3" class="furn-base"/>
+                <path d="M56 169H130M58 159V179M129 159V179" class="detail-line"/>
+                <circle cx="94" cy="165" r="1.8" class="hardware"/>
+                <rect x="48" y="153" width="90" height="32" rx="4" class="selection-line"/>
+              </g>
+
+              <!-- Bathroom: bathtub, WC, vanity, washing machine -->
+              <g class="furniture" data-object="bathtub" tabindex="0" role="button" aria-label="Ванна">
+                <rect x="304" y="82" width="79" height="137" rx="12" fill="url(#tubGradient)" stroke="#71877b" stroke-width="2.5"/>
+                <rect x="311" y="89" width="65" height="123" rx="10" fill="#e6f0ed" stroke="#9caea6" stroke-width="1.4"/>
+                <path d="M318 99Q344 91 369 99" fill="none" stroke="white" stroke-width="4" opacity=".85"/>
+                <path d="M319 201Q345 209 369 201" fill="none" stroke="#a4b9b1" stroke-width="1.4"/>
+                <circle cx="343" cy="202" r="3" fill="#81968d"/>
+                <path d="M343 88v-5q0-5 5-5h7" fill="none" stroke="#87998f" stroke-width="3" stroke-linecap="round"/>
+                <rect x="299" y="77" width="89" height="147" rx="13" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="toilet" tabindex="0" role="button" aria-label="Унитаз">
+                <rect x="215" y="83" width="47" height="26" rx="4" fill="#f1f5ef" stroke="#8c9d93" stroke-width="2"/>
+                <path d="M223 106Q219 113 221 127Q224 139 239 139Q254 139 257 127Q259 113 252 106Z" fill="#f6f7f2" stroke="#879a90" stroke-width="2"/>
+                <ellipse cx="239" cy="121" rx="10" ry="13" fill="#c6d6cf" stroke="#94a99d" stroke-width="1.4"/>
+                <path d="M226 130Q238 135 252 130" fill="none" stroke="#b0c1b8" stroke-width="1.5"/>
+                <rect x="210" y="78" width="57" height="66" rx="8" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="vanity" tabindex="0" role="button" aria-label="Тумба с раковиной">
+                <rect x="195" y="175" width="78" height="47" rx="4" class="furn-base"/>
+                <rect x="200" y="179" width="68" height="37" rx="5" fill="url(#counterGradient)" stroke="#86958c" stroke-width="1.2"/>
+                <ellipse cx="234" cy="197" rx="20" ry="11" fill="#e9f1ed" stroke="#8b9f94" stroke-width="1.5"/>
+                <ellipse cx="234" cy="197" rx="11" ry="5" fill="#b9cbc2" opacity=".8"/>
+                <path d="M235 185v-5q0-5 5-5h5" fill="none" stroke="#738a7d" stroke-width="2.2"/>
+                <rect x="190" y="170" width="88" height="57" rx="6" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="washer" tabindex="0" role="button" aria-label="Стиральная машина">
+                <rect x="270" y="176" width="29" height="47" rx="3" fill="url(#woodGradient)" stroke="#7c8479" stroke-width="2"/>
+                <rect x="274" y="181" width="21" height="36" rx="3" fill="#d5ded8" stroke="#87968d"/>
+                <circle cx="284.5" cy="199" r="8" fill="#758b83" stroke="#e7efeb" stroke-width="2"/>
+                <circle cx="284.5" cy="199" r="5" fill="#a9c3ba"/>
+                <rect x="265" y="171" width="39" height="57" rx="5" class="selection-line"/>
+              </g>
+
+              <!-- Kitchen run: countertop and appliances -->
+              <g class="furniture" data-object="kitchen" tabindex="0" role="button" aria-label="Кухонный гарнитур">
+                <rect x="48" y="218" width="46" height="112" rx="3" fill="url(#woodGradient)" stroke="#6e705f" stroke-width="2"/>
+                <rect x="50" y="220" width="42" height="108" rx="2" fill="url(#counterGradient)" stroke="#849186" stroke-width="1"/>
+                <path d="M51 255H91M51 292H91M71 220V328" class="detail-line"/>
+                <path d="M55 223H86" class="bright-line"/>
+                <rect x="100" y="218" width="65" height="112" rx="3" fill="url(#woodGradient)" stroke="#6e705f" stroke-width="2"/>
+                <rect x="103" y="221" width="59" height="106" rx="2" fill="url(#counterGradient)" stroke="#849186" stroke-width="1"/>
+                <path d="M105 256H160M105 291H160" class="detail-line"/>
+                <circle cx="132" cy="240" r="3" class="hardware"/><circle cx="132" cy="276" r="3" class="hardware"/><circle cx="132" cy="309" r="3" class="hardware"/>
+                <rect x="44" y="214" width="125" height="120" rx="6" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="kitchenSink" tabindex="0" role="button" aria-label="Кухонная мойка">
+                <rect x="53" y="226" width="36" height="34" rx="6" fill="#bac9c1" stroke="#64786d" stroke-width="2"/>
+                <rect x="57" y="230" width="28" height="26" rx="5" fill="#dae4df" stroke="#97aaa0"/>
+                <path d="M70 230v-5q0-6 6-6h5" fill="none" stroke="#62786a" stroke-width="2.4"/>
+                <circle cx="79" cy="250" r="2" fill="#7b9185"/>
+                <rect x="49" y="222" width="44" height="42" rx="6" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="cooktop" tabindex="0" role="button" aria-label="Варочная панель">
+                <rect x="107" y="297" width="50" height="27" rx="3" fill="#242e29" stroke="#78867d" stroke-width="1.8"/>
+                <circle cx="120" cy="306" r="7" fill="none" stroke="#d5ddd7" stroke-width="1.5"/><circle cx="145" cy="306" r="7" fill="none" stroke="#d5ddd7" stroke-width="1.5"/>
+                <circle cx="120" cy="318" r="3" fill="#aab7af"/><circle cx="145" cy="318" r="3" fill="#aab7af"/>
+                <rect x="102" y="292" width="60" height="36" rx="5" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="fridge" tabindex="0" role="button" aria-label="Холодильник">
+                <rect x="167" y="267" width="43" height="67" rx="4" fill="url(#woodGradient)" stroke="#6e7c70" stroke-width="2"/>
+                <rect x="171" y="271" width="35" height="59" rx="2" fill="#c8d4cd" stroke="#85958b"/>
+                <path d="M171 292H206" stroke="#7f9286" stroke-width="1.5"/>
+                <path d="M200 276V287M200 298V324" stroke="#61786a" stroke-width="2" stroke-linecap="round"/>
+                <rect x="162" y="262" width="53" height="77" rx="6" class="selection-line"/>
+              </g>
+
+              <!-- Living room rug and sofa -->
+              <g class="furniture" data-object="rug" tabindex="0" role="button" aria-label="Ковёр">
+                <rect x="174" y="348" width="188" height="126" rx="8" class="furn-soft" opacity=".86"/>
+                <rect x="181" y="355" width="174" height="112" rx="5" fill="none" stroke="rgba(90,83,68,.4)" stroke-width="1.4"/>
+                <path d="M190 363H346M190 459H346" stroke="rgba(255,255,255,.32)" stroke-width="1"/>
+                <rect x="169" y="343" width="198" height="136" rx="10" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="sofa" tabindex="0" role="button" aria-label="Диван-кровать">
+                <rect x="193" y="365" width="152" height="72" rx="12" fill="#6b746c" stroke="#3f4b43" stroke-width="2"/>
+                <rect x="199" y="371" width="140" height="59" rx="9" fill="url(#upholsteryGradient)" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
+                <rect x="202" y="374" width="65" height="53" rx="8" class="furn-cushion"/>
+                <rect x="271" y="374" width="65" height="53" rx="8" class="furn-cushion"/>
+                <path d="M268 377V424" stroke="rgba(35,45,38,.48)" stroke-width="2"/>
+                <rect x="187" y="359" width="164" height="84" rx="14" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="coffeeTable" tabindex="0" role="button" aria-label="Журнальный столик">
+                <rect x="229" y="448" width="82" height="39" rx="8" fill="url(#woodGradient)" stroke="#726b5b" stroke-width="2"/>
+                <rect x="234" y="452" width="72" height="31" rx="6" fill="var(--cabinet)" stroke="rgba(255,255,255,.35)"/>
+                <path d="M241 480L239 490M300 480L302 490" stroke="#5d6259" stroke-width="3"/>
+                <path d="M246 457H294" class="bright-line" opacity=".4"/>
+                <rect x="224" y="443" width="92" height="51" rx="10" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="tvConsole" tabindex="0" role="button" aria-label="Тумба под телевизор">
+                <rect x="53" y="419" width="101" height="26" rx="4" fill="url(#woodGradient)" stroke="#676b5e" stroke-width="2"/>
+                <path d="M58 430H149M102 420V444" class="detail-line"/>
+                <circle cx="77" cy="432" r="1.8" class="hardware"/><circle cx="129" cy="432" r="1.8" class="hardware"/>
+                <rect x="49" y="415" width="109" height="34" rx="5" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="diningTable" tabindex="0" role="button" aria-label="Обеденный стол">
+                <rect x="64" y="354" width="91" height="57" rx="8" fill="url(#woodGradient)" stroke="#625e51" stroke-width="2"/>
+                <rect x="69" y="359" width="81" height="47" rx="5" fill="var(--cabinet)" stroke="rgba(255,255,255,.3)"/>
+                <path d="M75 366H144" class="bright-line" opacity=".35"/>
+                <path d="M72 408V416M147 408V416" stroke="#5d6259" stroke-width="3"/>
+                <rect x="59" y="349" width="101" height="67" rx="10" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="diningChair" tabindex="0" role="button" aria-label="Обеденный стул">
+                <rect x="83" y="326" width="51" height="23" rx="7" fill="var(--sofa)" stroke="#4c5d51" stroke-width="2"/>
+                <path d="M89 329V344M128 329V344" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/>
+                <rect x="78" y="322" width="61" height="31" rx="9" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="plant" tabindex="0" role="button" aria-label="Комнатное растение">
+                <path d="M365 448h23l-3 27h-17z" fill="var(--cabinet)" stroke="#635f51" stroke-width="2"/>
+                <path class="plant-leaf" d="M377 450q-29-24-15-37q19 1 15 37q-1-33 20-37q9 17-20 37q26-13 30 3q-12 13-30-3q10 15-1 20q-11-8 1-20"/>
+                <rect x="358" y="406" width="50" height="75" rx="8" class="selection-line"/>
+              </g>
+              <!-- Lighting fixture marker -->
+              <g class="furniture" data-object="ceilingLight" tabindex="0" role="button" aria-label="Потолочный светильник">
+                <circle cx="278" cy="294" r="18" fill="#fff2cd" stroke="#9f9270" stroke-width="2" opacity=".92"/>
+                <circle cx="278" cy="294" r="12" fill="#fff9e7" stroke="#c3b994" stroke-width="1.3"/>
+                <path d="M269 294H287M278 285V303" stroke="#c8b98e" stroke-width="1"/>
+                <circle cx="278" cy="294" r="25" class="selection-line"/>
+              </g>
+              <!-- Balcony door side table / optional furniture -->
+              <g class="furniture" data-object="balconySet" tabindex="0" role="button" aria-label="Комплект мебели на балконе">
+                <rect x="299" y="550" width="47" height="37" rx="7" fill="var(--sofa)" stroke="#53645a" stroke-width="2"/>
+                <rect x="304" y="555" width="37" height="27" rx="5" fill="var(--rug)"/>
+                <path d="M306 587V592M339 587V592" stroke="#506156" stroke-width="3"/>
+                <rect x="293" y="544" width="59" height="54" rx="9" class="selection-line"/>
+              </g>
+            </g>
+            <!-- Labels are outside the mirrored group so text remains readable in both layouts -->
+            <g id="roomLabels">
+              <text class="label" x="80" y="80">ПРИХОЖАЯ</text><text class="area-label" x="80" y="96">3,83 м²</text>
+              <text class="label" x="290" y="80">ВАННАЯ</text><text class="area-label" x="290" y="96">3,99 м²</text>
+              <text class="label" x="73" y="205">КУХНЯ-НИША</text><text class="area-label" x="73" y="219">4,47 м²</text>
+              <text class="label" x="228" y="327" text-anchor="middle">ЖИЛАЯ КОМНАТА</text><text class="area-label" x="228" y="341" text-anchor="middle">14,02 м²</text>
+              <text class="label" x="240" y="644" text-anchor="middle">БАЛКОН · 4,14 м²</text>
+            </g>
+            <rect id="lightOverlay" x="39" y="62" width="361" height="450"/>
+          </svg>
+          <div class="three-root" id="threeRoot" hidden>
+            <div class="scene-hud"><span class="scene-live"></span><span>ИНТЕРАКТИВНАЯ 3D-СЦЕНА</span><span class="scene-hud-divider">·</span><span id="sceneLayoutLabel">Планировка 1</span></div>
+            <div id="threeMount" aria-label="Трёхмерная модель квартиры"></div>
+            <div class="scene-tip">Перетаскивайте для поворота · двумя пальцами меняйте масштаб · нажимайте на предметы, выключатели и розетки</div>
+            <div class="scene-error" id="sceneError" hidden>Не удалось запустить 3D-графику. Откройте страницу в актуальном Safari или Chrome.</div>
+          </div>
+          <div class="materials-board" id="materialsBoard" hidden></div>
+        </div>
+        <div class="plan-foot"><div class="legend"><span class="legend-dot"></span><span id="stageLegend">Интерактивные предметы</span></div><div class="plan-help" id="stageHelp">Нажмите на мебель или сантехнику</div></div>
+      </section>
+
+      <aside class="detail-column">
+        <section class="detail-panel panel">
+          <div class="panel-pad">
+            <div class="section-head"><div class="section-title">Параметры предмета</div><div class="section-note">СВЕДЕНИЯ</div></div>
+            <div class="selected-object">
+              <div class="object-icon" id="objectIcon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10h16v9H4zM6 10V7h12v3M7 19v2m10-2v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div><div class="object-title" id="objectTitle">Диван-кровать</div><div class="object-category" id="objectCategory">Гостиная · мягкая мебель</div></div>
+            </div>
+            <div class="size-label">Габариты · ширина × глубина × высота</div>
+            <div class="dimension-grid">
+              <div class="dimension"><strong id="dimW">210 см</strong><span>ширина</span></div>
+              <div class="dimension"><strong id="dimD">90 см</strong><span>глубина</span></div>
+              <div class="dimension"><strong id="dimH">82 см</strong><span>высота</span></div>
+            </div>
+            <p class="object-description" id="objectDescription">Компактный диван-кровать с независимыми секциями сиденья. В разложенном состоянии подходит для ежедневного сна одного-двух человек.</p>
+            <button class="object-action" id="objectAction" hidden type="button">Открыть фасады</button>
+            <hr class="spec-divider" />
+            <div class="spec-list">
+              <div class="spec-row"><span>Рекомендуемый проход</span><strong id="objectClearance">70–80 см</strong></div>
+              <div class="spec-row"><span>Материал / отделка</span><strong id="objectMaterial">Ткань, матовая фактура</strong></div>
+              <div class="spec-row"><span>Для выбранного ремонта</span><strong id="objectStyle">Скандинавский</strong></div>
+            </div>
+            <div class="hint-box"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Размеры предметов — типовые проектные ориентиры. Перед покупкой мебели нужно сверить их с фактическими обмерами квартиры.</span></div>
+          </div>
+        </section>
+
+        <section class="lighting-panel panel">
+          <div class="panel-pad">
+            <div class="lighting-title-row"><div class="section-title">Свет и атмосфера</div><div class="live-badge">УПРАВЛЕНИЕ В 3D</div></div>
+            <div class="physical-control-note">
+              <div class="physical-note-icon">⌁</div>
+              <div><strong>Свет управляется выключателями</strong><span>В 3D нажмите верхнюю клавишу на настенной панели, чтобы включить или выключить свет зоны. Нижний регулятор переключает температуру света.</span></div>
+            </div>
+            <div class="control">
+              <div class="control-head"><label>Освещённые зоны</label><span class="control-value" id="brightnessValue">3 / 3</span></div>
+              <div class="range-ends"><span>Гостиная</span><span>Кухня</span><span>Ванная</span></div>
+            </div>
+            <div class="control">
+              <div class="control-head"><label>Температура выбранной зоны</label><span class="control-value" id="temperatureValue">3000 K</span></div>
+              <div class="range-ends"><span>2200 K · тёплый</span><span>6500 K · холодный</span></div>
+            </div>
+            <div class="control">
+              <div class="control-head"><label for="daytime">Время суток за окном</label><span class="control-value" id="daytimeValue">18:00</span></div>
+              <input id="daytime" type="range" min="0" max="23" step="1" value="18" />
+              <div class="time-readout"><strong><span class="time-icon" id="timeIcon">☀</span><span id="daypart">Закат</span></strong><span id="outsideLabel">Мягкий вечерний свет</span></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer"><span>FORMA · Концепция планировки и интерьера</span><button class="reset-btn" id="resetBtn">Сбросить настройки</button></footer>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const styles = [
+        {id:1,name:'Скандинавский',sub:'Светлый дуб · мягкие фактуры',description:'Светлая база, натуральное дерево, спокойный текстиль и простые формы. Интерьер выглядит воздушным и не перегружает небольшую площадь.',features:['светлый дуб','матовые фасады','тёплый текстиль'],colors:['#d9c9a7','#e8e4d8','#9da99c','#b2aa95'],accent:'#55d69a',floorA:'#c7b995',floorB:'#a89978',cabinet:'#e8dfcb',sofa:'#9ca69a',rug:'#dcd4c2',tile:'#d8d8cf',metal:'#87958a',mood:'Тёплая, спокойная и светлая атмосфера.'},
+        {id:2,name:'Джапанди',sub:'Японская лаконичность · дерево',description:'Баланс японского минимализма и скандинавского уюта: натуральные оттенки, низкая мебель, выразительная древесная текстура и минимум визуального шума.',features:['шпон ореха','лен и хлопок','низкие формы'],accent:'#b99a66',floorA:'#b6a384',floorB:'#8c785f',cabinet:'#c9b99c',sofa:'#8d8c78',rug:'#d7c9ae',tile:'#c9c4b8',metal:'#817566',mood:'Естественная, камерная и тактильная.'},
+        {id:3,name:'Современный минимализм',sub:'Чистые линии · графит · камень',description:'Функциональный интерьер с ровными плоскостями, скрытыми системами хранения и сдержанной палитрой. Акценты создаются фактурой, а не декором.',features:['керамогранит','графитовые детали','скрытое хранение'],accent:'#8ba9a0',floorA:'#aaa99f',floorB:'#777c76',cabinet:'#c9cbc4',sofa:'#737e7b',rug:'#bcbdb5',tile:'#b9bdb8',metal:'#697772',mood:'Собранная, прохладная и архитектурная.'},
+        {id:4,name:'Тёплый современный',sub:'Молочный · песочный · орех',description:'Мягкая современная база с тёплым деревом, бежевыми стенами и округлыми формами. Подходит для уютного повседневного интерьера.',features:['орех','песочные стены','округлая мебель'],accent:'#d6a16e',floorA:'#c5a77f',floorB:'#a17e5d',cabinet:'#e2d2b8',sofa:'#b69b80',rug:'#e0d0b9',tile:'#d1c8bb',metal:'#9d8b76',mood:'Домашняя, мягкая и тёплая.'},
+        {id:5,name:'Лофт',sub:'Бетон · тёмный металл · дерево',description:'Контрастный городской характер: бетонные поверхности, тёмная фурнитура, выразительное дерево и лаконичный индустриальный свет.',features:['бетонная фактура','чёрный металл','тёмный дуб'],accent:'#c17d56',floorA:'#9d907d',floorB:'#655d54',cabinet:'#806b57',sofa:'#77716a',rug:'#a59a89',tile:'#99958d',metal:'#414b47',mood:'Выразительная, контрастная и графичная.'},
+        {id:6,name:'Неоклассика',sub:'Молочный · латунь · симметрия',description:'Спокойная неоклассическая интерпретация без тяжёлого декора: тонкие молдинги, благородные светлые оттенки, латунные акценты и ровные пропорции.',features:['молочные фасады','латунь','рамочные детали'],accent:'#c9b17a',floorA:'#c9b99d',floorB:'#a89578',cabinet:'#e7dfd0',sofa:'#b8b0a2',rug:'#e5ded0',tile:'#d6d1c7',metal:'#b0955f',mood:'Сдержанная, элегантная и светлая.'},
+        {id:7,name:'Мягкая роскошь',sub:'Кремовый камень · бронза',description:'Более выразительный премиальный интерьер: камень с мягким рисунком, спокойные кремовые ткани, бронзовые детали и тщательно выстроенный свет.',features:['камень под мрамор','бронза','мягкие панели'],accent:'#c69b74',floorA:'#c9bda9',floorB:'#9e8e7d',cabinet:'#e2d6c6',sofa:'#b9a99a',rug:'#e5d9c7',tile:'#d9d2c8',metal:'#9d8064',mood:'Мягкая, камерная и немного роскошная.'},
+        {id:8,name:'Стиль середины века',sub:'Орех · олива · терракота',description:'Мебель с характерными округлыми силуэтами, ореховый шпон, приглушённый оливковый и терракотовый. Интерьер выглядит живым и индивидуальным.',features:['ореховый шпон','оливковый текстиль','терракотовые акценты'],accent:'#d07b57',floorA:'#ad8e6c',floorB:'#846747',cabinet:'#9d7855',sofa:'#7d8065',rug:'#c7ae8f',tile:'#bcb4a7',metal:'#766b5b',mood:'Насыщенная, тёплая и немного ретро.'},
+        {id:9,name:'Эко-минимализм',sub:'Натуральные материалы · зелень',description:'Природная палитра, фактурное дерево, камень и живые растения. Пространство остаётся лаконичным, но выглядит более органичным и расслабленным.',features:['натуральный шпон','камень','растения'],accent:'#86b77a',floorA:'#b6ad8d',floorB:'#8b8767',cabinet:'#d3c7a7',sofa:'#89967b',rug:'#d3cbb0',tile:'#c4c6b7',metal:'#78866f',mood:'Свежая, природная и расслабляющая.'},
+        {id:10,name:'Монохром',sub:'Чёрный · белый · серый',description:'Чёткая монохромная композиция с графитовыми фасадами, нейтральными стенами и акцентом на геометрию. Тёплый свет добавляет глубину и уют.',features:['графитовые фасады','серый камень','контрастная графика'],accent:'#a6b8b0',floorA:'#aaa9a4',floorB:'#666a68',cabinet:'#c5c7c3',sofa:'#5b6561',rug:'#b8bbb5',tile:'#a8adaa',metal:'#4d5954',mood:'Строгая, лаконичная и графичная.'}
+      ];
+
+      const objects = {
+        wardrobe:{name:'Шкаф в прихожей',category:'Прихожая · хранение',w:'120 см',d:'60 см',h:'240 см',clearance:'80–90 см',material:'МДФ / шпон или матовая эмаль',description:'Двухсекционный шкаф для верхней одежды и повседневного хранения. Глубина около 60 см позволяет разместить одежду на плечиках.',icon:'closet'},
+        shoeCabinet:{name:'Обувница',category:'Прихожая · хранение',w:'80 см',d:'35 см',h:'90 см',clearance:'90 см перед фасадом',material:'МДФ, матовая эмаль',description:'Невысокая обувница с откидными или распашными секциями. Над ней можно разместить зеркало и небольшую полку.',icon:'cabinet'},
+        bathtub:{name:'Полноразмерная ванна',category:'Ванная · сантехника',w:'170 см',d:'70 см',h:'58 см',clearance:'60 см со стороны входа',material:'Акрил / сталь с эмалью',description:'Прямоугольная ванна стандартного формата. В каждом из десяти вариантов ремонта сохраняется ванна — душевая кабина не используется.',icon:'bath'},
+        toilet:{name:'Унитаз',category:'Ванная · сантехника',w:'37 см',d:'65 см',h:'80 см',clearance:'60 см перед чашей',material:'Санфарфор, подвесной или компакт',description:'Компактная модель с плавной геометрией. Для монтажа подвесной версии потребуется инсталляция и проверка глубины стены.',icon:'toilet'},
+        vanity:{name:'Тумба с раковиной',category:'Ванная · мебель',w:'60 см',d:'45 см',h:'85 см',clearance:'60 см перед тумбой',material:'Влагостойкий МДФ, керамика',description:'Подвесная или напольная тумба с раковиной. Внутренние ящики рассчитаны на хранение бытовых принадлежностей.',icon:'sink'},
+        washer:{name:'Стиральная машина',category:'Ванная · техника',w:'60 см',d:'45 см',h:'85 см',clearance:'Для открытия люка — 60 см',material:'Нержавеющий барабан, эмалированный корпус',description:'Узкая стиральная машина глубиной около 45 см. Точные размеры выбранной модели нужно проверить вместе с выступом люка и шлангов.',icon:'washer'},
+        kitchen:{name:'Кухонный гарнитур',category:'Кухня-ниша · мебель',w:'240 см',d:'60 см',h:'90 см',clearance:'90–100 см перед фасадами',material:'МДФ / ЛДСП, столешница 38 мм',description:'Компактный линейный гарнитур с рабочей поверхностью, местами хранения и встроенной техникой. Состав модулей можно адаптировать под выводы коммуникаций.',icon:'kitchen'},
+        kitchenSink:{name:'Мойка кухонная',category:'Кухня-ниша · сантехника',w:'50 см',d:'40 см',h:'20 см',clearance:'Рабочая зона от 40 см рядом',material:'Нержавеющая сталь или композит',description:'Одна чаша с компактным смесителем. Положение привязано к существующей зоне кухонной мойки на плане.',icon:'sink'},
+        cooktop:{name:'Варочная панель',category:'Кухня-ниша · техника',w:'60 см',d:'52 см',h:'5 см',clearance:'Не менее 30 см до боковой стены',material:'Закалённое стекло / стеклокерамика',description:'Двух- или четырёхконфорочная панель подбирается по фактической ширине модуля и доступной электрической мощности.',icon:'cooktop'},
+        fridge:{name:'Холодильник',category:'Кухня-ниша · техника',w:'60 см',d:'65 см',h:'185 см',clearance:'5–8 см для вентиляции',material:'Металл, эмалированное покрытие',description:'Отдельностоящий или встраиваемый холодильник стандартной ширины. Нужно учесть открывание двери и вентиляционные зазоры.',icon:'fridge'},
+        rug:{name:'Ковёр',category:'Гостиная · текстиль',w:'190 см',d:'130 см',h:'1 см',clearance:'Не перекрывать проход',material:'Шерсть / полиэстер, плотный ворс',description:'Ковёр визуально собирает зону отдыха и смягчает акустику. Подбирается в палитре выбранного ремонта.',icon:'rug'},
+        sofa:{name:'Диван-кровать',category:'Гостиная · мягкая мебель',w:'210 см',d:'90 см',h:'82 см',clearance:'70–80 см вокруг прохода',material:'Износостойкая ткань, матовая фактура',description:'Компактный диван-кровать с независимыми секциями сиденья. В разложенном состоянии ориентировочное спальное место — 140 × 200 см; точный механизм зависит от выбранной модели.',icon:'sofa'},
+        coffeeTable:{name:'Журнальный столик',category:'Гостиная · мебель',w:'80 см',d:'50 см',h:'42 см',clearance:'35–45 см до дивана',material:'Шпон / массив / матовый лак',description:'Невысокий столик со скруглёнными углами. В компактной комнате лучше выбирать лёгкую визуально модель.',icon:'table'},
+        tvConsole:{name:'Тумба под телевизор',category:'Гостиная · хранение',w:'140 см',d:'40 см',h:'45 см',clearance:'Свободный доступ к розеткам',material:'МДФ / шпон, кабель-канал',description:'Низкая тумба для техники и хранения. За ней предусматривается скрытая прокладка кабелей и доступ к розеткам.',icon:'tv'},
+        diningTable:{name:'Обеденный стол',category:'Кухня-ниша · мебель',w:'100 см',d:'60 см',h:'75 см',clearance:'75 см для отодвигания стула',material:'Шпон / массив / компакт-ламинат',description:'Небольшой стол на двух человек. Форму и опоры можно менять под выбранную стилистику, сохранив компактные габариты.',icon:'table'},
+        diningChair:{name:'Обеденный стул',category:'Кухня-ниша · мебель',w:'45 см',d:'50 см',h:'80 см',clearance:'75 см для отодвигания',material:'Дерево / металл, тканевая обивка',description:'Компактный стул с мягким сиденьем. Габариты приведены для одного посадочного места.',icon:'chair'},
+        plant:{name:'Комнатное растение',category:'Гостиная · декор',w:'30 см',d:'30 см',h:'100 см',clearance:'Не загромождать проход',material:'Керамическое кашпо, живое растение',description:'Живой зелёный акцент. Подойдёт растение, которому достаточно рассеянного света.',icon:'plant'},
+        ceilingLight:{name:'Потолочный светильник',category:'Гостиная · освещение',w:'36 см',d:'36 см',h:'8 см',clearance:'Монтаж по центру зоны',material:'Металл, рассеиватель матовый',description:'Основной потолочный светильник с рассеянным светом. Яркость и цветовую температуру можно менять регуляторами ниже.',icon:'light'},
+        balconySet:{name:'Мебель на балконе',category:'Балкон · мебель',w:'100 см',d:'45 см',h:'80 см',clearance:'Оставить проход к окнам',material:'Металл / дерево, уличное покрытие',description:'Компактное место для отдыха на балконе. Размер показан как типовой комплект, а не как точный замер балконной зоны.',icon:'chair'},
+        switchLiving:{name:'Выключатель гостиной',category:'Электрика · управление светом',w:'8,6 см',d:'4,2 см',h:'8,6 см',clearance:'Монтажный центр ориентировочно 90 см от чистого пола',material:'Матовая рамка, клавиша и поворотный светорегулятор',description:'Двухсекционная настенная панель: верхняя клавиша включает или выключает свет гостиной, нижний поворотный регулятор меняет цветовую температуру светильников этой зоны.',icon:'switch'},
+        switchKitchen:{name:'Выключатель кухни',category:'Электрика · управление светом',w:'8,6 см',d:'4,2 см',h:'8,6 см',clearance:'Монтажный центр ориентировочно 90 см от чистого пола',material:'Матовая рамка, клавиша и поворотный светорегулятор',description:'Управляет подсветкой и основным светом кухонной зоны. Нижний регулятор циклически переключает тёплую, нейтральную и холодную температуру.',icon:'switch'},
+        switchBath:{name:'Выключатель ванной',category:'Электрика · управление светом',w:'8,6 см',d:'4,2 см',h:'8,6 см',clearance:'Снаружи ванной, у входа; высоту уточнить по проекту',material:'Влагозащищённая серия по месту установки',description:'Выключатель размещён снаружи санузла у входа. В реальном проекте степень защиты и положение должны быть сверены с электриком и зонами влажного помещения.',icon:'switch'},
+        outletTV:{name:'Розеточный блок ТВ-зоны',category:'Электрика · розетки',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'Высота установки около 30 см; блок за ТВ-тумбой с доступом',material:'Заземлённая розетка 16 А и слаботочные выводы',description:'Блок для телевизора и сетевого оборудования. Предусмотрены отдельные силовые и слаботочные подключения, чтобы не вести кабели поверх отделки.',icon:'outlet'},
+        outletSofa:{name:'Розетка у дивана',category:'Электрика · розетки',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'Высота установки около 30 см от чистого пола',material:'Заземлённая розетка 16 А, USB-C опционально',description:'Точка для зарядки телефона, торшера и небольшой бытовой техники. Положение выбрано так, чтобы розетка оставалась доступной за мебелью.',icon:'outlet'},
+        outletCounter:{name:'Розетки кухонной столешницы',category:'Электрика · розетки',w:'17,2 см',d:'4,5 см',h:'8,6 см',clearance:'Ориентировочно 10–15 см над столешницей',material:'Двойной блок с заземлением, отдельные линии по нагрузке',description:'Рабочие розетки для чайника и мелкой техники. Не размещать непосредственно над мойкой или варочной панелью; точное количество и линии определяются расчётом нагрузки.',icon:'outlet'},
+        outletFridge:{name:'Розетка холодильника',category:'Электрика · техника',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'За соседним модулем или сбоку, доступ для обслуживания',material:'Заземлённая розетка 16 А',description:'Отдельная точка питания холодильника. Следует оставить доступ к вилке и не зажимать розетку корпусом прибора.',icon:'outlet'},
+        outletWasher:{name:'Розетка стиральной машины',category:'Электрика · ванная',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'Вне запрещённых зон, высоту согласовать с электриком',material:'Влагозащищённая розетка с УЗО/дифзащитой',description:'Питание стиральной машины предусмотрено с защитным отключением. Розетка должна находиться вне зон, где её положение запрещено правилами для ванной; окончательное место согласовать с электриком.',icon:'outlet'}
+      };
+
+      const iconSvg = {
+        sofa:'<rect x="3" y="10" width="18" height="8" rx="2"/><path d="M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M5 18v2m14-2v2"/>',
+        bath:'<path d="M4 11h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4ZM6 11V7a2 2 0 0 1 4 0v1M4 20v1m16-1v1"/>',
+        closet:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18m-2-9h.01m4 0h.01"/>',
+        cabinet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 11h18m-9 0v9m-4-5h.01m8 0h.01"/>',
+        toilet:'<path d="M7 4h10v5H7zM6 9h12v3a6 6 0 0 1-12 0V9Zm3 9v2m6-2v2"/>',
+        sink:'<path d="M4 11h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3ZM8 11V7a2 2 0 0 1 4 0v1m0 3v-2h4"/>',
+        washer:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M7 6h.01M10 6h.01"/>',
+        kitchen:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 11h18m-9 0v9m-5-13h.01m10 0h.01"/>',
+        cooktop:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2.2"/><circle cx="16" cy="9" r="2.2"/><circle cx="8" cy="16" r="2.2"/><circle cx="16" cy="16" r="2.2"/>',
+        fridge:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14m-3-5v3m0 5v4"/>',
+        rug:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 7h12M6 11h12M6 15h12"/>',
+        table:'<rect x="3" y="5" width="18" height="10" rx="2"/><path d="M6 15v5m12-5v5"/>',
+        tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+        chair:'<path d="M6 4h12v8H6zM5 12h14v4H5zM7 16v5m10-5v5"/>',
+        plant:'<path d="M6 13h12l-2 8H8l-2-8ZM12 13V4m0 6C7 10 6 6 8 4c3 0 4 3 4 6Zm0-1c0-4 3-6 5-5 1 3-1 6-5 7"/>',
+        light:'<path d="M9 18h6m-5 3h4m-2-20a7 7 0 0 0-4 12.7c.8.6 1 1.2 1 2.3h6c0-1.1.2-1.7 1-2.3A7 7 0 0 0 12 1Z"/>',
+        switch:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 7h8v4H8zM12 15v.01"/>',
+        outlet:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="11" r="1.2"/><circle cx="15" cy="11" r="1.2"/><path d="M12 15v2"/>'
+      };
+
+      const state = {layout:1,repair:1,object:'sofa',brightness:75,temperature:3000,hour:18,view:'plan',lightGroups:{living:true,kitchen:true,bath:true},roomTemperatures:{living:3000,kitchen:4000,bath:4000}};
+      const root = document.documentElement;
+      const svg = document.getElementById('planSvg');
+      const geometry = document.getElementById('aptGeometry');
+      const roomLabels = document.getElementById('roomLabels');
+      const repairGrid = document.getElementById('repairGrid');
+      const $ = id => document.getElementById(id);
+
+      function renderRepairButtons(){
+        repairGrid.innerHTML = styles.map(s => `<button class="repair-btn ${s.id===state.repair?'active':''}" data-repair="${s.id}" ${s.id===state.repair?'aria-pressed="true"':'aria-pressed="false"'} style="${s.id===state.repair?`background:${s.accent};`:''}" aria-label="Ремонт ${s.id}: ${s.name}">${s.id}</button>`).join('');
+      }
+      function applyStyle(){
+        const s = styles[state.repair-1];
+        const vars = {'--repair-accent':s.accent,'--floor-a':s.floorA,'--floor-b':s.floorB,'--cabinet':s.cabinet,'--sofa':s.sofa,'--rug':s.rug,'--tile':s.tile,'--metal':s.metal};
+        Object.entries(vars).forEach(([k,v])=>root.style.setProperty(k,v));
+        $('styleName').textContent = `${String(s.id).padStart(2,'0')} · ${s.name}`;
+        $('styleSub').textContent = s.sub;
+        $('styleDescription').textContent = s.description;
+        $('styleFeatures').innerHTML = s.features.map(x=>`<span class="feature-chip">${x}</span>`).join('');
+        $('styleSwatch').innerHTML = [s.floorA,s.cabinet,s.sofa,s.accent].map(c=>`<i style="background:${c}"></i>`).join('');
+        $('objectStyle').textContent = s.name;
+        renderRepairButtons();
+      }
+      function mirrorX(x){return state.layout===1?x:440-x;}
+      function updateLayout(){
+        geometry.setAttribute('transform',state.layout===1?'':'translate(440 0) scale(-1 1)');
+        // Room names remain upright while following the mirrored room positions.
+        const labels = roomLabels.querySelectorAll('text');
+        const positions = [
+          [80,80,'ПРИХОЖАЯ'],[80,96,'3,83 м²'],[290,80,'ВАННАЯ'],[290,96,'3,99 м²'],
+          [73,205,'КУХНЯ-НИША'],[73,219,'4,47 м²'],[228,327,'ЖИЛАЯ КОМНАТА'],[228,341,'14,02 м²'],[240,644,'БАЛКОН · 4,14 м²']
+        ];
+        labels.forEach((el,i)=>{
+          el.setAttribute('x',mirrorX(positions[i][0]));
+          if([6,7,8].includes(i)) el.setAttribute('text-anchor','middle');
+          else el.setAttribute('text-anchor',state.layout===1?'start':'end');
+        });
+        $('stageTitle').textContent = `Планировка · вариант ${state.layout}`;
+        $('stageSubtitle').textContent = state.layout===1?'Вид сверху · кухня слева':'Зеркальный вариант · кухня справа';
+        document.querySelectorAll('.layout-btn').forEach(b=>{const active=Number(b.dataset.layout)===state.layout;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+        svg.setAttribute('aria-label',`Планировка ${state.layout}, интерактивная схема квартиры`);
+        updateObjectSelection();
+      }
+      function renderObject(){
+        const o=objects[state.object];
+        if(!o)return;
+        $('objectTitle').textContent=o.name;
+        $('objectCategory').textContent=o.category;
+        $('dimW').textContent=o.w;$('dimD').textContent=o.d;$('dimH').textContent=o.h;
+        $('objectClearance').textContent=o.clearance;
+        $('objectMaterial').textContent=o.material;
+        $('objectDescription').textContent=o.description;
+        $('objectIcon').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${iconSvg[o.icon]||iconSvg.sofa}</svg>`;
+        $('objectStyle').textContent=styles[state.repair-1].name;
+        const canOpen=['wardrobe','shoeCabinet','kitchen','vanity','tvConsole'].includes(state.object);
+        $('objectAction').hidden=!canOpen;
+        $('objectAction').textContent=window.FORMA3D?.isObjectOpen?.(state.object)?'Закрыть фасады':'Открыть фасады';
+      }
+      function updateObjectSelection(){
+        svg.querySelectorAll('.furniture').forEach(el=>el.classList.toggle('selected',el.dataset.object===state.object));
+        renderObject();
+      }
+      function setRepair(n){state.repair=n;applyStyle();updateObjectSelection();if(state.view==='materials')setView('materials');syncScene();}
+      function setLayout(n){state.layout=n;updateLayout();if(state.view==='materials')setView('materials');syncScene();}
+      function syncScene(){window.dispatchEvent(new CustomEvent('forma:scene-update',{detail:{layout:state.layout,repair:state.repair,brightness:state.brightness,temperature:state.temperature,hour:state.hour,lightGroups:{...state.lightGroups},roomTemperatures:{...state.roomTemperatures},style:{...styles[state.repair-1]}}}));}
+      function selectObject(id){if(objects[id]){state.object=id;updateObjectSelection();saveState();}}
+      function toggleLightGroup(room){if(!state.lightGroups[room])state.lightGroups[room]=true;else state.lightGroups[room]=false;updateLighting();saveState();}
+      function cycleRoomTemperature(room){const values=[2200,2700,3000,3500,4000,5000,6500];const current=state.roomTemperatures[room]||state.temperature;const next=values[(values.indexOf(current)+1)%values.length];state.roomTemperatures[room]=next;state.temperature=next;updateLighting();saveState();}
+
+
+      const dayParts = [
+        {name:'Глубокая ночь',icon:'☾',outside:'Тёмное небо',a:'#172b42',b:'#273b4d',sky:'#192e42'},
+        {name:'Рассвет',icon:'🌅',outside:'Первые лучи солнца',a:'#e3a58b',b:'#7c8eaa',sky:'#e2a789'},
+        {name:'Утро',icon:'☀',outside:'Мягкий дневной свет',a:'#9ec6d2',b:'#e4d6aa',sky:'#b8d5dc'},
+        {name:'День',icon:'☀',outside:'Яркий естественный свет',a:'#8fc4d5',b:'#d9e8d8',sky:'#a8d7e5'},
+        {name:'Закат',icon:'🌇',outside:'Тёплый вечерний свет',a:'#dd9875',b:'#685e75',sky:'#e1a17f'},
+        {name:'Сумерки',icon:'☾',outside:'Сине-фиолетовые сумерки',a:'#394a72',b:'#29394c',sky:'#48577b'},
+        {name:'Ночь',icon:'☾',outside:'Ночной городской вид',a:'#18283e',b:'#101b2c',sky:'#172a42'}
+      ];
+      function timePreset(hour){
+        if(hour<5)return dayParts[0];
+        if(hour<7)return dayParts[1];
+        if(hour<11)return dayParts[2];
+        if(hour<17)return dayParts[3];
+        if(hour<20)return dayParts[4];
+        if(hour<22)return dayParts[5];
+        return dayParts[6];
+      }
+      function updateLighting(){
+        const brightness=state.brightness/100;
+        $('brightnessValue').textContent=`${Object.values(state.lightGroups).filter(Boolean).length} / 3 зоны`;
+        $('temperatureValue').textContent=`${state.temperature.toLocaleString('ru-RU')} K`;
+        $('daytimeValue').textContent=`${String(state.hour).padStart(2,'0')}:00`;
+        const preset=timePreset(state.hour);
+        $('timeIcon').textContent=preset.icon;$('daypart').textContent=preset.name;$('outsideLabel').textContent=preset.outside;
+        root.style.setProperty('--outside-a',preset.a);
+        root.style.setProperty('--outside-b',preset.b);
+        const t=state.temperature;
+        let tint;
+        if(t<3300)tint='#ffbd73';else if(t<4500)tint='#fff0d6';else tint='#c6e1ff';
+        root.style.setProperty('--light-overlay',tint);
+        root.style.setProperty('--light-opacity',String((state.temperature<3300?.15:state.temperature<4500?.075:.11)*(brightness+.12)));
+        geometry.style.filter=`brightness(${.68+brightness*.54})`;
+        $('daytime').value=state.hour;
+        syncScene();
+      }
+      function setView(view){
+        state.view=view;
+        document.querySelectorAll('.view-btn').forEach(b=>{const on=b.dataset.view===view;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+        const board=$('materialsBoard');
+        if(view==='materials'){
+          const s=styles[state.repair-1];
+          $('stageTitle').textContent=`Материалы · ремонт ${state.repair}`;
+          $('stageSubtitle').textContent='Палитра отделки и фактур выбранного интерьера';
+          $('planSvg').style.display='none';
+          $('threeRoot').hidden=true;
+          board.hidden=false;
+          board.innerHTML=`
+            <div class="materials-intro">
+              <div class="materials-kicker">РЕМОНТ ${String(s.id).padStart(2,'0')} / 10</div>
+              <h3 class="materials-heading">${s.name}</h3>
+              <p class="materials-copy">${s.description}</p>
+            </div>
+            <div class="material-card"><div class="material-sample" style="background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(74,54,30,.12) 13px 14px),linear-gradient(135deg,${s.floorA},${s.floorB})"></div><div class="material-name">Напольное покрытие</div><div class="material-detail">Инженерная доска / кварц-винил · ${s.floorA} → ${s.floorB}</div></div>
+            <div class="material-card"><div class="material-sample" style="background:linear-gradient(135deg,${s.cabinet},#fff8e9 55%,${s.floorB})"></div><div class="material-name">Фасады и столярные изделия</div><div class="material-detail">Матовая эмаль или натуральный шпон · тон ${s.cabinet}</div></div>
+            <div class="material-card"><div class="material-sample" style="background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.3),transparent 40%),linear-gradient(135deg,${s.sofa},#454e48)"></div><div class="material-name">Обивка и текстиль</div><div class="material-detail">Износостойкая ткань, мягкая фактура · ${s.sofa}</div></div>
+            <div class="material-card"><div class="material-sample" style="background:repeating-linear-gradient(90deg,transparent 0 27px,rgba(65,65,65,.1) 27px 28px),linear-gradient(135deg,${s.tile},#f5f2ea)"></div><div class="material-name">Санузел и рабочие поверхности</div><div class="material-detail">Керамогранит / композит · ${s.tile}</div></div>
+            <div class="materials-footnote">Основные акценты: ${s.features.join(' · ')}. ${s.mood} Цвета являются концептуальной палитрой; конкретные артикулы материалов подбираются отдельно.</div>`;
+          $('stageLegend').textContent='Палитра выбранного ремонта';
+          $('stageHelp').textContent='Отделочные материалы и фактуры';
+          $('planWrap').style.background=`linear-gradient(145deg,${s.floorA}22,${s.accent}17),radial-gradient(ellipse at 48% 42%,#18271e,#0c130f 72%)`;
+        } else if(view==='3d') {
+          $('stageTitle').textContent=`3D-визуализация · вариант ${state.layout}`;
+          $('stageSubtitle').textContent='Перспектива · нажимайте на мебель, электроустановку и выключатели';
+          $('planSvg').style.display='none';
+          $('threeRoot').hidden=false;
+          board.hidden=true;
+          $('stageLegend').textContent='Интерактивная модель квартиры';
+          $('stageHelp').textContent='Вращение · масштаб · выбор объектов';
+          $('planWrap').style.background='radial-gradient(ellipse at 48% 42%,#18271e,#0c130f 72%)';
+          window.FORMA3D?.resize?.();
+        } else {
+          $('threeRoot').hidden=true;
+          $('stageTitle').textContent=`Планировка · вариант ${state.layout}`;
+          $('stageSubtitle').textContent=state.layout===1?'Вид сверху · кухня слева':'Зеркальный вариант · кухня справа';
+          $('planSvg').style.display='block';
+          board.hidden=true;
+          $('stageLegend').textContent='Интерактивные предметы';
+          $('stageHelp').textContent='Нажмите на мебель или сантехнику';
+          $('planWrap').style.background='radial-gradient(ellipse at 48% 42%,#18271e,#0c130f 72%)';
+        }
+      }
+      function saveState(){
+        try{localStorage.setItem('forma-renovation-v1',JSON.stringify(state));}catch(e){/* storage may be unavailable */}
+      }
+      function restoreState(){
+        try{
+          const saved=JSON.parse(localStorage.getItem('forma-renovation-v1')||'null');
+          if(saved){
+            if([1,2].includes(saved.layout))state.layout=saved.layout;
+            if(Number.isInteger(saved.repair)&&saved.repair>=1&&saved.repair<=10)state.repair=saved.repair;
+            if(objects[saved.object])state.object=saved.object;
+            if(Number.isFinite(saved.brightness))state.brightness=Math.max(0,Math.min(100,saved.brightness));
+            if(Number.isFinite(saved.temperature))state.temperature=Math.max(2200,Math.min(6500,saved.temperature));
+            if(Number.isFinite(saved.hour))state.hour=Math.max(0,Math.min(23,saved.hour));
+            if(saved.lightGroups)state.lightGroups={...state.lightGroups,...saved.lightGroups};
+            if(saved.roomTemperatures)state.roomTemperatures={...state.roomTemperatures,...saved.roomTemperatures};
+          }
+        }catch(e){/* start with defaults */}
+      }
+
+      repairGrid.addEventListener('click',e=>{const btn=e.target.closest('[data-repair]');if(btn){setRepair(Number(btn.dataset.repair));saveState();}});
+      document.querySelectorAll('.layout-btn').forEach(btn=>btn.addEventListener('click',()=>{setLayout(Number(btn.dataset.layout));saveState();}));
+      svg.addEventListener('click',e=>{const target=e.target.closest('[data-object]');if(target){state.object=target.dataset.object;updateObjectSelection();saveState();}});
+      svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-object]')){e.preventDefault();state.object=e.target.dataset.object;updateObjectSelection();saveState();}});
+      $('daytime').addEventListener('input',e=>{state.hour=Number(e.target.value);updateLighting();saveState();});
+      $('objectAction').addEventListener('click',()=>window.FORMA3D?.toggleObject?.(state.object));
+      document.querySelectorAll('.view-btn').forEach(btn=>btn.addEventListener('click',()=>setView(btn.dataset.view)));
+      $('resetBtn').addEventListener('click',()=>{
+        Object.assign(state,{layout:1,repair:1,object:'sofa',brightness:75,temperature:3000,hour:18,view:'plan',lightGroups:{living:true,kitchen:true,bath:true},roomTemperatures:{living:3000,kitchen:4000,bath:4000}});
+        applyStyle();setLayout(1);updateObjectSelection();updateLighting();setView('plan');saveState();
+      });
+
+      restoreState();
+      applyStyle();
+      updateLayout();
+      updateObjectSelection();
+      updateLighting();
+      setView('plan');
+      window.FORMA_APP={
+        getSnapshot:()=>({...state,lightGroups:{...state.lightGroups},roomTemperatures:{...state.roomTemperatures},style:{...styles[state.repair-1]}}),
+        selectObject,
+        toggleLightGroup,
+        cycleRoomTemperature,
+        setView
+      };
+      syncScene();
+    })();
+  </script>
+</body>
+</html>
