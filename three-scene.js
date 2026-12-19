@@ -109,8 +109,8 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     }
     // Sink stays toward the entry end; the two-burner hob stays lower in the niche, exactly as drawn.
     const sinkGroup=new THREE.Group();sinkGroup.userData.objectId='kitchenSink';g.add(sinkGroup);
-    box(sinkGroup,.50,.018,.36,mat(0x8e9995,.2,.72),[.42,.995,-.06]);
-    box(sinkGroup,.42,.018,.28,mat(0x27332e,.17,.48),[.42,1.005,-.06]);
+    box(sinkGroup,.50,.018,.40,mat(0x8e9995,.2,.72),[.42,.995,-.06]);
+    box(sinkGroup,.42,.018,.30,mat(0x27332e,.17,.48),[.42,1.005,-.06]);
     cylinder(sinkGroup,.014,.16,steel,[.60,1.08,-.16]);
     const faucetCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(.60,1.15,-.16),new THREE.Vector3(.60,1.25,-.13),new THREE.Vector3(.54,1.28,-.05),new THREE.Vector3(.46,1.22,-.05)]);
     addMesh(sinkGroup,new THREE.TubeGeometry(faucetCurve,24,.014,10,false),steel,[0,0,0]);
@@ -164,7 +164,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     const tub=selectableGroup(parent,'bathtub',1.65,-2.05),shell=mat(0xf0f2ed,.24,.08),water=mat(0x9fc3c5,.13,.32,{transparent:true,opacity:.8});
     tub.rotation.y=Math.PI/2;box(tub,1.68,.46,.70,shell,[0,.24,0]);box(tub,1.57,.055,.60,mat(0xdde8e6,.2),[0,.47,0]);box(tub,1.49,.018,.54,water,[0,.48,0],{castShadow:false});
     const bathTap=mat(0xbfc9c5,.13,.94);cylinder(tub,.014,.15,bathTap,[.60,.55,-.30]);const tubSpout=new THREE.CatmullRomCurve3([new THREE.Vector3(.60,.62,-.30),new THREE.Vector3(.60,.70,-.22),new THREE.Vector3(.56,.70,-.12),new THREE.Vector3(.48,.62,-.12)]);addMesh(tub,new THREE.TubeGeometry(tubSpout,18,.014,10,false),bathTap,[0,0,0]);cylinder(tub,.026,.018,bathTap,[.60,.56,-.30],[Math.PI/2,0,0]);
-    const vanity=selectableGroup(parent,'vanity',.07,-1.75);box(vanity,.60,.68,.44,wood,[0,.34,0]);box(vanity,.66,.075,.48,mat(0xf2f2eb,.2),[0,.72,0]);box(vanity,.40,.04,.27,mat(0xb4c4bf,.18,.28),[0,.77,.02]);
+    const vanity=selectableGroup(parent,'vanity',.07,-1.75);box(vanity,.60,.68,.44,wood,[0,.34,0]);box(vanity,.60,.075,.45,mat(0xf2f2eb,.2),[0,.72,0]);box(vanity,.40,.04,.27,mat(0xb4c4bf,.18,.28),[0,.77,.02]);
     const basin=mat(0xf5f5ef,.16,.08),mirror=mat(0xe4eeeb,.075,.94);addMesh(vanity,new THREE.SphereGeometry(.18,32,18,0,Math.PI*2,0,Math.PI/2),basin,[0,.79,.02]).scale.set(1,.34,.8);
     cylinder(vanity,.013,.095,steel,[0,.85,-.13]);const tapCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.90,-.13),new THREE.Vector3(0,1.01,-.11),new THREE.Vector3(0,1.04,-.04),new THREE.Vector3(0,.94,.02)]);addMesh(vanity,new THREE.TubeGeometry(tapCurve,20,.013,10,false),steel,[0,0,0]);
     box(vanity,.58,.72,.035,mirror,[0,1.48,-.245],{castShadow:false});box(vanity,.035,.72,.025,steel,[-.30,1.48,-.225],{castShadow:false});box(vanity,.035,.72,.025,steel,[.30,1.48,-.225],{castShadow:false});
