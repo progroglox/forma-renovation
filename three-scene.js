@@ -320,16 +320,25 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     {sofa:[.35,1.55,Math.PI],tv:[.35,-.40,0],coffee:[.35,.62],rug:[.35,1.02],table:[-1.28,1.28,0],chairs:[[-1.28,.68,0],[-1.28,1.88,Math.PI]],plant:[1.72,.90]},
     {sofa:[.70,1.62,Math.PI],tv:[.70,-.33,0],coffee:[.70,.67],rug:[.70,1.10],table:[-1.24,1.34,0],chairs:[[-1.24,.74,0],[-1.24,1.94,Math.PI]],plant:[1.74,.75]},
     {sofa:[.50,1.70,Math.PI],tv:[.50,-.27,0],coffee:[.50,.70],rug:[.50,1.14],table:[-1.30,1.30,0],chairs:[[-1.30,.70,0],[-1.30,1.90,Math.PI]],plant:[1.72,.82]},
-    {sofa:[.60,1.48,Math.PI],tv:[.60,-.47,0],coffee:[.60,.58],rug:[.60,.98],table:[-1.22,1.26,0],chairs:[[-1.22,.66,0],[-1.22,1.86,Math.PI]],plant:[1.74,.88]}
-  ];
+    {sofa:[.60,1.48,Math.PI],tv:[.60,-.47,0],coffee:[.60,.58],rug:[.60,.98],table:[-1.22,1.26,0],chairs:[[-1.22,.66,0],[-1.22,1.86,Math.PI]],plant:[1.74,.88]},
+    {sofa:[.38,1.48,Math.PI],tv:[.38,-.47,0],coffee:[.38,.55],rug:[.38,.98],table:[-1.12,1.22,0],chairs:[[-1.12,.62,0],[-1.12,1.82,Math.PI]],plant:[1.68,.70]},
+    {sofa:[.75,1.50,Math.PI],tv:[.75,-.42,0],coffee:[.75,.60],rug:[.75,1.00],table:[-1.05,1.34,0],chairs:[[-1.05,.74,0],[-1.05,1.94,Math.PI]],plant:[1.70,.90]},
+    {sofa:[.35,1.72,Math.PI],tv:[.35,-.25,0],coffee:[.35,.72],rug:[.35,1.14],table:[-1.30,1.24,0],chairs:[[-1.30,.64,0],[-1.30,1.84,Math.PI]],plant:[1.70,.72]},
+    {sofa:[.82,1.70,Math.PI],tv:[.82,-.27,0],coffee:[.82,.70],rug:[.82,1.12],table:[-1.15,1.38,0],chairs:[[-1.15,.78,0],[-1.15,1.98,Math.PI]],plant:[1.75,.80]},
+    {sofa:[.40,1.45,Math.PI],tv:[.40,-.50,0],coffee:[.40,.50],rug:[.40,.95],table:[-1.28,1.18,0],chairs:[[-1.28,.58,0],[-1.28,1.78,Math.PI]],plant:[1.72,.90]},
+    {sofa:[.78,1.45,Math.PI],tv:[.78,-.50,0],coffee:[.78,.50],rug:[.78,.95],table:[-1.08,1.18,0],chairs:[[-1.08,.58,0],[-1.08,1.78,Math.PI]],plant:[1.70,.70]},
+    {sofa:[.35,1.78,Math.PI],tv:[.35,-.18,0],coffee:[.35,.82],rug:[.35,1.20],table:[-1.30,1.42,0],chairs:[[-1.30,.82,0],[-1.30,2.02,Math.PI]],plant:[1.72,.88]},
+    {sofa:[.85,1.78,Math.PI],tv:[.85,-.18,0],coffee:[.85,.82],rug:[.85,1.20],table:[-1.12,1.42,0],chairs:[[-1.12,.82,0],[-1.12,2.02,Math.PI]],plant:[1.72,.70]},
+    {sofa:[.48,1.38,Math.PI],tv:[.48,-.57,0],coffee:[.48,.42],rug:[.48,.88],table:[-1.22,1.36,0],chairs:[[-1.22,.76,0],[-1.22,1.96,Math.PI]],plant:[1.72,.80]},
+    {sofa:[.72,1.82,Math.PI],tv:[.72,-.14,0],coffee:[.72,.88],rug:[.72,1.24],table:[-1.28,1.18,0],chairs:[[-1.28,.58,0],[-1.28,1.78,Math.PI]],plant:[1.72,.90]}
+  ]
   function setGroupPose(id,positions,rotations){(sceneGroups[id]||[]).forEach((g,i)=>{const p=positions[i]||positions[0],r=rotations[i]??rotations[0]??0;g.position.set(p[0],0,p[1]);g.rotation.y=r;});}
   function applyRepairLayout(repair){
-    const index=Math.max(1,Math.min(20,Number(repair)||1))-1,family=index%10,cycle=Math.floor(index/10);
-    const p=repairLayoutFamilies[family],variantShift=cycle===0?-.035:.035;
-    setGroupPose('sofa',[[p.sofa[0]+variantShift,p.sofa[1]]],[p.sofa[2]]);
-    setGroupPose('tvConsole',[[p.tv[0]+variantShift,p.tv[1]]],[p.tv[2]]);
-    setGroupPose('coffeeTable',[[p.coffee[0]+variantShift,p.coffee[1]]],[0]);
-    setGroupPose('rug',[[p.rug[0]+variantShift,p.rug[1]]],[0]);
+    const index=Math.max(1,Math.min(20,Number(repair)||1))-1,p=repairLayoutFamilies[index];
+    setGroupPose('sofa',[[p.sofa[0],p.sofa[1]]],[p.sofa[2]]);
+    setGroupPose('tvConsole',[[p.tv[0],p.tv[1]]],[p.tv[2]]);
+    setGroupPose('coffeeTable',[[p.coffee[0],p.coffee[1]]],[0]);
+    setGroupPose('rug',[[p.rug[0],p.rug[1]]],[0]);
     setGroupPose('diningTable',[[p.table[0]+.20,p.table[1]]],[p.table[2]||0]);
     setGroupPose('diningChair',p.chairs.map(c=>[c[0]+.20,c[1]]),p.chairs.map(c=>c[2]));
     setGroupPose('plant',[[p.plant[0],p.plant[1]]],[0]);
