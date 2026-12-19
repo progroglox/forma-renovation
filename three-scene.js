@@ -196,8 +196,8 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     const table=selectableGroup(parent,'diningTable',-1.0,-.55),top=mat(finish,.35),legs=mat(0x514638,.5);
     box(table,.95,.07,.60,top,[0,.74,0]);for(const x of [-.39,.39])for(const z of [-.23,.23])box(table,.055,.72,.055,legs,[x,.36,z]);
     const makeChair=()=>{const chair=selectableGroup(parent,'diningChair',-1,.03),fabric=mat(config.style?.sofa||0x99978c,.85);
-      box(chair,.48,.12,.48,fabric,[0,.47,0]);box(chair,.48,.56,.08,fabric,[0,.78,-.20]);
-      for(const x of [-.18,.18])for(const z of [-.17,.17])box(chair,.035,.45,.035,legs,[x,.22,z]);return chair;};
+      box(chair,.45,.12,.50,fabric,[0,.47,0]);box(chair,.45,.56,.08,fabric,[0,.78,-.21]);
+      for(const x of [-.17,.17])for(const z of [-.18,.18])box(chair,.035,.45,.035,legs,[x,.22,z]);return chair;};
     makeChair();makeChair();
   }
   function makeCoffeeTable(parent,finish){
@@ -380,8 +380,8 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     setGroupPose('tvConsole',[[p.tv[0],p.tv[1]]],[p.tv[2]]);
     setGroupPose('coffeeTable',[[p.coffee[0],p.coffee[1]]],[0]);
     setGroupPose('rug',[[p.rug[0],p.rug[1]]],[0]);
-    setGroupPose('diningTable',[[-1.25,1.30]],[0]);
-    setGroupPose('diningChair',[[-1.25,.70],[-1.25,1.90]],[0,Math.PI]);
+    setGroupPose('diningTable',[[-1.25,1.52]],[0]);
+    setGroupPose('diningChair',[[-1.0,.93],[-1.25,2.08]],[0,Math.PI]);
     setGroupPose('plant',[[p.plant[0],p.plant[1]]],[0]);
   }
   function syncFromConfig(next){const previousLayout=config.layout,previousRepair=config.repair,previousSofaExpanded=config.sofaExpanded,previousView=config.view;config={...config,...next};if(!initialized||!scene)return;if(previousView!==config.view&&config.view)setMode(config.view==='firstPerson'?'firstPerson':'orbit');if(previousRepair!==config.repair)applyRepairLayout(config.repair);if(previousSofaExpanded!==config.sofaExpanded)setSofaBedState(config.sofaExpanded);if(cameraMode==='firstPerson'&&previousLayout!==config.layout){fpsPosition.x*=-1;fpsYaw*=-1;}updateStyleMaterials();Object.entries(roomLights).forEach(([room,items])=>{const on=config.lightGroups?.[room]!==false,temp=config.roomTemperatures?.[room]||config.temperature||3000,color=new THREE.Color(palette[temp]||palette[3000]);items.forEach(item=>{item.light.color.copy(color);item.light.intensity=on?(room==='bath'?8:room==='kitchen'?10:13):0;if(item.diffuser){item.diffuser.material.emissive.copy(color);item.diffuser.material.emissiveIntensity=on?1.5:.03;}});const sw=roomSwitches[room];if(sw){sw.rocker.material.color.setHex(on?0x9be8bd:0xc4cbc6);sw.knob.material.color.copy(color);sw.knob.material.emissive.copy(color);sw.knob.material.emissiveIntensity=.22;}});const h=Number(config.hour??18),daylight=Math.max(0,Math.sin((h-6)/12*Math.PI)),night=h<5||h>=22,sky=night?0x15263a:h<7?0xc68a7a:h<11?0xa9d2dc:h<17?0x9dcbd7:h<20?0xd58b6d:0x3d4c73;scene.background.setHex(sky);if(outside?.children?.[0]?.material?.color)outside.children[0].material.color.setHex(sky);sun.intensity=night?.12:.35+daylight*2.15;sun.color.setHex(h<7||h>=17?0xffbd91:0xfff4df);hemi.intensity=night?.28:.48+daylight*.62;if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson')applyFpsCamera();const label=document.getElementById('sceneLayoutLabel');if(label)label.textContent='Планировка '+(config.layout||1);}
