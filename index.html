@@ -643,7 +643,10 @@
         outletSofa:{name:'Розетка у дивана',category:'Электрика · розетки',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'Высота установки около 30 см от чистого пола',material:'Заземлённая розетка 16 А, USB-C опционально',description:'Точка для зарядки телефона, торшера и небольшой бытовой техники. Положение выбрано так, чтобы розетка оставалась доступной за мебелью.',icon:'outlet'},
         outletCounter:{name:'Розетки кухонной столешницы',category:'Электрика · розетки',w:'17,2 см',d:'4,5 см',h:'8,6 см',clearance:'Ориентировочно 10–15 см над столешницей',material:'Двойной блок с заземлением, отдельные линии по нагрузке',description:'Рабочие розетки для чайника и мелкой техники. Не размещать непосредственно над мойкой или варочной панелью; точное количество и линии определяются расчётом нагрузки.',icon:'outlet'},
         outletFridge:{name:'Розетка холодильника',category:'Электрика · техника',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'За соседним модулем или сбоку, доступ для обслуживания',material:'Заземлённая розетка 16 А',description:'Отдельная точка питания холодильника. Следует оставить доступ к вилке и не зажимать розетку корпусом прибора.',icon:'outlet'},
-        outletWasher:{name:'Розетка стиральной машины',category:'Электрика · ванная',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'Вне запрещённых зон, высоту согласовать с электриком',material:'Влагозащищённая розетка с УЗО/дифзащитой',description:'Питание стиральной машины предусмотрено с защитным отключением. Розетка должна находиться вне зон, где её положение запрещено правилами для ванной; окончательное место согласовать с электриком.',icon:'outlet'}
+        outletWasher:{name:'Розетка стиральной машины',category:'Электрика · ванная',w:'8,6 см',d:'4,5 см',h:'8,6 см',clearance:'Вне запрещённых зон, высоту согласовать с электриком',material:'Влагозащищённая розетка с УЗО/дифзащитой',description:'Питание стиральной машины предусмотрено с защитным отключением. Розетка должна находиться вне зон, где её положение запрещено правилами для ванной; окончательное место согласовать с электриком.',icon:'outlet'},
+        entranceDoor:{name:'Входная дверь',category:'Двери · входная группа',w:'90 см',d:'5 см',h:'210 см',clearance:'Проверить дугу открывания и свободный проход',material:'Металлическая дверь, внутренняя панель под отделку',description:'Входная дверь с поворотной створкой. Направление и угол открывания в модели показывают принцип работы; фактическое направление нужно согласовать с коридором и требованиями здания.',icon:'door'},
+        bathroomDoor:{name:'Дверь ванной комнаты',category:'Двери · межкомнатные',w:'70 см',d:'4 см',h:'205 см',clearance:'Не пересекать зону сантехники и проход',material:'Влагостойкое полотно, скрытые петли',description:'Межкомнатная дверь ванной комнаты. В реальном проекте предпочтительно проверить открывание наружу и возможность свободного доступа в санузел.',icon:'door'},
+        balconyDoor:{name:'Балконная дверь',category:'Двери · остекление',w:'90 см',d:'5 см',h:'210 см',clearance:'Сохранить доступ к створке и радиатору',material:'Стеклопакет в алюминиевом / ПВХ профиле',description:'Открываемая остеклённая створка между комнатой и балконом. Предусмотрена для проветривания и прохода на балкон.',icon:'door'}
       };
 
       const iconSvg = {
@@ -663,6 +666,7 @@
         chair:'<path d="M6 4h12v8H6zM5 12h14v4H5zM7 16v5m10-5v5"/>',
         plant:'<path d="M6 13h12l-2 8H8l-2-8ZM12 13V4m0 6C7 10 6 6 8 4c3 0 4 3 4 6Zm0-1c0-4 3-6 5-5 1 3-1 6-5 7"/>',
         light:'<path d="M9 18h6m-5 3h4m-2-20a7 7 0 0 0-4 12.7c.8.6 1 1.2 1 2.3h6c0-1.1.2-1.7 1-2.3A7 7 0 0 0 12 1Z"/>',
+        door:'<rect x="5" y="2" width="14" height="20" rx="1"/><path d="M8 2v20m8-11h.01"/>',
         switch:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 7h8v4H8zM12 15v.01"/>',
         outlet:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="11" r="1.2"/><circle cx="15" cy="11" r="1.2"/><path d="M12 15v2"/>'
       };
@@ -671,6 +675,8 @@
       const root = document.documentElement;
       const svg = document.getElementById('planSvg');
       const geometry = document.getElementById('aptGeometry');
+      const firstChair=svg.querySelector('[data-object="diningChair"]');
+      if(firstChair){firstChair.dataset.chairIndex='1';const secondChair=firstChair.cloneNode(true);secondChair.dataset.chairIndex='2';secondChair.setAttribute('aria-label','Второй обеденный стул');geometry.appendChild(secondChair);}
       const roomLabels = document.getElementById('roomLabels');
       const repairGrid = document.getElementById('repairGrid');
       const $ = id => document.getElementById(id);
@@ -681,6 +687,7 @@
       function applyStyle(){
         const s = styles[state.repair-1];
         const vars = {'--repair-accent':s.accent,'--floor-a':s.floorA,'--floor-b':s.floorB,'--cabinet':s.cabinet,'--sofa':s.sofa,'--rug':s.rug,'--tile':s.tile,'--metal':s.metal};
+        apply2DLayout(s);
         Object.entries(vars).forEach(([k,v])=>root.style.setProperty(k,v));
         $('styleName').textContent = `${String(s.id).padStart(2,'0')} · ${s.name}`;
         $('styleSub').textContent = s.sub;
@@ -689,6 +696,41 @@
         $('styleSwatch').innerHTML = [s.floorA,s.cabinet,s.sofa,s.accent].map(c=>`<i style="background:${c}"></i>`).join('');
         $('objectStyle').textContent = s.name;
         renderRepairButtons();
+      }
+      function apply2DLayout(style){
+        const id=style.id, family=(id-1)%5, cycle=Math.floor((id-1)/5);
+        const nudge=(cycle-1.5)*3;
+        const transforms={};
+        const set=(key,tx,ty,angle,cx,cy)=>{transforms[key]=`translate(${tx} ${ty}) rotate(${angle} ${cx} ${cy})`;};
+        if(family===0){
+          set('sofa',-49+nudge,19,180,269,401);set('tvConsole',116.5,-147-nudge,0,103.5,432);
+          set('coffeeTable',-50,-117+nudge,0,270,467);set('diningTable',0,-92,0,109.5,382.5);set('rug',-48,-31,0,268,411);
+          set('diningChair',1.5,-92,180,108.5,337.5);set('diningChair2',1.5,20,0,108.5,337.5);
+        } else if(family===1){
+          set('sofa',-169+nudge,-1,-90,269,401);set('tvConsole',236.5-nudge,-32,90,103.5,432);
+          set('coffeeTable',-50,-67,90,270,467);set('diningTable',110.5,-107.5,0,109.5,382.5);set('rug',-112,-22,90,268,411);
+          set('diningChair',57.5,-62.5,-90,108.5,337.5);set('diningChair2',165.5,-62.5,90,108.5,337.5);
+        } else if(family===2){
+          set('sofa',71+nudge,-1,90,269,401);set('tvConsole',-3.5-nudge,-32,-90,103.5,432);
+          set('coffeeTable',-50,-67,-90,270,467);set('diningTable',110.5,-107.5,0,109.5,382.5);set('rug',-12,-22,90,268,411);
+          set('diningChair',57.5,-62.5,90,108.5,337.5);set('diningChair2',165.5,-62.5,-90,108.5,337.5);
+        } else if(family===3){
+          set('sofa',-49+nudge,28,180,269,401);set('tvConsole',116.5,-155-nudge,0,103.5,432);
+          set('coffeeTable',-50,-110,0,270,467);set('diningTable',224,-88,0,109.5,382.5);set('rug',-48,-24,0,268,411);
+          set('diningChair',225,-88,180,108.5,337.5);set('diningChair2',225,22,0,108.5,337.5);
+        } else {
+          set('sofa',-49+nudge,16,180,269,401);set('tvConsole',116.5,-139-nudge,0,103.5,432);
+          set('coffeeTable',-50,-90,0,270,467);set('diningTable',8,-55,90,109.5,382.5);set('rug',-48,-20,0,268,411);
+          set('diningChair',32,-55,90,108.5,337.5);set('diningChair2',-76,32,-90,108.5,337.5);
+        }
+        const originalChair=svg.querySelector('[data-object="diningChair"][data-chair-index="1"]');
+        if(originalChair)originalChair.setAttribute('transform',transforms.diningChair);
+        const secondChair=svg.querySelector('[data-object="diningChair"][data-chair-index="2"]');
+        if(secondChair)secondChair.setAttribute('transform',transforms.diningChair2);
+        for(const key of ['sofa','tvConsole','coffeeTable','diningTable','rug']){
+          const el=svg.querySelector(`[data-object="${key}"]`);
+          if(el)el.setAttribute('transform',transforms[key]);
+        }
       }
       function mirrorX(x){return state.layout===1?x:440-x;}
       function updateLayout(){
@@ -721,9 +763,11 @@
         $('objectDescription').textContent=o.description;
         $('objectIcon').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${iconSvg[o.icon]||iconSvg.sofa}</svg>`;
         $('objectStyle').textContent=styles[state.repair-1].name;
-        const canOpen=['wardrobe','kitchen','vanity'].includes(state.object);
+        const canOpen=['wardrobe','kitchen','vanity','fridge','entranceDoor','bathroomDoor','balconyDoor'].includes(state.object);
         $('objectAction').hidden=!canOpen || state.view!=='3d' && state.view!=='firstPerson';
-        $('objectAction').textContent=window.FORMA3D?.isObjectOpen?.(state.object)?'Закрыть фасады':'Открыть фасады';
+        const opening=window.FORMA3D?.isObjectOpen?.(state.object);
+        const openingName=state.object.toLowerCase().includes('door')?'дверь':state.object==='fridge'?'дверцу':'фасады';
+        $('objectAction').textContent=opening?`Закрыть ${openingName}`:`Открыть ${openingName}`;
       }
       function updateObjectSelection(){
         svg.querySelectorAll('.furniture').forEach(el=>el.classList.toggle('selected',el.dataset.object===state.object));
@@ -779,7 +823,7 @@
         const board=$('materialsBoard');
         if(view==='materials'){
           const s=styles[state.repair-1];
-          $('stageTitle').textContent=`Материалы · ремонт ${state.repair}`;
+          $('stageTitle').textContent=`Материалы · ремонт ${state.repair} · ${s.name}`;
           $('stageSubtitle').textContent='Палитра отделки и фактур выбранного интерьера';
           $('planSvg').style.display='none';
           $('threeRoot').hidden=true;
@@ -799,7 +843,7 @@
           $('stageHelp').textContent='Отделочные материалы и фактуры';
           $('planWrap').style.background=`linear-gradient(145deg,${s.floorA}22,${s.accent}17),radial-gradient(ellipse at 48% 42%,#18271e,#0c130f 72%)`;
         } else if(view==='3d' || view==='firstPerson') {
-          $('stageTitle').textContent=view==='firstPerson'?`3D первое лицо · вариант ${state.layout}`:`3D-визуализация · вариант ${state.layout}`;
+          $('stageTitle').textContent=view==='firstPerson'?`3D первое лицо · ${styles[state.repair-1].name}`:`3D визуализация · ${styles[state.repair-1].name}`;
           renderObject();
           $('stageSubtitle').textContent='Перспектива · нажимайте на мебель, электроустановку и выключатели';
           $('planSvg').style.display='none';
@@ -814,7 +858,7 @@
         } else {
           $('fpsControls').hidden=true;$('fpsLookHint').hidden=true;window.FORMA3D?.setMode?.('orbit');
           $('threeRoot').hidden=true;
-          $('stageTitle').textContent=`Планировка · вариант ${state.layout}`;
+          $('stageTitle').textContent=`Планировка ${state.layout} · ${styles[state.repair-1].name}`;
           $('stageSubtitle').textContent=state.layout===1?'Вид сверху · кухня слева':'Зеркальный вариант · кухня справа';
           $('planSvg').style.display='block';
           board.hidden=true;
