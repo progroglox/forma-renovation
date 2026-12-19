@@ -701,30 +701,42 @@
         renderRepairButtons();
       }
       function apply2DLayout(style){
-        const id=style.id, family=(id-1)%5, cycle=Math.floor((id-1)/5);
-        const nudge=(cycle-1.5)*14;
+        const id=style.id, family=(id-1)%10, cycle=Math.floor((id-1)/10);
+        const nudge=(cycle-.5)*12;
         const transforms={};
         const set=(key,tx,ty,angle,cx,cy)=>{transforms[key]=`translate(${tx} ${ty}) rotate(${angle} ${cx} ${cy})`;};
+        const tableRight=()=>{set('diningTable',190.5+nudge,-52.5,0,109.5,382.5);set('diningChair',131.5+nudge,-7.5,90,108.5,337.5);set('diningChair2',251.5+nudge,-7.5,-90,108.5,337.5);};
+        const tableCenter=()=>{set('diningTable',110.5+nudge,-20,0,109.5,382.5);set('diningChair',61.5+nudge,25,90,108.5,337.5);set('diningChair2',161.5+nudge,25,-90,108.5,337.5);};
         if(family===0){
           set('sofa',-49+nudge,19,180,269,401);set('tvConsole',116.5,-147-nudge,0,103.5,432);
-          set('coffeeTable',-50,-117+nudge,0,270,467);set('diningTable',190.5+nudge,-52.5,0,109.5,382.5);set('rug',-48,-31,0,268,411);
-          set('diningChair',131.5+nudge,-7.5,90,108.5,337.5);set('diningChair2',251.5+nudge,-7.5,-90,108.5,337.5);
+          set('coffeeTable',-50,-117+nudge,0,270,467);set('rug',-48,-31,0,268,411);tableRight();
         } else if(family===1){
           set('sofa',-169+nudge,-1,-90,269,401);set('tvConsole',236.5-nudge,-32,90,103.5,432);
-          set('coffeeTable',-50,-67,90,270,467);set('diningTable',190.5+nudge,-52.5,0,109.5,382.5);set('rug',-112,-22,90,268,411);
-          set('diningChair',131.5+nudge,-7.5,90,108.5,337.5);set('diningChair2',251.5+nudge,-7.5,-90,108.5,337.5);
+          set('coffeeTable',-50,-67,90,270,467);set('rug',-112,-22,90,268,411);tableRight();
         } else if(family===2){
           set('sofa',71+nudge,-1,90,269,401);set('tvConsole',-3.5-nudge,-32,-90,103.5,432);
-          set('coffeeTable',-50,-67,-90,270,467);set('diningTable',110.5,-107.5,0,109.5,382.5);set('rug',-12,-22,90,268,411);
-          set('diningChair',131.5+nudge,-7.5,90,108.5,337.5);set('diningChair2',251.5+nudge,-7.5,-90,108.5,337.5);
+          set('coffeeTable',-50,-67,-90,270,467);set('rug',-12,-22,90,268,411);tableCenter();
         } else if(family===3){
           set('sofa',-49+nudge,28,180,269,401);set('tvConsole',116.5,-155-nudge,0,103.5,432);
-          set('coffeeTable',-50,-110,0,270,467);set('diningTable',190.5+nudge,-52.5,0,109.5,382.5);set('rug',-48,-24,0,268,411);
-          set('diningChair',131.5+nudge,-7.5,90,108.5,337.5);set('diningChair2',251.5+nudge,-7.5,-90,108.5,337.5);
-        } else {
+          set('coffeeTable',-50,-110,0,270,467);set('rug',-48,-24,0,268,411);tableCenter();
+        } else if(family===4){
           set('sofa',-49+nudge,16,180,269,401);set('tvConsole',116.5,-139-nudge,0,103.5,432);
-          set('coffeeTable',-50,-90,0,270,467);set('diningTable',190.5+nudge,-52.5,0,109.5,382.5);set('rug',-48,-20,0,268,411);
-          set('diningChair',131.5+nudge,-7.5,90,108.5,337.5);set('diningChair2',251.5+nudge,-7.5,-90,108.5,337.5);
+          set('coffeeTable',-50,-90,0,270,467);set('rug',-48,-20,0,268,411);tableRight();
+        } else if(family===5){
+          set('sofa',71+nudge,-14,90,269,401);set('tvConsole',-3.5-nudge,-45,-90,103.5,432);
+          set('coffeeTable',-50,-80,-90,270,467);set('rug',-12,-28,90,268,411);tableCenter();
+        } else if(family===6){
+          set('sofa',-169+nudge,18,-90,269,401);set('tvConsole',236.5-nudge,1,90,103.5,432);
+          set('coffeeTable',-50,-54,90,270,467);set('rug',-112,-10,90,268,411);tableCenter();
+        } else if(family===7){
+          set('sofa',-49+nudge,42,180,269,401);set('tvConsole',116.5,-168-nudge,0,103.5,432);
+          set('coffeeTable',-50,-105,0,270,467);set('rug',-48,-5,0,268,411);tableRight();
+        } else if(family===8){
+          set('sofa',-169+nudge,-19,-90,269,401);set('tvConsole',236.5-nudge,-50,90,103.5,432);
+          set('coffeeTable',-50,-82,90,270,467);set('rug',-112,-35,90,268,411);tableCenter();
+        } else {
+          set('sofa',71+nudge,-19,90,269,401);set('tvConsole',-3.5-nudge,-50,-90,103.5,432);
+          set('coffeeTable',-50,-82,-90,270,467);set('rug',-12,-35,90,268,411);tableCenter();
         }
         const originalChair=svg.querySelector('[data-object="diningChair"][data-chair-index="1"]');
         if(originalChair)originalChair.setAttribute('transform',transforms.diningChair);
