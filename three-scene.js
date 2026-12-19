@@ -88,6 +88,13 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
       for(const x of [-.18,.18])for(const z of [-.17,.17])box(chair,.035,.45,.035,legs,[x,.22,z]);return chair;};
     makeChair();makeChair();
   }
+  function makeCoffeeTable(parent,finish){
+    const g=selectableGroup(parent,'coffeeTable',0,.48),wood=mat(finish,.34),metal=mat(0x554f43,.46,.38);
+    box(g,.92,.065,.54,wood,[0,.43,0]);
+    box(g,.84,.025,.46,mat(0xebe6db,.32),[0,.478,0]);
+    for(const x of [-.38,.38])for(const z of [-.20,.20])box(g,.045,.40,.045,metal,[x,.20,z]);
+    return g;
+  }
   function makeMedia(parent,finish){
     const g=selectableGroup(parent,'tvConsole',0,-.62),wood=mat(finish,.38),black=mat(0x111815,.16,.35),screen=mat(0x101715,.12,.24,{emissive:0x101715,emissiveIntensity:.18});
     box(g,1.42,.42,.40,wood,[0,.23,0]);box(g,1.34,.72,.055,black,[0,.88,-.14]);
@@ -121,13 +128,13 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
     // Entrance hall matching the original plan: separate vestibule, storage wall and open passage to the living area.
     box(apartment,1.78,.025,1.76,tileMat,[-1.16,-.005,-2.23],{castShadow:false});
     addWall(apartment,.13,2.55,1.78,[-.20,1.275,-2.23],wall);
-    addWall(apartment,1.65,2.55,.13,[-1.225,1.275,-1.34],wall);addWall(apartment,.95,2.65,.13,[-1.575,1.325,-3.12],wall);addWall(apartment,2.15,2.65,.13,[.975,1.325,-3.12],wall);addWall(apartment,.13,.72,.55,[-2.08,.36,3.03],trim);addWall(apartment,.13,.72,.55,[2.08,.36,3.03],trim);
+    addWall(apartment,1.30,2.55,.13,[-1.40,1.275,-1.34],wall);addWall(apartment,.95,2.65,.13,[-1.575,1.325,-3.12],wall);addWall(apartment,2.15,2.65,.13,[.975,1.325,-3.12],wall);addWall(apartment,.13,.72,.55,[-2.08,.36,3.03],trim);addWall(apartment,.13,.72,.55,[2.08,.36,3.03],trim);
     box(apartment,3.25,.04,.055,trim,[0,2.25,3.02]);for(const x of [-1.62,-.54,.54,1.62])box(apartment,.035,2.12,.035,darkTrim,[x,1.12,3.01]);
     const glass=new THREE.MeshPhysicalMaterial({color:0xa8c9cd,roughness:.08,metalness:.05,transparent:true,opacity:.22,transmission:.5,thickness:.02});box(apartment,1.12,2.08,.018,glass,[-1.02,1.12,3.02],{castShadow:false});box(apartment,1.12,2.08,.018,glass,[1.02,1.12,3.02],{castShadow:false});box(apartment,4.1,.10,1.48,tileMat,[0,-.015,3.82]);box(apartment,4.05,.85,.055,glass,[0,.65,4.48],{castShadow:false});for(const x of [-2,0,2])box(apartment,.035,.9,.07,darkTrim,[x,.64,4.48]);
     for(const x of [-1.98,1.98])box(apartment,.025,.09,5.95,trim,[x,.06,0],{castShadow:false});
-    makeKitchen(apartment,s.cabinet||'#e8dfcb');makeBathroom(apartment,s.cabinet||'#e8dfcb');makeWardrobe(apartment,s.cabinet||'#e8dfcb');makeShoeCabinet(apartment,s.cabinet||'#e8dfcb');makeSofa(apartment,s.sofa||'#9ca69a');makeDining(apartment,s.cabinet||'#e8dfcb');makeMedia(apartment,s.cabinet||'#e8dfcb');makePlant(apartment);
+    makeKitchen(apartment,s.cabinet||'#e8dfcb');makeBathroom(apartment,s.cabinet||'#e8dfcb');makeWardrobe(apartment,s.cabinet||'#e8dfcb');makeShoeCabinet(apartment,s.cabinet||'#e8dfcb');makeSofa(apartment,s.sofa||'#9ca69a');makeDining(apartment,s.cabinet||'#e8dfcb');makeCoffeeTable(apartment,s.cabinet||'#e8dfcb');makeMedia(apartment,s.cabinet||'#e8dfcb');makePlant(apartment);
     makeSwingDoor(apartment,'entranceDoor',-1.10,-3.05,.95,2.08,mat(0x554b40,.55),1.25);
-    makeSwingDoor(apartment,'hallDoor',-.85,-1.34,.75,2.05,mat(s.cabinet||'#e8dfcb',.44),1.12);
+    makeSwingDoor(apartment,'hallDoor',-.75,-1.34,.75,2.05,mat(s.cabinet||'#e8dfcb',.44),1.12);
     makeSwingDoor(apartment,'bathroomDoor',.75,-1.04,.68,2.05,mat(s.cabinet||'#e8dfcb',.44),1.18);
     const balconyLeaf=selectableGroup(apartment,'balconyDoor',-.44,3.02),balconyHinge=new THREE.Group();balconyLeaf.add(balconyHinge);
     const glassDoor=new THREE.Mesh(new THREE.BoxGeometry(.88,2.08,.025),glass);glassDoor.position.set(.44,1.04,0);glassDoor.material=glass;glassDoor.castShadow=false;balconyHinge.add(glassDoor);
@@ -140,7 +147,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
     lamp('living',-.4,1.1);lamp('living',.9,-.35);lamp('kitchen',-1.35,-.2);lamp('bath',1.05,-2.1);cylinder(apartment,.018,.48,mat(0x4a5049,.25,.6),[-.78,2.18,-.55]);cylinder(apartment,.19,.10,mat(0x9e8a68,.3,.55),[-.78,1.92,-.55]);const pendant=new THREE.PointLight(0xffd4a3,10,3.4,2);pendant.position.set(-.78,1.84,-.55);apartment.add(pendant);roomLights.living.push({light:pendant,diffuser:null});
     addWallControl(apartment,'switchLiving','living',-2.005,1.03,2.28,Math.PI/2);addWallControl(apartment,'switchKitchen','kitchen',-2.005,1.03,-.35,Math.PI/2);addWallControl(apartment,'switchBath','bath',2.005,1.03,-1.30,-Math.PI/2);
     addOutlet(apartment,'outletTV',2.004,.30,-.85,-Math.PI/2);addOutlet(apartment,'outletSofa',-2.004,.30,1.85,Math.PI/2);addOutlet(apartment,'outletCounter',-2.005,1.04,-.15,Math.PI/2);addOutlet(apartment,'outletFridge',-2.005,.30,-1.08,Math.PI/2);addOutlet(apartment,'outletWasher',.025,1.10,-2.72,Math.PI/2);
-    applyRepairLayout(initial.repair||1);syncFromConfig(initial);renderer.domElement.addEventListener('pointerdown',onPointerDown);renderer.domElement.addEventListener('pointerdown',onLookStart);renderer.domElement.addEventListener('pointermove',onLookMove);renderer.domElement.addEventListener('pointerup',onLookEnd);renderer.domElement.addEventListener('pointercancel',onLookEnd);animate();resize();}
+    applyRepairLayout(initial.repair||1);if(initial.sofaExpanded)setSofaBedState(true);syncFromConfig(initial);renderer.domElement.addEventListener('pointerdown',onPointerDown);renderer.domElement.addEventListener('pointerdown',onLookStart);renderer.domElement.addEventListener('pointermove',onLookMove);renderer.domElement.addEventListener('pointerup',onLookEnd);renderer.domElement.addEventListener('pointercancel',onLookEnd);animate();resize();}
   function addWall(parent,w,h,d,pos,material){return box(parent,w,h,d,material,pos);}
   function makeSwingDoor(parent,id,x,z,width,height,material,openAngle){
     const g=selectableGroup(parent,id,x,z),hinge=new THREE.Group();g.add(hinge);
@@ -166,7 +173,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   function isBlocked(x,z){
     const localX=config.layout===2?-x:x;
     if(localX< -1.86||localX>1.86||z< -2.94||z>4.18)return true;
-    if(z> -1.42&&z< -1.25&&localX<-.42)return true;
+    if(z> -1.42&&z< -1.25&&localX<-.75)return true;
     if(Math.abs(localX+.20)<.09&&z< -1.34&&z> -3.08)return true;
     if(z>2.96&&z<3.12&&Math.abs(localX)>.62)return true;
     const dividerCross=(z< -1.02&&z> -1.15);
