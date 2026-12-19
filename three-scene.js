@@ -61,7 +61,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
     addWall(apartment,2,2.55,.13,[1.04,1.275,-3.11],wall);addWall(apartment,.13,2.55,2.05,[2.04,1.275,-2.05],wall);addWall(apartment,.13,2.55,1.25,[.03,1.275,-2.70],wall);addWall(apartment,.72,2.55,.13,[.39,1.275,-1.04],wall);addWall(apartment,.55,2.55,.13,[1.72,1.275,-1.04],wall);
     addWall(apartment,.13,2.65,6.35,[-2.08,1.325,0],wall);rightWall=addWall(apartment,.13,2.65,6.35,[2.08,1.325,0],wall);rightWall.visible=false;addWall(apartment,4.1,2.65,.13,[0,1.325,-3.12],wall);addWall(apartment,.13,.72,.55,[-2.08,.36,3.03],trim);addWall(apartment,.13,.72,.55,[2.08,.36,3.03],trim);
     box(apartment,3.25,.04,.055,trim,[0,2.25,3.02]);for(const x of [-1.62,-.54,.54,1.62])box(apartment,.035,2.12,.035,darkTrim,[x,1.12,3.01]);
-    const glass=new THREE.MeshPhysicalMaterial({color:0xa8c9cd,roughness:.08,metalness:.05,transparent:true,opacity:.22,transmission:.5,thickness:.02});box(apartment,3.25,2.08,.018,glass,[0,1.12,3.02],{castShadow:false});box(apartment,4.1,.10,1.48,tileMat,[0,-.015,3.82]);box(apartment,4.05,.85,.055,glass,[0,.65,4.48],{castShadow:false});for(const x of [-2,0,2])box(apartment,.035,.9,.07,darkTrim,[x,.64,4.48]);
+    const glass=new THREE.MeshPhysicalMaterial({color:0xa8c9cd,roughness:.08,metalness:.05,transparent:true,opacity:.22,transmission:.5,thickness:.02});box(apartment,1.12,2.08,.018,glass,[-1.02,1.12,3.02],{castShadow:false});box(apartment,1.12,2.08,.018,glass,[1.02,1.12,3.02],{castShadow:false});box(apartment,4.1,.10,1.48,tileMat,[0,-.015,3.82]);box(apartment,4.05,.85,.055,glass,[0,.65,4.48],{castShadow:false});for(const x of [-2,0,2])box(apartment,.035,.9,.07,darkTrim,[x,.64,4.48]);
     for(const x of [-1.98,1.98])box(apartment,.025,.09,5.95,trim,[x,.06,0],{castShadow:false});
     makeKitchen(apartment,s.cabinet||'#e8dfcb');makeBathroom(apartment,s.cabinet||'#e8dfcb');makeWardrobe(apartment,s.cabinet||'#e8dfcb');makeSofa(apartment,s.sofa||'#9ca69a');makeDining(apartment,s.cabinet||'#e8dfcb');makeMedia(apartment,s.cabinet||'#e8dfcb');makePlant(apartment);
     const rug=selectableGroup(apartment,'rug',-.10,1.04);box(rug,2.35,.025,1.65,mat(s.rug||'#dcd4c2',.98),[0,.018,0],{castShadow:false});
@@ -90,6 +90,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   function isBlocked(x,z){
     const localX=config.layout===2?-x:x;
     if(localX< -1.86||localX>1.86||z< -2.94||z>4.18)return true;
+    if(z>2.96&&z<3.12&&Math.abs(localX)>.62)return true;
     const dividerCross=(z< -1.02&&z> -1.15);
     if(dividerCross&&(localX<.72||localX>1.76))return true;
     const blocks=[[-1.50,1.02,.72,.44],[-.28,1.72,2.18,.92],[-.78,-.55,1.18,.76],[-1.02,-2.55,2.04,.78],[-1.80,-1.70,.68,.70],[1.12,-2.27,.82,1.75],[.13,-1.55,.52,.52],[.38,-2.94,.76,.55],[-.65,-2.53,.66,.68],[1.55,.65,1.48,.46],[1.58,-.75,.45,.45]];
