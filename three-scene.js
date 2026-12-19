@@ -55,7 +55,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   }
   function makeBathroom(parent,finish){
     const porcelain=mat(0xf4f5f0,.18),steel=mat(0x89948e,.24,.68),wood=mat(finish,.43);
-    const tub=selectableGroup(parent,'bathtub',1.45,-2.18),shell=mat(0xf0f2ed,.24,.08),water=mat(0x9fc3c5,.13,.32,{transparent:true,opacity:.8});
+    const tub=selectableGroup(parent,'bathtub',1.60,-2.18),shell=mat(0xf0f2ed,.24,.08),water=mat(0x9fc3c5,.13,.32,{transparent:true,opacity:.8});
     tub.rotation.y=Math.PI/2;box(tub,1.68,.46,.76,shell,[0,.24,0]);box(tub,1.57,.055,.65,mat(0xdde8e6,.2),[0,.47,0]);box(tub,1.49,.018,.57,water,[0,.48,0],{castShadow:false});
     const vanity=selectableGroup(parent,'vanity',.42,-2.12);box(vanity,.66,.68,.46,wood,[0,.34,0]);box(vanity,.72,.075,.51,mat(0xf2f2eb,.2),[0,.72,0]);box(vanity,.40,.04,.27,mat(0xb4c4bf,.18,.28),[0,.77,.02]);
     for(const x of [-.12,.12]){const door=new THREE.Group();door.position.set(x-.12,.36,.235);vanity.add(door);box(door,.24,.59,.025,wood,[.12,0,0]);cylinder(door,.012,.045,steel,[.205,0,.027],[Math.PI/2,0,0],16);animatedDoors.set(door,{open:false,target:0,openAngle:-.78});}
@@ -143,7 +143,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
     if(z>2.96&&z<3.12&&Math.abs(localX)>.62)return true;
     const dividerCross=(z< -1.02&&z> -1.15);
     if(dividerCross&&(localX<.72||localX>1.76))return true;
-    const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.35],kitchen:[1.95,.66],fridge:[.58,.62],bathtub:[.76,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:[2.04,.86],tvConsole:[1.46,.44],diningTable:[1,.62],diningChair:[.52,.52],rug:[2.35,1.65]};
+    const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.35],kitchen:[1.95,.66],fridge:[.58,.62],bathtub:[.76,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:[2.04,.86],tvConsole:[1.46,.44],diningTable:[1,.62],diningChair:[.52,.52]};
     for(const [id,size] of Object.entries(footprints)){for(const g of sceneGroups[id]||[]){const w=Math.abs(Math.cos(g.rotation.y))*size[0]+Math.abs(Math.sin(g.rotation.y))*size[1],d=Math.abs(Math.sin(g.rotation.y))*size[0]+Math.abs(Math.cos(g.rotation.y))*size[1];if(Math.abs(localX-g.position.x)<w/2+.16&&Math.abs(z-g.position.z)<d/2+.16)return true;}}
     return false;
   }
