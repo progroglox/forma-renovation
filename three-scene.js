@@ -213,7 +213,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     box(apartment,2.52,.10,2.07,tileMat,[.79,-.015,-2.075]);
     box(apartment,1.58,.08,2.07,tileMat,[-1.26,-.025,-.31]);
     box(apartment,1.58,.08,1.76,tileMat,[-1.26,-.025,-2.23]);
-    // Top wall is built in two segments below to leave the entrance-door opening.addWall(apartment,.13,2.55,2.05,[2.04,1.275,-2.05],wall);addWall(apartment,.13,2.55,1.25,[.03,1.275,-2.70],wall);addWall(apartment,.72,2.55,.13,[.39,1.275,-1.04],wall);addWall(apartment,.55,2.55,.13,[1.72,1.275,-1.04],wall);
+    // Top wall is built in two segments below to leave the entrance-door opening.addWall(apartment,.13,2.55,2.05,[2.04,1.275,-2.05],wall);addWall(apartment,.13,2.55,1.25,[.03,1.275,-2.70],wall);addWall(apartment,.50,2.55,.13,[-.22,1.275,-1.04],wall);addWall(apartment,.72,2.55,.13,[.39,1.275,-1.04],wall);addWall(apartment,.55,2.55,.13,[1.72,1.275,-1.04],wall);
     addWall(apartment,.13,2.65,6.35,[-2.08,1.325,0],wall);rightWall=addWall(apartment,.13,2.65,6.35,[2.08,1.325,0],wall);rightWall.visible=false;
     ceilingMesh=box(apartment,4.08,.12,6.28,mat(0xecebe4,.94),[0,2.66,0],{castShadow:false,receiveShadow:true});ceilingMesh.visible=false;
     addWall(apartment,4.0,.12,.13,[0,.06,3.12],wall);addWall(apartment,4.0,.42,.13,[0,2.40,3.12],wall);
@@ -288,7 +288,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     if(Math.abs(localX+.47)<.09&&z< -1.34&&z> -3.08)return true;
     if(z>2.96&&z<3.12&&Math.abs(localX)>.62)return true;
     const dividerCross=(z< -1.02&&z> -1.15);
-    if(dividerCross&&(localX<.72||localX>1.76))return true;
+    if(dividerCross&&(localX<.75||localX>1.445))return true;
     const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.30],kitchen:[1.35,.61],fridge:[.58,.62],bathtub:[.76,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:config.sofaExpanded?[2.04,1.9]:[2.04,.86],tvConsole:[1.46,.44],diningTable:[1,.62],diningChair:[.48,.48]};
     for(const [id,size] of Object.entries(footprints)){for(const g of sceneGroups[id]||[]){const w=Math.abs(Math.cos(g.rotation.y))*size[0]+Math.abs(Math.sin(g.rotation.y))*size[1],d=Math.abs(Math.sin(g.rotation.y))*size[0]+Math.abs(Math.cos(g.rotation.y))*size[1];if(Math.abs(localX-g.position.x)<w/2+.16&&Math.abs(z-g.position.z)<d/2+.16)return true;}}
     return false;
