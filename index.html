@@ -867,6 +867,8 @@
           $('stageSubtitle').textContent='Палитра отделки и фактур выбранного интерьера';
           $('planSvg').style.display='none';
           $('threeRoot').hidden=true;
+          $('fpsControls').hidden=true;$('fpsLookHint').hidden=true;$('fpsLookStick').hidden=true;
+          window.FORMA3D?.setLookStick?.(0,0);window.FORMA3D?.setMode?.('orbit');
           board.hidden=false;
           board.innerHTML=`
             <div class="materials-intro">
