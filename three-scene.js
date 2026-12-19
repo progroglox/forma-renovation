@@ -212,7 +212,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   function addOutlet(parent,id,x,y,z,rotationY){const g=selectableGroup(parent,id,x,z);g.userData.kind='outlet';g.position.y=y;g.rotation.y=rotationY;const plate=mat(0xf0f1ec,.3,.08),dark=mat(0x303a35,.24,.35);box(g,.09,.09,.018,plate,[0,0,0],{castShadow:false});for(const yoff of [.014,-.014])for(const xoff of [-.012,.012]){const hole=cylinder(g,.004,.004,dark,[xoff,yoff,.012],[Math.PI/2,0,0],12);hole.userData.objectId=id;}g.userData.objectId=id;}
   function createScene(initial){if(initialized)return;initialized=true;scene=new THREE.Scene();scene.background=new THREE.Color(0x172b3b);camera=new THREE.PerspectiveCamera(42,1,.1,80);camera.position.set(7.5,5.8,8.6);
     renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.setSize(mount.clientWidth||720,mount.clientHeight||560);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;const pmrem=new THREE.PMREMGenerator(renderer);const envRoom=new RoomEnvironment();scene.environment=pmrem.fromScene(envRoom,.04).texture;scene.environmentIntensity=.62;envRoom.dispose();pmrem.dispose();renderer.domElement.setAttribute('aria-label','3D-модель квартиры; перетаскивайте для вращения');mount.appendChild(renderer.domElement);
-    controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.0,.05);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=5.2;controls.maxDistance=14;controls.maxPolarAngle=1.45;controls.update();camera.rotation.order='YXZ';raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();
+    controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.0,.05);controls.enableDamping=true;controls.dampingFactor=.06;controls.enablePan=false;controls.minDistance=7.5;controls.maxDistance=15;controls.minPolarAngle=.32;controls.maxPolarAngle=1.36;controls.update();camera.rotation.order='YXZ';raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();
     hemi=new THREE.HemisphereLight(0xe6efe8,0x485347,1.15);scene.add(hemi);scene.add(new THREE.AmbientLight(0xffffff,.34));sun=new THREE.DirectionalLight(0xffe2bf,2.1);sun.position.set(-4.5,8,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=8;sun.shadow.camera.bottom=-8;sun.shadow.bias=-.00015;scene.add(sun);
     addMesh(scene,new THREE.PlaneGeometry(30,30),mat(0x101713,.97),[0,-.08,0],{rotation:[-Math.PI/2,0,0],castShadow:false,receiveShadow:true});
     outside=new THREE.Group();scene.add(outside);const skyMat=new THREE.MeshBasicMaterial({color:0x9ab8c5});addMesh(outside,new THREE.PlaneGeometry(8,3.2),skyMat,[0,2.15,5.25],{castShadow:false});for(let i=0;i<8;i++){const h=.7+(i%4)*.43,b=box(outside,.42,h,.25,mat(0x52676b,.9),[-3+i*.86,h/2+.6,5.1],{castShadow:false});for(let yy=.75;yy<h+.45;yy+=.25)box(outside,.055,.07,.014,mat(0xd6cda8,.35,.1,{emissive:0x5f4b24,emissiveIntensity:.12}),[-3.15+i*.86,yy,4.96],{castShadow:false});}
@@ -254,7 +254,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     animatedDoors.set(hinge,{open:false,target:0,openAngle});return g;
   }
   function onLookStart(e){if(cameraMode!=='firstPerson'||!renderer)return;fpsDragging={id:e.pointerId,x:e.clientX,y:e.clientY};try{renderer.domElement.setPointerCapture(e.pointerId);}catch(err){}}
-  function onLookMove(e){if(!fpsDragging||fpsDragging.id!==e.pointerId||cameraMode!=='firstPerson')return;const dx=e.clientX-fpsDragging.x,dy=e.clientY-fpsDragging.y;fpsDragging.x=e.clientX;fpsDragging.y=e.clientY;fpsYaw-=dx*.0042;fpsPitch=Math.max(-1.25,Math.min(1.15,fpsPitch-dy*.0036));camera.rotation.set(fpsPitch,fpsYaw,0,'YXZ');}
+  function onLookMove(e){if(!fpsDragging||fpsDragging.id!==e.pointerId||cameraMode!=='firstPerson')return;const dx=e.clientX-fpsDragging.x,dy=e.clientY-fpsDragging.y;fpsDragging.x=e.clientX;fpsDragging.y=e.clientY;fpsYaw-=dx*.0042;fpsPitch=Math.max(-1.05,Math.min(.95,fpsPitch-dy*.0036));camera.rotation.set(fpsPitch,fpsYaw,0,'YXZ');}
   function onLookEnd(e){if(fpsDragging&&fpsDragging.id===e.pointerId)fpsDragging=null;}
   function applyFpsCamera(){camera.position.copy(fpsPosition);camera.rotation.order='YXZ';camera.rotation.set(fpsPitch,fpsYaw,0,'YXZ');}
   function setMode(mode){
@@ -272,6 +272,16 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
       if(controls){controls.enabled=true;camera.position.set(7.5,5.8,8.6);controls.target.set(0,1.0,.05);controls.update();}
       if(rightWall)rightWall.visible=false;if(ceilingMesh)ceilingMesh.visible=false;
     }
+  }
+  function resetView(){
+    if(!initialized||!camera)return;
+    heldMoves.clear();lookStickX=0;lookStickY=0;fpsDragging=null;
+    if(cameraMode==='firstPerson'){
+      fpsPosition.set(config.layout===2?.35:-.35,1.58,2.10);fpsYaw=0;fpsPitch=-.10;applyFpsCamera();
+    }else if(controls){
+      controls.target.set(0,1.0,.05);camera.position.set(7.5,5.8,8.6);camera.up.set(0,1,0);controls.update();
+    }
+    if(selectedHelper){scene.remove(selectedHelper);selectedHelper=null;}
   }
   function startMove(direction){if(cameraMode==='firstPerson')heldMoves.add(direction);}
   function stopMove(direction){heldMoves.delete(direction);}
@@ -348,7 +358,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!initialized&&window.FORMA_APP?.getSnapshot){config=window.FORMA_APP.getSnapshot();createScene(config);}if(entries.some(e=>e.isIntersecting))resize();});
   observer.observe(document.getElementById('threeRoot'));
   if(!document.getElementById('threeRoot')?.hidden)createScene(config);
-  window.FORMA3D={resize,toggleObject,isObjectOpen,setMode,startMove,stopMove,setLookStick,setSofaBedState};
+  window.FORMA3D={resize,toggleObject,isObjectOpen,setMode,startMove,stopMove,setLookStick,setSofaBedState,resetView};
   window.addEventListener('orientationchange',()=>setTimeout(resize,150));
   setTimeout(()=>{if(!initialized&&window.FORMA_APP)config=window.FORMA_APP.getSnapshot();},500);
 })();
