@@ -289,7 +289,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     if(z>2.96&&z<3.12&&Math.abs(localX)>.62)return true;
     const dividerCross=(z< -1.02&&z> -1.15);
     if(dividerCross&&(localX<.75||localX>1.445))return true;
-    const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.30],kitchen:[1.35,.61],fridge:[.58,.62],bathtub:[.76,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:config.sofaExpanded?[1.80,1.9]:[1.80,.86],tvConsole:[1.18,.44],diningTable:[.95,.60],diningChair:[.48,.48]};
+    const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.30],kitchen:[1.35,.61],fridge:[.58,.62],bathtub:[.70,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:config.sofaExpanded?[1.80,1.9]:[1.80,.86],tvConsole:[1.18,.44],diningTable:[.95,.60],diningChair:[.48,.48]};
     for(const [id,size] of Object.entries(footprints)){for(const g of sceneGroups[id]||[]){const w=Math.abs(Math.cos(g.rotation.y))*size[0]+Math.abs(Math.sin(g.rotation.y))*size[1],d=Math.abs(Math.sin(g.rotation.y))*size[0]+Math.abs(Math.cos(g.rotation.y))*size[1];if(Math.abs(localX-g.position.x)<w/2+.16&&Math.abs(z-g.position.z)<d/2+.16)return true;}}
     return false;
   }
