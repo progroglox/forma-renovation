@@ -9,7 +9,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   let cameraMode='orbit',fpsYaw=0,fpsPitch=-.04,fpsInitialized=false,fpsDragging=null,rightWall=null;
   const fpsPosition=new THREE.Vector3(1.12,1.62,2.55),heldMoves=new Set();
   let config=window.FORMA_APP?.getSnapshot?.()||{layout:1,repair:1,brightness:75,temperature:3000,hour:18,lightGroups:{living:true,kitchen:true,bath:true},roomTemperatures:{living:3000,kitchen:4000,bath:4000},style:{floorA:'#c7b995',cabinet:'#e8dfcb',sofa:'#9ca69a',rug:'#dcd4c2',tile:'#d8d8cf',accent:'#55d69a'}};
-  const selectable=[],roomLights={},roomSwitches={},animatedDoors=new Map(),styledMaterials=[];
+  const selectable=[],roomLights={},roomSwitches={},animatedDoors=new Map(),styledMaterials=[],sceneGroups={};
   let floorMaterial3D=null,tileMaterial3D=null,appliedStyleSignature='';
   const palette={2200:0xffa45f,2700:0xffbd78,3000:0xffcf9a,3500:0xffdfbd,4000:0xffefd9,5000:0xe4f0ff,6500:0xc8ddff};
 
@@ -34,19 +34,56 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   function addMesh(parent,geometry,material,position,options={}){const mesh=new THREE.Mesh(geometry,material);mesh.position.set(...position);mesh.castShadow=options.castShadow!==false;mesh.receiveShadow=options.receiveShadow!==false;if(options.rotation)mesh.rotation.set(...options.rotation);parent.add(mesh);return mesh;}
   function box(parent,w,h,d,material,position,options={}){return addMesh(parent,new THREE.BoxGeometry(w,h,d),material,position,options);}
   function cylinder(parent,r,h,material,position,rotation=[0,0,0],segments=32){return addMesh(parent,new THREE.CylinderGeometry(r,r,h,segments),material,position,{rotation});}
-  function selectableGroup(parent,id,x=0,z=0){const g=new THREE.Group();g.userData.objectId=id;g.position.set(x,0,z);parent.add(g);selectable.push(g);return g;}
+  function selectableGroup(parent,id,x=0,z=0){const g=new THREE.Group();g.userData.objectId=id;g.position.set(x,0,z);parent.add(g);selectable.push(g);if(!sceneGroups[id])sceneGroups[id]=[];sceneGroups[id].push(g);return g;}
   function woodTexture(base){const c=document.createElement('canvas');c.width=512;c.height=512;const ctx=c.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,512,512);for(let i=0;i<42;i++){const y=i*13+Math.random()*5;ctx.strokeStyle=i%3?'rgba(75,53,31,.10)':'rgba(255,255,255,.13)';ctx.lineWidth=i%5===0?2:1;ctx.beginPath();ctx.moveTo(0,y);for(let x=0;x<=512;x+=32)ctx.lineTo(x,y+Math.sin((x+i)*.037)*2.1+Math.random()*1.2);ctx.stroke();}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2.4,3.8);return t;}
   function tileTexture(base){const c=document.createElement('canvas');c.width=512;c.height=512;const ctx=c.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,512,512);ctx.strokeStyle='rgba(70,80,74,.22)';ctx.lineWidth=3;for(let x=0;x<=512;x+=128){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,512);ctx.stroke();}for(let y=0;y<=512;y+=128){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(512,y);ctx.stroke();}ctx.strokeStyle='rgba(255,255,255,.17)';ctx.lineWidth=2;for(let x=4;x<512;x+=128)for(let y=4;y<512;y+=128){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+116,y+116);ctx.stroke();}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.8,2.5);return t;}
   function makeWardrobe(parent,finish){const g=selectableGroup(parent,'wardrobe',-1.50,1.02),body=mat(finish,.48),inner=mat(0x5b5146,.8),handle=mat(0xb9a57e,.24,.72);box(g,1.22,2.32,.59,body,[0,1.16,0]);box(g,1.13,2.20,.025,inner,[0,1.16,.306],{castShadow:false});for(let i=0;i<2;i++){const hinge=new THREE.Group();hinge.position.set(i===0?-.61:0,1.16,.325);g.add(hinge);box(hinge,.605,2.19,.045,body,[.3025,0,0]);cylinder(hinge,.012,.06,handle,[i===0?.52:.085,0,.056],[Math.PI/2,0,0],20);animatedDoors.set(hinge,{open:false,target:0,openAngle:i===0?-1.12:1.12});}box(g,1.1,.035,.43,inner,[0,1.85,0]);cylinder(g,.018,1.02,handle,[.13,2.04,-.11],[0,0,Math.PI/2],20);return g;}
-  function makeKitchen(parent,finish){const g=selectableGroup(parent,'kitchen',-1.02,-2.55),base=mat(finish,.4),steel=mat(0x89928d,.28,.7);box(g,1.95,.86,.61,base,[0,.43,0]);box(g,2,.065,.66,mat(0xddd8cd,.28),[0,.89,0]);for(let i=0;i<4;i++){const door=new THREE.Group();door.position.set(-.94+i*.48,.44,.315);g.add(door);box(door,.455,.78,.035,base,[.2275,0,0]);box(door,.012,.14,.012,steel,[.40,0,.027],{castShadow:false});animatedDoors.set(door,{open:false,target:0,openAngle:-.85});}box(g,.68,.035,.57,mat(0x202522,.18,.55),[-.53,.968,0]);for(const x of [-.68,-.38])cylinder(g,.105,.007,mat(0x454a48,.2,.3),[x,.99,-.03],[Math.PI/2,0,0],48);box(g,.43,.018,.34,steel,[.57,.974,0]);box(g,.33,.012,.24,mat(0x4a514f,.22,.35),[.57,.989,0],{castShadow:false});cylinder(g,.014,.19,steel,[.76,1.08,-.16]);cylinder(g,.012,.16,steel,[.70,1.16,-.16],[0,0,Math.PI/2],16);
-    const fridge=selectableGroup(parent,'fridge',-1.8,-1.7),white=mat(0xe4e7e4,.31,.12);box(fridge,.58,1.88,.62,white,[0,.94,0]);box(fridge,.595,.013,.018,steel,[0,1.18,.323],{castShadow:false});box(fridge,.018,.42,.028,steel,[.22,.92,.34],{castShadow:false});return g;}
-  function makeBathroom(parent,finish){const tub=selectableGroup(parent,'bathtub',1.12,-2.27),shell=mat(0xf0f2ed,.24,.08),water=mat(0x9fc3c5,.13,.32,{transparent:true,opacity:.8});tub.rotation.y=Math.PI/2;box(tub,1.68,.46,.76,shell,[0,.24,0]);box(tub,1.57,.055,.65,mat(0xdde8e6,.2),[0,.47,0]);box(tub,1.49,.018,.57,water,[0,.48,0],{castShadow:false});
-    const wc=selectableGroup(parent,'toilet',.13,-1.55),ceramic=mat(0xf4f5f0,.18);box(wc,.39,.28,.53,ceramic,[0,.14,0]);addMesh(wc,new THREE.SphereGeometry(.22,32,20),ceramic,[0,.45,-.08]);box(wc,.39,.06,.12,mat(0xe2e7e2,.18),[0,.77,-.22]);
-    const vanity=selectableGroup(parent,'vanity',.38,-2.94),wood=mat(finish,.43);box(vanity,.64,.65,.44,wood,[0,.35,0]);box(vanity,.70,.075,.49,mat(0xf2f2eb,.2),[0,.72,0]);box(vanity,.40,.04,.27,mat(0xb4c4bf,.18,.28),[0,.77,-.01]);for(const x of [-.12,.12]){const door=new THREE.Group();door.position.set(x-.12,.38,.235);vanity.add(door);box(door,.24,.58,.025,wood,[.12,0,0]);cylinder(door,.012,.045,mat(0xa68c5c,.25,.7),[.205,0,.027],[Math.PI/2,0,0],16);animatedDoors.set(door,{open:false,target:0,openAngle:-.78});}
-    const washer=selectableGroup(parent,'washer',-.65,-2.53),body=mat(0xe7ebe8,.3,.1),dark=mat(0x283330,.16,.25),glass=mat(0x76908c,.14,.38,{transparent:true,opacity:.65});box(washer,.58,.84,.57,body,[0,.42,0]);cylinder(washer,.205,.025,dark,[0,.40,.30],[Math.PI/2,0,0],48);cylinder(washer,.16,.018,glass,[0,.40,.318],[Math.PI/2,0,0],48);}
-  function makeSofa(parent,finish){const g=selectableGroup(parent,'sofa',-.28,1.72),fabric=mat(finish,.91),dark=mat(0x464d47,.78);box(g,2.04,.34,.86,fabric,[0,.39,0]);box(g,2.04,.57,.22,dark,[0,.78,-.31]);for(const x of [-.68,0,.68])box(g,.62,.20,.63,fabric,[x,.66,.07]);box(g,.13,.55,.88,dark,[-.96,.55,.02]);box(g,.13,.55,.88,dark,[.96,.55,.02]);}
-  function makeDining(parent,finish){const table=selectableGroup(parent,'diningTable',-.78,-.55),top=mat(finish,.35),legs=mat(0x514638,.5);box(table,1,.07,.62,top,[0,.74,0]);for(const x of [-.42,.42])for(const z of [-.24,.24])box(table,.055,.72,.055,legs,[x,.36,z]);const chair=selectableGroup(parent,'diningChair',-.78,.02),fabric=mat(config.style?.sofa||0x99978c,.85);box(chair,.48,.12,.48,fabric,[0,.47,0]);box(chair,.48,.56,.08,fabric,[0,.78,-.20]);for(const x of [-.18,.18])for(const z of [-.17,.17])box(chair,.035,.45,.035,legs,[x,.22,z]);}
-  function makeMedia(parent,finish){const g=selectableGroup(parent,'tvConsole',1.55,.65),wood=mat(finish,.38),black=mat(0x111815,.16,.35);box(g,1.42,.42,.40,wood,[0,.23,0]);box(g,1.34,.72,.055,black,[0,.88,-.14]);box(g,1.1,.58,.035,mat(0x293734,.19,.3),[0,.88,-.105]);box(g,1.46,.025,.42,mat(0xf0ede5,.35),[0,.46,0]);}
+  function makeKitchen(parent,finish){
+    const g=selectableGroup(parent,'kitchen',-1.02,-2.55),base=mat(finish,.4),steel=mat(0x89928d,.28,.7);
+    box(g,1.95,.86,.61,base,[0,.43,0]);box(g,2,.065,.66,mat(0xddd8cd,.28),[0,.89,0]);
+    for(let i=0;i<4;i++){const door=new THREE.Group();door.position.set(-.94+i*.48,.44,.315);g.add(door);box(door,.455,.78,.035,base,[.2275,0,0]);box(door,.012,.14,.012,steel,[.40,0,.027],{castShadow:false});animatedDoors.set(door,{open:false,target:0,openAngle:-.85});}
+    box(g,.68,.035,.57,mat(0x202522,.18,.55),[-.53,.968,0]);
+    for(const x of [-.68,-.38])cylinder(g,.105,.007,mat(0x454a48,.2,.3),[x,.99,-.03],[0,0,0],48);
+    box(g,.43,.018,.34,steel,[.57,.974,0]);box(g,.33,.012,.24,mat(0x4a514f,.22,.35),[.57,.989,0],{castShadow:false});
+    cylinder(g,.014,.19,steel,[.76,1.08,-.16]);cylinder(g,.012,.16,steel,[.70,1.16,-.16],[0,0,Math.PI/2],16);
+    const fridge=selectableGroup(parent,'fridge',-1.60,-.91),white=mat(0xe4e7e4,.31,.12);
+    box(fridge,.58,1.88,.62,white,[0,.94,0]);box(fridge,.59,.018,.63,mat(0xcfd5d1,.3,.14),[0,1.89,0]);
+    const hinge=new THREE.Group();hinge.position.set(-.29,.94,.325);fridge.add(hinge);
+    box(hinge,.58,1.82,.045,mat(0xf0f2ef,.26,.1),[.29,0,0]);box(hinge,.018,.46,.028,steel,[.51,0,.03],{castShadow:false});
+    animatedDoors.set(hinge,{open:false,target:0,openAngle:-1.08});
+    return g;
+  }
+  function makeBathroom(parent,finish){
+    const porcelain=mat(0xf4f5f0,.18),steel=mat(0x89948e,.24,.68),wood=mat(finish,.43);
+    const tub=selectableGroup(parent,'bathtub',1.45,-2.18),shell=mat(0xf0f2ed,.24,.08),water=mat(0x9fc3c5,.13,.32,{transparent:true,opacity:.8});
+    tub.rotation.y=Math.PI/2;box(tub,1.68,.46,.76,shell,[0,.24,0]);box(tub,1.57,.055,.65,mat(0xdde8e6,.2),[0,.47,0]);box(tub,1.49,.018,.57,water,[0,.48,0],{castShadow:false});
+    const vanity=selectableGroup(parent,'vanity',.42,-2.12);box(vanity,.66,.68,.46,wood,[0,.34,0]);box(vanity,.72,.075,.51,mat(0xf2f2eb,.2),[0,.72,0]);box(vanity,.40,.04,.27,mat(0xb4c4bf,.18,.28),[0,.77,.02]);
+    for(const x of [-.12,.12]){const door=new THREE.Group();door.position.set(x-.12,.36,.235);vanity.add(door);box(door,.24,.59,.025,wood,[.12,0,0]);cylinder(door,.012,.045,steel,[.205,0,.027],[Math.PI/2,0,0],16);animatedDoors.set(door,{open:false,target:0,openAngle:-.78});}
+    box(vanity,.62,.72,.035,mat(0x8c9995,.2,.35),[0,1.48,-.255],{castShadow:false});
+    const wc=selectableGroup(parent,'toilet',.42,-1.45);box(wc,.40,.28,.53,porcelain,[0,.14,0]);addMesh(wc,new THREE.SphereGeometry(.22,32,20),porcelain,[0,.45,-.08]);box(wc,.39,.06,.12,mat(0xe2e7e2,.18),[0,.77,-.22]);
+    const washer=selectableGroup(parent,'washer',.42,-2.78),body=mat(0xe7ebe8,.3,.1),dark=mat(0x283330,.16,.25),glass=mat(0x76908c,.14,.38,{transparent:true,opacity:.65});
+    box(washer,.58,.84,.57,body,[0,.42,0]);cylinder(washer,.205,.025,dark,[0,.40,.30],[Math.PI/2,0,0],48);cylinder(washer,.16,.018,glass,[0,.40,.318],[Math.PI/2,0,0],48);
+  }
+  function makeSofa(parent,finish){
+    const g=selectableGroup(parent,'sofa',0,1.35),fabric=mat(finish,.91),dark=mat(0x464d47,.78),piping=mat(0xc8c1ad,.82);
+    box(g,2.04,.34,.86,fabric,[0,.39,0]);box(g,2.04,.57,.22,dark,[0,.78,-.31]);
+    for(const x of [-.68,0,.68])box(g,.62,.20,.63,fabric,[x,.66,.07]);
+    box(g,.13,.55,.88,dark,[-.96,.55,.02]);box(g,.13,.55,.88,dark,[.96,.55,.02]);
+    for(const x of [-.72,.72])box(g,.03,.03,.34,piping,[x,.58,.37],{castShadow:false});return g;
+  }
+  function makeDining(parent,finish){
+    const table=selectableGroup(parent,'diningTable',-1.0,-.55),top=mat(finish,.35),legs=mat(0x514638,.5);
+    box(table,1,.07,.62,top,[0,.74,0]);for(const x of [-.42,.42])for(const z of [-.24,.24])box(table,.055,.72,.055,legs,[x,.36,z]);
+    const makeChair=()=>{const chair=selectableGroup(parent,'diningChair',-1,.03),fabric=mat(config.style?.sofa||0x99978c,.85);
+      box(chair,.48,.12,.48,fabric,[0,.47,0]);box(chair,.48,.56,.08,fabric,[0,.78,-.20]);
+      for(const x of [-.18,.18])for(const z of [-.17,.17])box(chair,.035,.45,.035,legs,[x,.22,z]);return chair;};
+    makeChair();makeChair();
+  }
+  function makeMedia(parent,finish){
+    const g=selectableGroup(parent,'tvConsole',0,-.62),wood=mat(finish,.38),black=mat(0x111815,.16,.35),screen=mat(0x101715,.12,.24,{emissive:0x101715,emissiveIntensity:.18});
+    box(g,1.42,.42,.40,wood,[0,.23,0]);box(g,1.34,.72,.055,black,[0,.88,-.14]);
+    box(g,1.16,.62,.025,screen,[0,.90,.02],{castShadow:false});box(g,1.46,.025,.42,mat(0xf0ede5,.35),[0,.46,0]);return g;
+  }
   function makePlant(parent){const g=selectableGroup(parent,'plant',1.58,-.75),pot=mat(0x9e8d77,.72),green=mat(0x477954,.84);cylinder(g,.18,.28,pot,[0,.14,0]);for(let i=0;i<7;i++){const a=i*Math.PI*2/7,leaf=addMesh(g,new THREE.SphereGeometry(.09,18,14),green,[Math.cos(a)*.14,.58+Math.sin(i*1.1)*.18,Math.sin(a)*.14]);leaf.scale.set(.65,1.9,.55);leaf.rotation.z=-Math.cos(a)*.65;leaf.rotation.x=Math.sin(a)*.65;}}
   function addWallControl(parent,id,room,x,y,z,rotationY){const g=selectableGroup(parent,id,x,z);g.userData.kind='switch';g.userData.room=room;g.position.y=y;g.rotation.y=rotationY;const plate=mat(0xf0f1ec,.28,.12),inset=mat(0xd2d8d3,.34,.12),glow=mat(0x65daa0,.26,.1,{emissive:0x175e3b,emissiveIntensity:.3});box(g,.15,.19,.026,plate,[0,0,0],{castShadow:false});const rocker=box(g,.092,.057,.018,inset,[0,.048,.024],{castShadow:false});rocker.userData={action:'toggle',room,objectId:id};const knob=cylinder(g,.025,.012,glow,[0,-.05,.027],[Math.PI/2,0,0]);knob.userData={action:'temperature',room,objectId:id};roomSwitches[room]={rocker,knob};}
   function addOutlet(parent,id,x,y,z,rotationY){const g=selectableGroup(parent,id,x,z);g.userData.kind='outlet';g.position.y=y;g.rotation.y=rotationY;const plate=mat(0xf0f1ec,.3,.08),dark=mat(0x303a35,.24,.35);box(g,.09,.09,.018,plate,[0,0,0],{castShadow:false});for(const yoff of [.014,-.014])for(const xoff of [-.012,.012]){const hole=cylinder(g,.004,.004,dark,[xoff,yoff,.012],[Math.PI/2,0,0],12);hole.userData.objectId=id;}g.userData.objectId=id;}
@@ -59,19 +96,32 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
     apartment=new THREE.Group();scene.add(apartment);const s=initial.style||{},woodMap=woodTexture(s.floorA||'#c7b995'),floorMat=new THREE.MeshStandardMaterial({map:woodMap,roughness:.7}),tileMap=tileTexture(s.tile||'#d8d8cf'),tileMat=new THREE.MeshStandardMaterial({map:tileMap,roughness:.32,metalness:.03}),wall=mat(0xe4e4dc,.88),trim=mat(0xf0eee7,.7),darkTrim=mat(0x3e4c45,.52);floorMaterial3D=floorMat;tileMaterial3D=tileMat;
     box(apartment,4.1,.12,6.35,floorMat,[0,-.06,0]);box(apartment,4.05,.10,2.05,tileMat,[1.03,-.015,-2.08]);
     addWall(apartment,2,2.55,.13,[1.04,1.275,-3.11],wall);addWall(apartment,.13,2.55,2.05,[2.04,1.275,-2.05],wall);addWall(apartment,.13,2.55,1.25,[.03,1.275,-2.70],wall);addWall(apartment,.72,2.55,.13,[.39,1.275,-1.04],wall);addWall(apartment,.55,2.55,.13,[1.72,1.275,-1.04],wall);
-    addWall(apartment,.13,2.65,6.35,[-2.08,1.325,0],wall);rightWall=addWall(apartment,.13,2.65,6.35,[2.08,1.325,0],wall);rightWall.visible=false;addWall(apartment,4.1,2.65,.13,[0,1.325,-3.12],wall);addWall(apartment,.13,.72,.55,[-2.08,.36,3.03],trim);addWall(apartment,.13,.72,.55,[2.08,.36,3.03],trim);
+    addWall(apartment,.13,2.65,6.35,[-2.08,1.325,0],wall);rightWall=addWall(apartment,.13,2.65,6.35,[2.08,1.325,0],wall);rightWall.visible=false;addWall(apartment,.95,2.65,.13,[-1.575,1.325,-3.12],wall);addWall(apartment,2.15,2.65,.13,[.975,1.325,-3.12],wall);addWall(apartment,.13,.72,.55,[-2.08,.36,3.03],trim);addWall(apartment,.13,.72,.55,[2.08,.36,3.03],trim);
     box(apartment,3.25,.04,.055,trim,[0,2.25,3.02]);for(const x of [-1.62,-.54,.54,1.62])box(apartment,.035,2.12,.035,darkTrim,[x,1.12,3.01]);
     const glass=new THREE.MeshPhysicalMaterial({color:0xa8c9cd,roughness:.08,metalness:.05,transparent:true,opacity:.22,transmission:.5,thickness:.02});box(apartment,1.12,2.08,.018,glass,[-1.02,1.12,3.02],{castShadow:false});box(apartment,1.12,2.08,.018,glass,[1.02,1.12,3.02],{castShadow:false});box(apartment,4.1,.10,1.48,tileMat,[0,-.015,3.82]);box(apartment,4.05,.85,.055,glass,[0,.65,4.48],{castShadow:false});for(const x of [-2,0,2])box(apartment,.035,.9,.07,darkTrim,[x,.64,4.48]);
     for(const x of [-1.98,1.98])box(apartment,.025,.09,5.95,trim,[x,.06,0],{castShadow:false});
     makeKitchen(apartment,s.cabinet||'#e8dfcb');makeBathroom(apartment,s.cabinet||'#e8dfcb');makeWardrobe(apartment,s.cabinet||'#e8dfcb');makeSofa(apartment,s.sofa||'#9ca69a');makeDining(apartment,s.cabinet||'#e8dfcb');makeMedia(apartment,s.cabinet||'#e8dfcb');makePlant(apartment);
+    makeSwingDoor(apartment,'entranceDoor',-1.10,-3.05,.95,2.08,mat(0x554b40,.55),-1.25);
+    makeSwingDoor(apartment,'bathroomDoor',.75,-1.04,.68,2.05,mat(s.cabinet||'#e8dfcb',.44),1.18);
+    const balconyLeaf=selectableGroup(apartment,'balconyDoor',-.44,3.02),balconyHinge=new THREE.Group();balconyLeaf.add(balconyHinge);
+    const glassDoor=new THREE.Mesh(new THREE.BoxGeometry(.88,2.08,.025),glass);glassDoor.position.set(.44,1.04,0);glassDoor.material=glass;glassDoor.castShadow=false;balconyHinge.add(glassDoor);
+    box(balconyHinge,.035,2.08,.045,darkTrim,[.0175,1.04,.008],{castShadow:false});
+    cylinder(balconyHinge,.012,.09,mat(0x9aa9a2,.22,.65),[.78,1.04,.035],[Math.PI/2,0,0],18);
+    animatedDoors.set(balconyHinge,{open:false,target:0,openAngle:1.05});
     const rug=selectableGroup(apartment,'rug',-.10,1.04);box(rug,2.35,.025,1.65,mat(s.rug||'#dcd4c2',.98),[0,.018,0],{castShadow:false});
     const balcony=selectableGroup(apartment,'balconySet',-1.22,3.8);box(balcony,.92,.40,.43,mat(s.cabinet||'#d7ccb7',.5),[0,.20,0]);box(balcony,.72,.06,.36,mat(0x435047,.65),[0,.44,0]);
     function lamp(room,x,z){addMesh(apartment,new THREE.CylinderGeometry(.16,.18,.055,48),mat(0x242d28,.3,.65),[x,2.46,z]);const diffuser=addMesh(apartment,new THREE.CircleGeometry(.135,48),new THREE.MeshStandardMaterial({color:0xfff0d7,emissive:0xffd7a5,emissiveIntensity:1.3,roughness:.2}),[x,2.425,z],{rotation:[-Math.PI/2,0,0],castShadow:false});const light=new THREE.PointLight(0xffd0a0,12,5.2,2);light.position.set(x,2.24,z);apartment.add(light);if(!roomLights[room])roomLights[room]=[];roomLights[room].push({light,diffuser});}
     lamp('living',-.4,1.1);lamp('living',.9,-.35);lamp('kitchen',-1.05,-2.2);lamp('bath',1.05,-2.1);cylinder(apartment,.018,.48,mat(0x4a5049,.25,.6),[-.78,2.18,-.55]);cylinder(apartment,.19,.10,mat(0x9e8a68,.3,.55),[-.78,1.92,-.55]);const pendant=new THREE.PointLight(0xffd4a3,10,3.4,2);pendant.position.set(-.78,1.84,-.55);apartment.add(pendant);roomLights.living.push({light:pendant,diffuser:null});
     addWallControl(apartment,'switchLiving','living',-2.005,1.03,2.28,Math.PI/2);addWallControl(apartment,'switchKitchen','kitchen',-2.005,1.03,-1.65,Math.PI/2);addWallControl(apartment,'switchBath','bath',2.005,1.03,-1.30,-Math.PI/2);
     addOutlet(apartment,'outletTV',2.004,.30,.62,-Math.PI/2);addOutlet(apartment,'outletSofa',-2.004,.30,1.85,Math.PI/2);addOutlet(apartment,'outletCounter',-1.02,1.04,-3.045,0);addOutlet(apartment,'outletFridge',-1.78,.30,-3.045,0);addOutlet(apartment,'outletWasher',.025,1.10,-2.44,Math.PI/2);
-    syncFromConfig(initial);renderer.domElement.addEventListener('pointerdown',onPointerDown);renderer.domElement.addEventListener('pointerdown',onLookStart);renderer.domElement.addEventListener('pointermove',onLookMove);renderer.domElement.addEventListener('pointerup',onLookEnd);renderer.domElement.addEventListener('pointercancel',onLookEnd);animate();resize();}
+    applyRepairLayout(initial.repair||1);syncFromConfig(initial);renderer.domElement.addEventListener('pointerdown',onPointerDown);renderer.domElement.addEventListener('pointerdown',onLookStart);renderer.domElement.addEventListener('pointermove',onLookMove);renderer.domElement.addEventListener('pointerup',onLookEnd);renderer.domElement.addEventListener('pointercancel',onLookEnd);animate();resize();}
   function addWall(parent,w,h,d,pos,material){return box(parent,w,h,d,material,pos);}
+  function makeSwingDoor(parent,id,x,z,width,height,material,openAngle){
+    const g=selectableGroup(parent,id,x,z),hinge=new THREE.Group();g.add(hinge);
+    box(hinge,width,height,.055,material,[width/2,height/2,0]);
+    const handle=mat(0xb89c68,.22,.72);cylinder(hinge,.012,.09,handle,[width-.10,height*.49,.04],[Math.PI/2,0,0],18);
+    animatedDoors.set(hinge,{open:false,target:0,openAngle});return g;
+  }
   function onLookStart(e){if(cameraMode!=='firstPerson'||!renderer)return;fpsDragging={id:e.pointerId,x:e.clientX,y:e.clientY};try{renderer.domElement.setPointerCapture(e.pointerId);}catch(err){}}
   function onLookMove(e){if(!fpsDragging||fpsDragging.id!==e.pointerId||cameraMode!=='firstPerson')return;const dx=e.clientX-fpsDragging.x,dy=e.clientY-fpsDragging.y;fpsDragging.x=e.clientX;fpsDragging.y=e.clientY;fpsYaw-=dx*.0042;fpsPitch=Math.max(-1.25,Math.min(1.15,fpsPitch-dy*.0036));camera.rotation.set(fpsPitch,fpsYaw,0,'YXZ');}
   function onLookEnd(e){if(fpsDragging&&fpsDragging.id===e.pointerId)fpsDragging=null;}
@@ -79,7 +129,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   function setMode(mode){
     const next=mode==='firstPerson'?'firstPerson':'orbit';
     if(next==='firstPerson'){
-      if(!fpsInitialized){fpsPosition.set(config.layout===2?-1.12:1.12,1.62,2.55);fpsYaw=0;fpsPitch=-.04;fpsInitialized=true;}
+      if(!fpsInitialized){fpsPosition.set(config.layout===2?-.25:.25,1.62,2.35);fpsYaw=0;fpsPitch=-.04;fpsInitialized=true;}
       cameraMode='firstPerson';if(controls)controls.enabled=false;if(rightWall)rightWall.visible=true;applyFpsCamera();
     }else{
       cameraMode='orbit';fpsDragging=null;heldMoves.clear();if(controls){controls.enabled=true;camera.position.set(7.5,7.2,8.6);controls.target.set(0,.82,.05);controls.update();}if(rightWall)rightWall.visible=false;
@@ -93,8 +143,9 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
     if(z>2.96&&z<3.12&&Math.abs(localX)>.62)return true;
     const dividerCross=(z< -1.02&&z> -1.15);
     if(dividerCross&&(localX<.72||localX>1.76))return true;
-    const blocks=[[-1.50,1.02,.72,.44],[-.28,1.72,2.18,.92],[-.78,-.55,1.18,.76],[-1.02,-2.55,2.04,.78],[-1.80,-1.70,.68,.70],[1.12,-2.27,.82,1.75],[.13,-1.55,.52,.52],[.38,-2.94,.76,.55],[-.65,-2.53,.66,.68],[1.55,.65,1.48,.46],[1.58,-.75,.45,.45]];
-    return blocks.some(([bx,bz,bw,bd])=>Math.abs(localX-bx)<bw/2+.20&&Math.abs(z-bz)<bd/2+.20);
+    const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.35],kitchen:[1.95,.66],fridge:[.58,.62],bathtub:[.76,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:[2.04,.86],tvConsole:[1.46,.44],diningTable:[1,.62],diningChair:[.52,.52],rug:[2.35,1.65]};
+    for(const [id,size] of Object.entries(footprints)){for(const g of sceneGroups[id]||[]){const w=Math.abs(Math.cos(g.rotation.y))*size[0]+Math.abs(Math.sin(g.rotation.y))*size[1],d=Math.abs(Math.sin(g.rotation.y))*size[0]+Math.abs(Math.cos(g.rotation.y))*size[1];if(Math.abs(localX-g.position.x)<w/2+.16&&Math.abs(z-g.position.z)<d/2+.16)return true;}}
+    return false;
   }
   function updateFirstPerson(dt){
     if(cameraMode!=='firstPerson')return;
@@ -112,9 +163,25 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   }
   function onPointerDown(e){if(!renderer)return;const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(apartment.children,true).find(h=>{let p=h.object;while(p&&p!==apartment){if(p.userData?.action||p.userData?.objectId)return true;p=p.parent;}return false;});if(!hit)return;let node=hit.object;while(node&&node!==apartment&&!node.userData?.action&&!node.userData?.objectId)node=node.parent;if(!node||node===apartment)return;const d=node.userData||{};if(d.action==='toggle'){window.FORMA_APP?.toggleLightGroup?.(d.room);return;}if(d.action==='temperature'){window.FORMA_APP?.cycleRoomTemperature?.(d.room);return;}if(d.objectId){window.FORMA_APP?.selectObject?.(d.objectId);showSelection(node);}}
   function showSelection(node){let root=node;while(root.parent&&root.parent!==apartment)root=root.parent;if(selectedHelper){scene.remove(selectedHelper);selectedHelper.geometry?.dispose?.();selectedHelper.material?.dispose?.();}selectedHelper=new THREE.BoxHelper(root,new THREE.Color(config.style?.accent||'#55d69a'));selectedHelper.material.depthTest=false;selectedHelper.material.transparent=true;selectedHelper.material.opacity=.85;scene.add(selectedHelper);}
-  function syncFromConfig(next){const previousLayout=config.layout;config={...config,...next};if(!initialized||!scene)return;if(cameraMode==='firstPerson'&&previousLayout!==config.layout){fpsPosition.x*=-1;fpsYaw*=-1;}updateStyleMaterials();Object.entries(roomLights).forEach(([room,items])=>{const on=config.lightGroups?.[room]!==false,temp=config.roomTemperatures?.[room]||config.temperature||3000,color=new THREE.Color(palette[temp]||palette[3000]);items.forEach(item=>{item.light.color.copy(color);item.light.intensity=on?(room==='bath'?8:room==='kitchen'?10:13):0;if(item.diffuser){item.diffuser.material.emissive.copy(color);item.diffuser.material.emissiveIntensity=on?1.5:.03;}});const sw=roomSwitches[room];if(sw){sw.rocker.material.color.setHex(on?0x9be8bd:0xc4cbc6);sw.knob.material.color.copy(color);sw.knob.material.emissive.copy(color);sw.knob.material.emissiveIntensity=.22;}});const h=Number(config.hour??18),daylight=Math.max(0,Math.sin((h-6)/12*Math.PI)),night=h<5||h>=22,sky=night?0x15263a:h<7?0xc68a7a:h<11?0xa9d2dc:h<17?0x9dcbd7:h<20?0xd58b6d:0x3d4c73;scene.background.setHex(sky);if(outside?.children?.[0]?.material?.color)outside.children[0].material.color.setHex(sky);sun.intensity=night?.12:.35+daylight*2.15;sun.color.setHex(h<7||h>=17?0xffbd91:0xfff4df);hemi.intensity=night?.28:.48+daylight*.62;if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson')applyFpsCamera();const label=document.getElementById('sceneLayoutLabel');if(label)label.textContent='Планировка '+(config.layout||1);}
+  const repairLayoutFamilies=[
+    {sofa:[0,1.38,Math.PI],tv:[0,-.62,0],coffee:[0,.28],rug:[0,.72],table:[-1.0,-.55,0],chairs:[[-1.0,.04,Math.PI],[-1.0,-1.15,0]],plant:[1.58,-.72]},
+    {sofa:[-.82,.82,Math.PI/2],tv:[1.77,.82,-Math.PI/2],coffee:[.20,.82,Math.PI/2],rug:[-.35,.82,Math.PI/2],table:[-1.02,-.58,0],chairs:[[-1.02,.04,Math.PI],[-1.02,-1.17,0]],plant:[1.55,-.75]},
+    {sofa:[.82,.82,-Math.PI/2],tv:[-1.77,.82,Math.PI/2],coffee:[-.20,.82,-Math.PI/2],rug:[.35,.82,Math.PI/2],table:[1.02,-.58,0],chairs:[[1.02,.04,Math.PI],[1.02,-1.17,0]],plant:[-1.55,-.75]},
+    {sofa:[0,1.48,Math.PI],tv:[0,-.53,0],coffee:[0,.40],rug:[0,.82],table:[1.02,-.55,0],chairs:[[1.02,.04,Math.PI],[1.02,-1.15,0]],plant:[-1.58,-.74]},
+    {sofa:[0,1.78,Math.PI],tv:[0,-.48,0],coffee:[0,.55],rug:[0,.90],table:[-1.0,-.15,Math.PI/2],chairs:[[-.40,-.15,-Math.PI/2],[-1.60,-.15,Math.PI/2]],plant:[1.58,-.74]}
+  ];
+  function setGroupPose(id,positions,rotations){(sceneGroups[id]||[]).forEach((g,i)=>{const p=positions[i]||positions[0],r=rotations[i]??rotations[0]??0;g.position.set(p[0],0,p[1]);g.rotation.y=r;});}
+  function applyRepairLayout(repair){
+    const index=Math.max(1,Math.min(20,Number(repair)||1))-1,family=index%5,cycle=Math.floor(index/5);
+    const p=repairLayoutFamilies[family],nudge=(cycle-1.5)*.045;
+    setGroupPose('sofa',[[p.sofa[0],p.sofa[1]+nudge]],[p.sofa[2]]);setGroupPose('tvConsole',[[p.tv[0],p.tv[1]-nudge]],[p.tv[2]]);
+    setGroupPose('coffeeTable',[[p.coffee[0],p.coffee[1]]],[p.coffee[2]||0]);setGroupPose('rug',[[p.rug[0],p.rug[1]]],[p.rug[2]||0]);
+    setGroupPose('diningTable',[[p.table[0],p.table[1]]],[p.table[2]||0]);setGroupPose('diningChair',p.chairs.map(c=>[c[0],c[1]]),p.chairs.map(c=>c[2]));
+    setGroupPose('plant',[[p.plant[0],p.plant[1]]],[0]);
+  }
+  function syncFromConfig(next){const previousLayout=config.layout,previousRepair=config.repair;config={...config,...next};if(!initialized||!scene)return;if(previousRepair!==config.repair)applyRepairLayout(config.repair);if(cameraMode==='firstPerson'&&previousLayout!==config.layout){fpsPosition.x*=-1;fpsYaw*=-1;}updateStyleMaterials();Object.entries(roomLights).forEach(([room,items])=>{const on=config.lightGroups?.[room]!==false,temp=config.roomTemperatures?.[room]||config.temperature||3000,color=new THREE.Color(palette[temp]||palette[3000]);items.forEach(item=>{item.light.color.copy(color);item.light.intensity=on?(room==='bath'?8:room==='kitchen'?10:13):0;if(item.diffuser){item.diffuser.material.emissive.copy(color);item.diffuser.material.emissiveIntensity=on?1.5:.03;}});const sw=roomSwitches[room];if(sw){sw.rocker.material.color.setHex(on?0x9be8bd:0xc4cbc6);sw.knob.material.color.copy(color);sw.knob.material.emissive.copy(color);sw.knob.material.emissiveIntensity=.22;}});const h=Number(config.hour??18),daylight=Math.max(0,Math.sin((h-6)/12*Math.PI)),night=h<5||h>=22,sky=night?0x15263a:h<7?0xc68a7a:h<11?0xa9d2dc:h<17?0x9dcbd7:h<20?0xd58b6d:0x3d4c73;scene.background.setHex(sky);if(outside?.children?.[0]?.material?.color)outside.children[0].material.color.setHex(sky);sun.intensity=night?.12:.35+daylight*2.15;sun.color.setHex(h<7||h>=17?0xffbd91:0xfff4df);hemi.intensity=night?.28:.48+daylight*.62;if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson')applyFpsCamera();const label=document.getElementById('sceneLayoutLabel');if(label)label.textContent='Планировка '+(config.layout||1);}
   function objectDoors(id){return [...animatedDoors.entries()].filter(([door])=>{let p=door;while(p){if(p.userData?.objectId===id)return true;p=p.parent;}return false;});}
-  function toggleObject(id){const list=objectDoors(id);if(!list.length)return;const open=!list[0][1].open;list.forEach(([door,d])=>{d.open=open;d.target=open?1:0;});const btn=document.getElementById('objectAction');if(btn)btn.textContent=open?'Закрыть фасады':'Открыть фасады';}
+  function toggleObject(id){const list=objectDoors(id);if(!list.length)return;const open=!list[0][1].open;list.forEach(([door,d])=>{d.open=open;d.target=open?1:0;});const btn=document.getElementById('objectAction');if(btn){const noun=id.toLowerCase().includes('door')?'дверь':id==='fridge'?'дверцу':'фасады';btn.textContent=open?`Закрыть ${noun}`:`Открыть ${noun}`;}}
   function isObjectOpen(id){return objectDoors(id).some(([,d])=>d.open||d.target>.5);}
   const clock=new THREE.Clock();
   function animate(){requestAnimationFrame(animate);if(!initialized)return;const dt=Math.min(clock.getDelta(),.05);animatedDoors.forEach((d,door)=>door.rotation.y=THREE.MathUtils.damp(door.rotation.y,d.target*d.openAngle,5.2,dt));if(selectedHelper)selectedHelper.update();if(cameraMode==='firstPerson')updateFirstPerson(dt);else controls?.update();renderer.render(scene,camera);}
