@@ -59,7 +59,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   }
   function makeKitchen(parent,finish){
     // Compact one-wall kitchen run stays fully inside the 4.47 m² niche.
-    const g=selectableGroup(parent,'kitchen',-1.55,-.05),base=mat(finish,.4),steel=mat(0x89928d,.24,.82),dark=mat(0x303a36,.22,.38);
+    const g=selectableGroup(parent,'kitchen',-1.72,-.05),base=mat(finish,.4),steel=mat(0x89928d,.24,.82),dark=mat(0x303a36,.22,.38);
     g.rotation.y=Math.PI/2;
     box(g,1.35,.86,.61,base,[0,.43,0]);box(g,1.40,.065,.66,mat(0xddd8cd,.25),[0,.89,0]);
     for(let i=0;i<3;i++){
@@ -86,7 +86,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     box(g,.62,.035,.53,mat(0x202522,.12,.48),[-.36,.968,0]);
     for(const x of [-.48,-.23])for(const z of [-.13,.12])cylinder(g,.09,.007,mat(0x454a48,.16,.38),[x,.99,z],[0,0,0],40);
     // Refrigerator sits at the head of the same run, not opposite the base cabinets.
-    const fridge=selectableGroup(parent,'fridge',-1.55,-1.02),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
+    const fridge=selectableGroup(parent,'fridge',-1.72,-1.02),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
     fridge.rotation.y=Math.PI/2;
     box(fridge,.54,1.82,.045,white,[0,.94,-.285]);
     box(fridge,.045,1.82,.60,white,[-.27,.94,0]);box(fridge,.045,1.82,.60,white,[.27,.94,0]);
@@ -210,24 +210,24 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     apartment=new THREE.Group();scene.add(apartment);const s=initial.style||{},woodMap=woodTexture(s.floorA||'#c7b995'),floorMat=new THREE.MeshStandardMaterial({map:woodMap,roughness:.7}),tileMap=tileTexture(s.tile||'#d8d8cf'),tileMat=new THREE.MeshStandardMaterial({map:tileMap,roughness:.32,metalness:.03}),wall=mat(0xe4e4dc,.88),trim=mat(0xf0eee7,.7),darkTrim=mat(0x3e4c45,.52);floorMaterial3D=floorMat;tileMaterial3D=tileMat;
     box(apartment,4.1,.12,6.35,floorMat,[0,-.06,0]);
     // Distinct floor fields follow the original drawing: entrance hall, kitchen niche and bathroom.
-    box(apartment,2.25,.10,2.07,tileMat,[.925,-.015,-2.075]);
-    box(apartment,1.85,.08,2.07,tileMat,[-1.125,-.025,-.31]);
-    box(apartment,1.85,.08,1.76,tileMat,[-1.125,-.025,-2.23]);
+    box(apartment,2.52,.10,2.07,tileMat,[.79,-.015,-2.075]);
+    box(apartment,1.58,.08,2.07,tileMat,[-1.26,-.025,-.31]);
+    box(apartment,1.58,.08,1.76,tileMat,[-1.26,-.025,-2.23]);
     // Top wall is built in two segments below to leave the entrance-door opening.addWall(apartment,.13,2.55,2.05,[2.04,1.275,-2.05],wall);addWall(apartment,.13,2.55,1.25,[.03,1.275,-2.70],wall);addWall(apartment,.72,2.55,.13,[.39,1.275,-1.04],wall);addWall(apartment,.55,2.55,.13,[1.72,1.275,-1.04],wall);
     addWall(apartment,.13,2.65,6.35,[-2.08,1.325,0],wall);rightWall=addWall(apartment,.13,2.65,6.35,[2.08,1.325,0],wall);rightWall.visible=false;
     ceilingMesh=box(apartment,4.08,.12,6.28,mat(0xecebe4,.94),[0,2.66,0],{castShadow:false,receiveShadow:true});ceilingMesh.visible=false;
     addWall(apartment,4.0,.12,.13,[0,.06,3.12],wall);addWall(apartment,4.0,.42,.13,[0,2.40,3.12],wall);
     roomFill=new THREE.PointLight(0xffe5c7,5.5,8,2);roomFill.position.set(0,2.25,.25);apartment.add(roomFill);
     // Entrance hall matching the original plan: separate vestibule, storage wall and open passage to the living area.
-    box(apartment,1.85,.025,1.76,tileMat,[-1.125,-.005,-2.23],{castShadow:false});
-    addWall(apartment,.13,2.55,1.78,[-.20,1.275,-2.23],wall);
-    addWall(apartment,1.05,2.55,.13,[-1.525,1.275,-1.34],wall);addWall(apartment,.95,2.65,.13,[-1.575,1.325,-3.12],wall);addWall(apartment,2.15,2.65,.13,[.975,1.325,-3.12],wall);addWall(apartment,.13,.72,.55,[-2.08,.36,3.03],trim);addWall(apartment,.13,.72,.55,[2.08,.36,3.03],trim);
+    box(apartment,1.58,.025,1.76,tileMat,[-1.26,-.005,-2.23],{castShadow:false});
+    addWall(apartment,.13,2.55,1.78,[-.47,1.275,-2.23],wall);
+    addWall(apartment,.90,2.55,.13,[-1.60,1.275,-1.34],wall);addWall(apartment,.95,2.65,.13,[-1.575,1.325,-3.12],wall);addWall(apartment,2.15,2.65,.13,[.975,1.325,-3.12],wall);addWall(apartment,.13,.72,.55,[-2.08,.36,3.03],trim);addWall(apartment,.13,.72,.55,[2.08,.36,3.03],trim);
     box(apartment,3.25,.04,.055,trim,[0,2.25,3.02]);for(const x of [-1.62,-.54,.54,1.62])box(apartment,.035,2.12,.035,darkTrim,[x,1.12,3.01]);
     const glass=new THREE.MeshPhysicalMaterial({color:0xa8c9cd,roughness:.08,metalness:.05,transparent:true,opacity:.22,transmission:.5,thickness:.02});box(apartment,1.12,2.08,.018,glass,[-1.02,1.12,3.02],{castShadow:false});box(apartment,1.12,2.08,.018,glass,[1.02,1.12,3.02],{castShadow:false});box(apartment,4.1,.10,1.48,tileMat,[0,-.015,3.82]);box(apartment,4.05,.85,.055,glass,[0,.65,4.48],{castShadow:false});for(const x of [-2,0,2])box(apartment,.035,.9,.07,darkTrim,[x,.64,4.48]);
     for(const x of [-1.98,1.98])box(apartment,.025,.09,5.95,trim,[x,.06,0],{castShadow:false});
     makeKitchen(apartment,s.cabinet||'#e8dfcb');makeBathroom(apartment,s.cabinet||'#e8dfcb');makeWardrobe(apartment,s.cabinet||'#e8dfcb');makeShoeCabinet(apartment,s.cabinet||'#e8dfcb');makeSofa(apartment,s.sofa||'#9ca69a');makeDining(apartment,s.cabinet||'#e8dfcb');makeCoffeeTable(apartment,s.cabinet||'#e8dfcb');makeMedia(apartment,s.cabinet||'#e8dfcb');makePlant(apartment);makeAirConditioner(apartment,s.accent||'#55d69a');
     makeSwingDoor(apartment,'entranceDoor',-1.10,-3.05,.95,2.08,mat(0x554b40,.55),1.25);
-    makeSwingDoor(apartment,'hallDoor',-1.0,-1.34,.75,2.05,mat(s.cabinet||'#e8dfcb',.44),-1.12);
+    makeSwingDoor(apartment,'hallDoor',-1.15,-1.34,.68,2.05,mat(s.cabinet||'#e8dfcb',.44),-1.12);
     makeSwingDoor(apartment,'bathroomDoor',.75,-1.04,.68,2.05,mat(s.cabinet||'#e8dfcb',.44),-1.18);
     const balconyLeaf=selectableGroup(apartment,'balconyDoor',-.44,3.02),balconyHinge=new THREE.Group();balconyLeaf.add(balconyHinge);
     const glassDoor=new THREE.Mesh(new THREE.BoxGeometry(.88,2.08,.025),glass);glassDoor.position.set(.44,1.04,0);glassDoor.material=glass;glassDoor.castShadow=false;balconyHinge.add(glassDoor);
@@ -284,8 +284,8 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   function isBlocked(x,z){
     const localX=config.layout===2?-x:x;
     if(localX< -1.86||localX>1.86||z< -2.94||z>4.18)return true;
-    if(z> -1.42&&z< -1.25&&localX< -1.0)return true;
-    if(Math.abs(localX+.20)<.09&&z< -1.34&&z> -3.08)return true;
+    if(z> -1.42&&z< -1.25&&localX< -1.15)return true;
+    if(Math.abs(localX+.47)<.09&&z< -1.34&&z> -3.08)return true;
     if(z>2.96&&z<3.12&&Math.abs(localX)>.62)return true;
     const dividerCross=(z< -1.02&&z> -1.15);
     if(dividerCross&&(localX<.72||localX>1.76))return true;
