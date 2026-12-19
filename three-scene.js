@@ -101,16 +101,16 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
     box(g,1.16,.62,.025,screen,[0,.90,.02],{castShadow:false});box(g,1.46,.025,.42,mat(0xf0ede5,.35),[0,.46,0]);return g;
   }
   function makeShoeCabinet(parent,finish){
-    const g=selectableGroup(parent,'shoeCabinet',-.53,-2.25),body=mat(finish,.48),handle=mat(0xb8a47f,.24,.7);
+    const g=selectableGroup(parent,'shoeCabinet',-.46,-2.25),body=mat(finish,.48),handle=mat(0xb8a47f,.24,.7);
     g.rotation.y=-Math.PI/2;
-    box(g,.82,.78,.36,body,[0,.39,0]);
+    box(g,.82,.78,.30,body,[0,.39,0]);
     for(let i=0;i<2;i++){
       const door=new THREE.Group();door.position.set(i===0?-.41:0,.39,.19);g.add(door);
       box(door,.405,.72,.035,body,[.2025,0,0]);
       cylinder(door,.010,.05,handle,[i===0?.34:.06,0,.03],[Math.PI/2,0,0],16);
       animatedDoors.set(door,{open:false,target:0,openAngle:i===0?-1.05:1.05});
     }
-    box(g,.74,.025,.32,mat(0x534c43,.78),[0,.79,0]);return g;
+    box(g,.74,.025,.27,mat(0x534c43,.78),[0,.79,0]);return g;
   }
   function makePlant(parent){const g=selectableGroup(parent,'plant',1.58,-.75),pot=mat(0x9e8d77,.72),green=mat(0x477954,.84);cylinder(g,.18,.28,pot,[0,.14,0]);for(let i=0;i<7;i++){const a=i*Math.PI*2/7,leaf=addMesh(g,new THREE.SphereGeometry(.09,18,14),green,[Math.cos(a)*.14,.58+Math.sin(i*1.1)*.18,Math.sin(a)*.14]);leaf.scale.set(.65,1.9,.55);leaf.rotation.z=-Math.cos(a)*.65;leaf.rotation.x=Math.sin(a)*.65;}}
   function addWallControl(parent,id,room,x,y,z,rotationY){const g=selectableGroup(parent,id,x,z);g.userData.kind='switch';g.userData.room=room;g.position.y=y;g.rotation.y=rotationY;const plate=mat(0xf0f1ec,.28,.12),inset=mat(0xd2d8d3,.34,.12),glow=mat(0x65daa0,.26,.1,{emissive:0x175e3b,emissiveIntensity:.3});box(g,.15,.19,.026,plate,[0,0,0],{castShadow:false});const rocker=box(g,.092,.057,.018,inset,[0,.048,.024],{castShadow:false});rocker.userData={action:'toggle',room,objectId:id};const knob=cylinder(g,.025,.012,glow,[0,-.05,.027],[Math.PI/2,0,0]);knob.userData={action:'temperature',room,objectId:id};roomSwitches[room]={rocker,knob};}
@@ -134,8 +134,8 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
     for(const x of [-1.98,1.98])box(apartment,.025,.09,5.95,trim,[x,.06,0],{castShadow:false});
     makeKitchen(apartment,s.cabinet||'#e8dfcb');makeBathroom(apartment,s.cabinet||'#e8dfcb');makeWardrobe(apartment,s.cabinet||'#e8dfcb');makeShoeCabinet(apartment,s.cabinet||'#e8dfcb');makeSofa(apartment,s.sofa||'#9ca69a');makeDining(apartment,s.cabinet||'#e8dfcb');makeCoffeeTable(apartment,s.cabinet||'#e8dfcb');makeMedia(apartment,s.cabinet||'#e8dfcb');makePlant(apartment);
     makeSwingDoor(apartment,'entranceDoor',-1.10,-3.05,.95,2.08,mat(0x554b40,.55),1.25);
-    makeSwingDoor(apartment,'hallDoor',-1.0,-1.34,.75,2.05,mat(s.cabinet||'#e8dfcb',.44),1.12);
-    makeSwingDoor(apartment,'bathroomDoor',.75,-1.04,.68,2.05,mat(s.cabinet||'#e8dfcb',.44),1.18);
+    makeSwingDoor(apartment,'hallDoor',-1.0,-1.34,.75,2.05,mat(s.cabinet||'#e8dfcb',.44),-1.12);
+    makeSwingDoor(apartment,'bathroomDoor',.75,-1.04,.68,2.05,mat(s.cabinet||'#e8dfcb',.44),-1.18);
     const balconyLeaf=selectableGroup(apartment,'balconyDoor',-.44,3.02),balconyHinge=new THREE.Group();balconyLeaf.add(balconyHinge);
     const glassDoor=new THREE.Mesh(new THREE.BoxGeometry(.88,2.08,.025),glass);glassDoor.position.set(.44,1.04,0);glassDoor.material=glass;glassDoor.castShadow=false;balconyHinge.add(glassDoor);
     box(balconyHinge,.035,2.08,.045,darkTrim,[.0175,1.04,.008],{castShadow:false});
@@ -178,7 +178,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
     if(z>2.96&&z<3.12&&Math.abs(localX)>.62)return true;
     const dividerCross=(z< -1.02&&z> -1.15);
     if(dividerCross&&(localX<.72||localX>1.76))return true;
-    const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.35],kitchen:[1.95,.66],fridge:[.58,.62],bathtub:[.76,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:config.sofaExpanded?[2.04,1.9]:[2.04,.86],tvConsole:[1.46,.44],diningTable:[1,.62],diningChair:[.52,.52]};
+    const footprints={wardrobe:[1.22,.59],shoeCabinet:[.82,.30],kitchen:[1.95,.66],fridge:[.58,.62],bathtub:[.76,1.68],toilet:[.42,.55],vanity:[.72,.51],washer:[.58,.57],sofa:config.sofaExpanded?[2.04,1.9]:[2.04,.86],tvConsole:[1.46,.44],diningTable:[1,.62],diningChair:[.52,.52]};
     for(const [id,size] of Object.entries(footprints)){for(const g of sceneGroups[id]||[]){const w=Math.abs(Math.cos(g.rotation.y))*size[0]+Math.abs(Math.sin(g.rotation.y))*size[1],d=Math.abs(Math.sin(g.rotation.y))*size[0]+Math.abs(Math.cos(g.rotation.y))*size[1];if(Math.abs(localX-g.position.x)<w/2+.16&&Math.abs(z-g.position.z)<d/2+.16)return true;}}
     return false;
   }
