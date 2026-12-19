@@ -191,7 +191,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exampl
   window.addEventListener('keydown',e=>{const direction=moveKeys[e.code];if(direction&&cameraMode==='firstPerson'){e.preventDefault();startMove(direction);}});
   window.addEventListener('keyup',e=>{const direction=moveKeys[e.code];if(direction)stopMove(direction);});
   window.addEventListener('blur',()=>heldMoves.clear());
-  window.addEventListener('forma:scene-update',e=>{config={...config,...(e.detail||{})};if(!initialized&&!document.getElementById('threeRoot')?.hidden)createScene(config);else syncFromConfig(config);});
+  window.addEventListener('forma:scene-update',e=>{const next=e.detail||{};if(!initialized&&!document.getElementById('threeRoot')?.hidden){config={...config,...next};createScene(config);}else syncFromConfig(next);});
   const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!initialized&&window.FORMA_APP?.getSnapshot){config=window.FORMA_APP.getSnapshot();createScene(config);}if(entries.some(e=>e.isIntersecting))resize();});
   observer.observe(document.getElementById('threeRoot'));
   if(!document.getElementById('threeRoot')?.hidden)createScene(config);
