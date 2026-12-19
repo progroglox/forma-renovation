@@ -458,8 +458,8 @@
                 <rect x="51" y="287" width="44" height="42" rx="5" class="selection-line"/>
               </g>
               <g class="furniture" data-object="rangeHood" tabindex="0" role="button" aria-label="Кухонная вытяжка">
-                <path d="M58 286H88L85 290H61Z" fill="#77857c" stroke="#4d6156" stroke-width="1"/>
-                <rect x="54" y="283" width="38" height="11" rx="3" class="selection-line"/>
+                <path d="M61 289H85" stroke="#77857c" stroke-width="2.4" stroke-linecap="round"/>
+                <rect x="58" y="286" width="30" height="6" rx="2" class="selection-line"/>
               </g>
               <g class="furniture" data-object="fridge" tabindex="0" role="button" aria-label="Холодильник">
                 <rect x="48" y="196" width="48" height="48" rx="4" fill="url(#woodGradient)" stroke="#6e7c70" stroke-width="2"/>
@@ -777,8 +777,10 @@
         set('tvConsole',169.5+sofaX,-170+sofaY,0,103.5,432);
         set('coffeeTable',sofaX,-133+sofaY,0,270,467);
         set('rug',sofaX,-42+sofaY,0,268,411);
-        // Keep the kitchen dining table and both chairs at the positions shown in the source plan.
-        ['diningTable','diningChair'].forEach(key=>svg.querySelectorAll('[data-object="'+key+'"]').forEach(node=>node.removeAttribute('transform')));
+        // The small dining table remains beside the kitchen niche; chairs sit at opposite ends with a clear working gap.
+        svg.querySelector('[data-object="diningTable"]')?.setAttribute('transform','translate(0 14)');
+        svg.querySelector('[data-object="diningChair"][data-chair-index="1"]')?.setAttribute('transform','translate(22 14)');
+        svg.querySelector('[data-object="diningChair"][data-chair-index="2"]')?.setAttribute('transform','translate(0 14)');
       }
       function mirrorX(x){return state.layout===1?x:440-x;}
       function updateLayout(){
