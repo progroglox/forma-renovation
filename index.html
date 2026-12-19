@@ -699,7 +699,7 @@
       }
       function apply2DLayout(style){
         const id=style.id, family=(id-1)%5, cycle=Math.floor((id-1)/5);
-        const nudge=(cycle-1.5)*3;
+        const nudge=(cycle-1.5)*14;
         const transforms={};
         const set=(key,tx,ty,angle,cx,cy)=>{transforms[key]=`translate(${tx} ${ty}) rotate(${angle} ${cx} ${cy})`;};
         if(family===0){
