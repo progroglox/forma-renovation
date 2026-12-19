@@ -101,7 +101,7 @@
     .stage-top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:4px 4px 13px; }
     .stage-title { font-size:14px; font-weight:750; }
     .stage-subtitle { color:var(--muted); font-size:10px; margin-top:4px; }
-    .view-toggle { display:flex; background:#090f0b; border:1px solid var(--line); border-radius:11px; padding:3px; gap:3px; flex-shrink:0; }
+    .view-toggle { display:flex; flex-wrap:wrap; justify-content:flex-end; background:#090f0b; border:1px solid var(--line); border-radius:11px; padding:3px; gap:3px; flex-shrink:0; }
     .view-btn { border:0; color:#91a096; background:transparent; border-radius:8px; padding:7px 10px; font-size:10px; cursor:pointer; }
     .view-btn.active { color:#06150d; background:#71dfa9; font-weight:750; }
     .plan-wrap { position:relative; overflow:hidden; border-radius:17px; border:1px solid rgba(220,243,229,.1); background:radial-gradient(ellipse at 48% 42%,#18271e,#0c130f 72%); min-height:460px; display:flex; justify-content:center; align-items:center; padding:8px; }
@@ -236,7 +236,8 @@
       .style-card { margin-top:12px; }
       .plan-wrap { min-height:390px; padding:3px; }
       #planSvg { max-height:620px; width:100%; }
-      .stage-top { padding:4px 3px 11px; }
+      .stage-top { padding:4px 3px 11px; align-items:flex-start; flex-direction:column; }
+      .view-toggle { width:100%; justify-content:flex-start; }
       .plan-foot { font-size:9px; }
       .footer { align-items:flex-start; flex-direction:column; }
     }
@@ -721,7 +722,7 @@
         $('objectIcon').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${iconSvg[o.icon]||iconSvg.sofa}</svg>`;
         $('objectStyle').textContent=styles[state.repair-1].name;
         const canOpen=['wardrobe','kitchen','vanity'].includes(state.object);
-        $('objectAction').hidden=!canOpen || state.view!=='3d';
+        $('objectAction').hidden=!canOpen || state.view!=='3d' && state.view!=='firstPerson';
         $('objectAction').textContent=window.FORMA3D?.isObjectOpen?.(state.object)?'Закрыть фасады':'Открыть фасады';
       }
       function updateObjectSelection(){
