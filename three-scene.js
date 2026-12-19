@@ -59,7 +59,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   }
   function makeKitchen(parent,finish){
     // Compact one-wall kitchen run stays fully inside the 4.47 m² niche.
-    const g=selectableGroup(parent,'kitchen',-1.72,-.05),base=mat(finish,.4),steel=mat(0x89928d,.24,.82),dark=mat(0x303a36,.22,.38);
+    const g=selectableGroup(parent,'kitchen',-1.68,.03),base=mat(finish,.4),steel=mat(0x89928d,.24,.82),dark=mat(0x303a36,.22,.38);
     g.rotation.y=Math.PI/2;
     box(g,1.35,.86,.61,base,[0,.43,0]);box(g,1.40,.065,.66,mat(0xddd8cd,.25),[0,.89,0]);
     for(let i=0;i<3;i++){
@@ -86,7 +86,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     box(g,.62,.035,.53,mat(0x202522,.12,.48),[-.36,.968,0]);
     for(const x of [-.48,-.23])for(const z of [-.13,.12])cylinder(g,.09,.007,mat(0x454a48,.16,.38),[x,.99,z],[0,0,0],40);
     // Refrigerator sits at the head of the same run, not opposite the base cabinets.
-    const fridge=selectableGroup(parent,'fridge',-1.72,-1.02),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
+    const fridge=selectableGroup(parent,'fridge',-1.68,-1.02),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
     fridge.rotation.y=Math.PI/2;
     box(fridge,.54,1.82,.045,white,[0,.94,-.285]);
     box(fridge,.045,1.82,.60,white,[-.27,.94,0]);box(fridge,.045,1.82,.60,white,[.27,.94,0]);
@@ -237,7 +237,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     const rug=selectableGroup(apartment,'rug',.55,1.12);box(rug,2.25,.025,1.65,mat(s.rug||'#dcd4c2',.98),[0,.018,0],{castShadow:false});
     const balcony=selectableGroup(apartment,'balconySet',-1.22,3.8);box(balcony,.92,.40,.43,mat(s.cabinet||'#d7ccb7',.5),[0,.20,0]);box(balcony,.72,.06,.36,mat(0x435047,.65),[0,.44,0]);
     function lamp(room,x,z){addMesh(apartment,new THREE.CylinderGeometry(.16,.18,.055,48),mat(0x242d28,.3,.65),[x,2.46,z]);const diffuser=addMesh(apartment,new THREE.CircleGeometry(.135,48),new THREE.MeshStandardMaterial({color:0xfff0d7,emissive:0xffd7a5,emissiveIntensity:1.3,roughness:.2}),[x,2.425,z],{rotation:[-Math.PI/2,0,0],castShadow:false});const light=new THREE.PointLight(0xffd0a0,12,5.2,2);light.position.set(x,2.24,z);apartment.add(light);if(!roomLights[room])roomLights[room]=[];roomLights[room].push({light,diffuser});}
-    lamp('living',.55,1.0);lamp('living',.55,-.25);lamp('kitchen',-1.55,-.05);lamp('bath',1.05,-2.1);cylinder(apartment,.018,.48,mat(0x4a5049,.25,.6),[-.78,2.18,-.55]);cylinder(apartment,.19,.10,mat(0x9e8a68,.3,.55),[-.78,1.92,-.55]);const pendant=new THREE.PointLight(0xffd4a3,10,3.4,2);pendant.position.set(-.78,1.84,-.55);apartment.add(pendant);roomLights.living.push({light:pendant,diffuser:null});
+    lamp('living',.55,1.0);lamp('living',.55,-.25);lamp('kitchen',-1.55,.03);lamp('bath',1.05,-2.1);cylinder(apartment,.018,.48,mat(0x4a5049,.25,.6),[-.78,2.18,-.55]);cylinder(apartment,.19,.10,mat(0x9e8a68,.3,.55),[-.78,1.92,-.55]);const pendant=new THREE.PointLight(0xffd4a3,10,3.4,2);pendant.position.set(-.78,1.84,-.55);apartment.add(pendant);roomLights.living.push({light:pendant,diffuser:null});
     addWallControl(apartment,'switchLiving','living',-2.005,1.03,2.28,Math.PI/2);addWallControl(apartment,'switchKitchen','kitchen',-2.005,1.03,-.25,Math.PI/2);addWallControl(apartment,'switchBath','bath',2.005,1.03,-1.30,-Math.PI/2);
     addOutlet(apartment,'outletTV',2.004,.30,-.85,-Math.PI/2);addOutlet(apartment,'outletSofa',-2.004,.30,1.85,Math.PI/2);addOutlet(apartment,'outletCounter',-2.005,1.04,-.15,Math.PI/2);addOutlet(apartment,'outletFridge',-2.005,.30,-1.02,Math.PI/2);addOutlet(apartment,'outletWasher',.92,.34,-1.045,0);
     applyRepairLayout(initial.repair||1);if(initial.sofaExpanded)setSofaBedState(true);syncFromConfig(initial);if(initial.view==='firstPerson')setMode('firstPerson');renderer.domElement.addEventListener('pointerdown',onPointerDown);renderer.domElement.addEventListener('pointerdown',onLookStart);renderer.domElement.addEventListener('pointermove',onLookMove);renderer.domElement.addEventListener('pointerup',onLookEnd);renderer.domElement.addEventListener('pointercancel',onLookEnd);animate();resize();}
