@@ -191,7 +191,10 @@
     .time-readout span { font-size:10px; color:var(--muted); }
     .time-icon { color:#f0c77c; font-size:15px; margin-right:6px; }
     .bottom-note { color:#74857a; font-size:10px; text-align:center; line-height:1.5; margin:16px 8px 0; }
-    .footer { margin-top:22px; display:flex; justify-content:space-between; align-items:center; gap:14px; color:#68776e; font-size:10px; padding:0 3px; }
+    .footer { margin-top:22px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 14px; color:#68776e; font-size:10px; padding:0 3px; }
+    .footer > span { flex:1 1 190px; }
+    .footer-actions { flex:0 1 auto; }
+    @media (max-width:560px) { .footer-actions { width:100%; } .footer-actions .reset-btn { flex:1 1 140px; } }
     .reset-btn { background:transparent; color:#94a69a; border:1px solid var(--line); padding:8px 11px; border-radius:10px; cursor:pointer; font-size:10px; }
     .reset-btn:hover { color:#e7f2eb; border-color:rgba(255,255,255,.25); }
     .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
