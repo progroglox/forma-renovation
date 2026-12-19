@@ -468,9 +468,9 @@
                 <rect x="169" y="343" width="198" height="136" rx="10" class="selection-line"/>
               </g>
               <g class="furniture" data-object="airConditioner" tabindex="0" role="button" aria-label="Кондиционер">
-                <rect x="374" y="267" width="17" height="9" rx="2" fill="#e7e9e4" stroke="#718378" stroke-width="1.2"/>
-                <path d="M377 271H388M378 273L379 275M382 273V275M386 273L385 275" stroke="#718378" stroke-width=".8" fill="none"/>
-                <rect x="370" y="263" width="25" height="17" rx="3" class="selection-line"/>
+                <rect x="44" y="267" width="17" height="9" rx="2" fill="#e7e9e4" stroke="#718378" stroke-width="1.2"/>
+                <path d="M47 271H58M48 273L49 275M52 273V275M56 273L55 275" stroke="#718378" stroke-width=".8" fill="none"/>
+                <rect x="40" y="263" width="25" height="17" rx="3" class="selection-line"/>
               </g>
               <g class="furniture" data-object="sofa" tabindex="0" role="button" aria-label="Диван-кровать">
                 <rect x="193" y="365" width="152" height="72" rx="12" fill="#6b746c" stroke="#3f4b43" stroke-width="2"/>
@@ -539,7 +539,7 @@
           <div class="three-root" id="threeRoot" hidden>
             <div class="scene-hud"><span class="scene-live"></span><span>ИНТЕРАКТИВНАЯ 3D-СЦЕНА</span><span class="scene-hud-divider">·</span><span id="sceneLayoutLabel">Планировка 1</span></div>
             <div id="threeMount" aria-label="Трёхмерная модель квартиры"></div>
-            <div class="fps-look-hint" id="fpsLookHint" hidden><span class="fps-look-dot"></span> СВАЙПОМ ОСМАТРИВАЙТЕСЬ ПО СТОРОНАМ</div>
+            <div class="fps-look-hint" id="fpsLookHint" hidden><span class="fps-look-dot"></span> ДЖОЙСТИКОМ ОСМАТРИВАЙТЕСЬ ПО СТОРОНАМ</div>
             <div class="fps-look-stick" id="fpsLookStick" hidden aria-label="Джойстик обзора, удерживайте и отклоняйте для поворота камеры" role="application"><div class="fps-look-stick-ring"></div><div class="fps-look-stick-knob" id="fpsLookKnob"></div></div>
             <div class="fps-controls" id="fpsControls" hidden aria-label="Перемещение по квартире">
               <span></span><button class="fps-move-btn" data-move="forward" aria-label="Вперёд">↑</button><span></span>
@@ -890,7 +890,7 @@
           $('threeRoot').hidden=false;
           board.hidden=true;
           $('stageLegend').textContent='Интерактивная модель квартиры';
-          $('stageHelp').textContent=view==='firstPerson'?'Перемещение стрелками · обзор свайпом':'Вращение · масштаб · выбор объектов';
+          $('stageHelp').textContent=view==='firstPerson'?'Стрелки — перемещение · джойстик — обзор':'Вращение · масштаб · выбор объектов';
           $('fpsControls').hidden=view!=='firstPerson';$('fpsLookHint').hidden=view!=='firstPerson';
           window.FORMA3D?.setMode?.(view==='firstPerson'?'firstPerson':'orbit');
           $('fpsLookStick').hidden=view!=='firstPerson';
