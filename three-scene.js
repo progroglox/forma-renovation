@@ -89,9 +89,9 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   }
   function makeKitchen(parent,finish){
     // Worktop is on the inner/right side of the left-hand kitchenette, as drawn.
-    const g=selectableGroup(parent,'kitchen',-.47,-.55),base=mat(finish,.4),steel=mat(0x89928d,.24,.82),dark=mat(0x303a36,.22,.38);
+    const g=selectableGroup(parent,'kitchen',-.47,-.435),base=mat(finish,.4),steel=mat(0x89928d,.24,.82),dark=mat(0x303a36,.22,.38);
     g.rotation.y=Math.PI/2;
-    box(g,1.72,.86,.54,base,[0,.43,0]);box(g,1.76,.065,.59,mat(0xddd8cd,.25),[0,.89,0]);
+    box(g,1.88,.86,.54,base,[0,.43,0]);box(g,1.92,.065,.59,mat(0xddd8cd,.25),[0,.89,0]);
     for(let i=0;i<4;i++){
       const door=new THREE.Group();door.position.set(-.82+i*.545,.44,.315);g.add(door);
       box(door,.53,.78,.035,base,[.265,0,0]);
@@ -109,14 +109,14 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     }
     // Sink toward the upper end of the run; four-burner hob toward its lower end.
     const sinkGroup=new THREE.Group();sinkGroup.userData.objectId='kitchenSink';g.add(sinkGroup);
-    box(sinkGroup,.50,.018,.40,mat(0x8e9995,.2,.72),[.52,.995,.03]);
-    box(sinkGroup,.42,.018,.30,mat(0x27332e,.17,.48),[.52,1.005,.03]);
-    cylinder(sinkGroup,.014,.16,steel,[.70,1.08,-.07]);
-    const faucetCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(.70,1.15,-.07),new THREE.Vector3(.70,1.25,-.04),new THREE.Vector3(.64,1.28,.04),new THREE.Vector3(.56,1.22,.04)]);
+    box(sinkGroup,.50,.018,.40,mat(0x8e9995,.2,.72),[.62,.995,.03]);
+    box(sinkGroup,.42,.018,.30,mat(0x27332e,.17,.48),[.62,1.005,.03]);
+    cylinder(sinkGroup,.014,.16,steel,[.80,1.08,-.07]);
+    const faucetCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(.80,1.15,-.07),new THREE.Vector3(.80,1.25,-.04),new THREE.Vector3(.74,1.28,.04),new THREE.Vector3(.66,1.22,.04)]);
     addMesh(sinkGroup,new THREE.TubeGeometry(faucetCurve,24,.014,10,false),steel,[0,0,0]);
-    const hobGroup=new THREE.Group();hobGroup.userData.objectId='cooktop';hobGroup.position.z=.03;g.add(hobGroup);
-    box(hobGroup,.60,.035,.52,mat(0x202522,.12,.48),[-.48,.968,0]);
-    for(const x of [-.61,-.35])for(const z of [-.13,.12])cylinder(hobGroup,.09,.007,mat(0x454a48,.16,.38),[x,.99,z],[0,0,0],40);
+    const hobGroup=new THREE.Group();hobGroup.userData.objectId='cooktop';hobGroup.position.z=.06;g.add(hobGroup);
+    box(hobGroup,.60,.035,.52,mat(0x202522,.12,.48),[-.32,.968,0]);
+    for(const x of [-.45,-.19])for(const z of [-.13,.12])cylinder(hobGroup,.09,.007,mat(0x454a48,.16,.38),[x,.99,z],[0,0,0],40);
     // Hood sits immediately above the hob, following the same vertical line.
     const hood=selectableGroup(parent,'rangeHood',-.47,-.10);hood.rotation.y=Math.PI/2;
     const hoodMetal=mat(0xaeb8b3,.25,.72),hoodDark=mat(0x3b4540,.24,.42);
@@ -125,7 +125,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     for(let i=0;i<9;i++)box(hood,.012,.008,.20,mat(0x707b75,.32,.45),[-.23+i*.058,1.413,.12],{castShadow:false});
     box(hood,.18,.12,.12,hoodMetal,[0,1.60,-.04]);
     // Fridge/tall cold-storage column stands at the lower end of the kitchenette.
-    const fridge=selectableGroup(parent,'fridge',.05,-.55),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
+    const fridge=selectableGroup(parent,'fridge',.05,-.15),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
     fridge.rotation.y=Math.PI/2;
     box(fridge,.56,1.82,.045,white,[0,.94,-.305]);
     box(fridge,.045,1.82,.42,white,[-.28,.94,0]);box(fridge,.045,1.82,.42,white,[.28,.94,0]);
@@ -286,7 +286,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     apartment.scale.x=config.layout===2?-1:1;
     makeKitchen(apartment,s.cabinet||'#e8dfcb');makeBathroom(apartment,s.cabinet||'#e8dfcb');makeSofa(apartment,s.sofa||'#9ca69a');makeDining(apartment,s.cabinet||'#e8dfcb');makeCoffeeTable(apartment,s.cabinet||'#e8dfcb');makeMedia(apartment,s.cabinet||'#e8dfcb');makePlant(apartment);makeAirConditioner(apartment,s.accent||'#55d69a');
     const entryDoor=makeSwingDoor(apartment,'entranceDoor',planX(190),planZ(95),planX(190)-planX(108),2.08,mat(0x554b40,.55),1.25);entryDoor.scale.x=-1;
-    const hallDoor=makeSwingDoor(apartment,'hallDoor',planX(70),planZ(255),planX(142)-planX(70),2.05,mat(s.cabinet||'#e8dfcb',.44),1.25);
+    const hallDoor=makeSwingDoor(apartment,'hallDoor',planX(140),planZ(185),planZ(255)-planZ(185),2.05,mat(s.cabinet||'#e8dfcb',.44),1.25);hallDoor.rotation.y=Math.PI/2;
     const bathDoor=makeSwingDoor(apartment,'bathroomDoor',planX(212),planZ(185),planZ(255)-planZ(185),2.05,mat(s.cabinet||'#e8dfcb',.44),1.18);bathDoor.rotation.y=-Math.PI/2;
     const balconyLeaf=selectableGroup(apartment,'balconyDoor',planX(127),planZ(675)),balconyHinge=new THREE.Group();balconyLeaf.add(balconyHinge);
     const glassDoor=new THREE.Mesh(new THREE.BoxGeometry(1.05,2.08,.025),glass);glassDoor.position.set(.525,1.04,0);glassDoor.material=glass;glassDoor.castShadow=false;balconyHinge.add(glassDoor);
@@ -404,8 +404,8 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     setGroupPose('tvConsole',[[p.tv[0],p.tv[1]]],[p.tv[2]]);
     setGroupPose('coffeeTable',[[p.coffee[0],p.coffee[1]]],[0]);
     setGroupPose('rug',[[p.rug[0],p.rug[1]]],[0]);
-    setGroupPose('diningTable',[[.57,-1.19]],[0]);
-    setGroupPose('diningChair',[[.34,-.84],[.79,-.84]],[Math.PI,Math.PI]);
+    setGroupPose('diningTable',[[.58,-1.20]],[0]);
+    setGroupPose('diningChair',[[.39,-.82],[.78,-.82]],[Math.PI,Math.PI]);
     setGroupPose('plant',[[p.plant[0],p.plant[1]]],[0]);
   }
   function syncFromConfig(next){const previousLayout=config.layout,previousRepair=config.repair,previousSofaExpanded=config.sofaExpanded,previousView=config.view;config={...config,...next};if(!initialized||!scene)return;if(previousView!==config.view&&config.view)setMode(config.view==='firstPerson'?'firstPerson':'orbit');if(previousRepair!==config.repair)applyRepairLayout(config.repair);if(previousSofaExpanded!==config.sofaExpanded)setSofaBedState(config.sofaExpanded);if(previousLayout!==config.layout){if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson'){fpsPosition.x*=-1;fpsYaw*=-1;}else if(camera){camera.position.x*=-1;if(controls){controls.target.x*=-1;controls.update();}}}updateStyleMaterials();Object.entries(roomLights).forEach(([room,items])=>{const on=config.lightGroups?.[room]!==false,temp=config.roomTemperatures?.[room]||config.temperature||3000,color=new THREE.Color(palette[temp]||palette[3000]);items.forEach(item=>{item.light.color.copy(color);item.light.intensity=on?(room==='bath'?8:room==='kitchen'?10:13):0;if(item.diffuser){item.diffuser.material.emissive.copy(color);item.diffuser.material.emissiveIntensity=on?1.5:.03;}});const sw=roomSwitches[room];if(sw){sw.rocker.material.color.setHex(on?0x9be8bd:0xc4cbc6);sw.knob.material.color.copy(color);sw.knob.material.emissive.copy(color);sw.knob.material.emissiveIntensity=.22;}});const h=Number(config.hour??18),daylight=Math.max(0,Math.sin((h-6)/12*Math.PI)),night=h<5||h>=22,sky=night?0x15263a:h<7?0xc68a7a:h<11?0xa9d2dc:h<17?0x9dcbd7:h<20?0xd58b6d:0x3d4c73;scene.background.setHex(sky);if(outside?.children?.[0]?.material?.color)outside.children[0].material.color.setHex(sky);sun.intensity=night?.12:.35+daylight*2.15;sun.color.setHex(h<7||h>=17?0xffbd91:0xfff4df);hemi.intensity=night?.28:.48+daylight*.62;if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson')applyFpsCamera();const label=document.getElementById('sceneLayoutLabel');if(label)label.textContent='Планировка '+(config.layout||1);}
