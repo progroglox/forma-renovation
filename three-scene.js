@@ -174,7 +174,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     const seat=mat(0xffffff,.22),seatRing=addMesh(wc,new THREE.TorusGeometry(.165,.018,10,40),seat,[0,.59,.02],{rotation:[Math.PI/2,0,0]});seatRing.scale.set(1,1.28,1);
     box(wc,.39,.06,.12,mat(0xe2e7e2,.18),[0,.77,-.22]);box(wc,.38,.54,.12,porcelain,[0,.88,-.25]);box(wc,.20,.035,.025,steel,[0,1.17,-.18],{castShadow:false});
     const washer=selectableGroup(parent,'washer',.17,-2.90),body=mat(0xe7ebe8,.3,.1),dark=mat(0x283330,.16,.25),glass=mat(0x76908c,.14,.38,{transparent:true,opacity:.65});
-    box(washer,.60,.84,.48,body,[0,.42,0]);cylinder(washer,.205,.025,dark,[0,.40,.255],[Math.PI/2,0,0],48);cylinder(washer,.16,.018,glass,[0,.40,.273],[Math.PI/2,0,0],48);
+    box(washer,.40,.84,.40,body,[0,.42,0]);box(washer,.38,.025,.38,mat(0xdfe6e2,.3),[0,.85,0]);cylinder(washer,.105,.012,dark,[0,.87,0],[0,0,0],40);cylinder(washer,.075,.014,glass,[0,.879,0],[0,0,0],40);
   }
   function makeSofa(parent,finish){
     const g=selectableGroup(parent,'sofa',.55,1.60),fabric=mat(finish,.91),dark=mat(0x464d47,.78),piping=mat(0xc8c1ad,.82),deck=mat(0x6a726a,.65),mattress=mat(finish,.88);
@@ -193,11 +193,11 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     return g;
   }
   function makeDining(parent,finish){
-    const table=selectableGroup(parent,'diningTable',-1.0,-.55),top=mat(finish,.35),legs=mat(0x514638,.5);
+    const table=selectableGroup(parent,'diningTable',.58,-1.20),top=mat(finish,.35),legs=mat(0x514638,.5);
     box(table,.65,.07,.45,top,[0,.74,0]);for(const x of [-.25,.25])for(const z of [-.17,.17])box(table,.045,.72,.045,legs,[x,.36,z]);
-    const makeChair=()=>{const chair=selectableGroup(parent,'diningChair',-1,.03),fabric=mat(config.style?.sofa||0x99978c,.85);
-      box(chair,.42,.12,.45,fabric,[0,.47,0]);box(chair,.42,.56,.08,fabric,[0,.78,-.18]);
-      for(const x of [-.16,.16])for(const z of [-.16,.16])box(chair,.032,.45,.032,legs,[x,.22,z]);return chair;};
+    const makeChair=()=>{const chair=selectableGroup(parent,'diningChair',.35,-.62),fabric=mat(config.style?.sofa||0x99978c,.85);
+      box(chair,.40,.12,.36,fabric,[0,.47,0]);box(chair,.40,.56,.08,fabric,[0,.78,-.14]);
+      for(const x of [-.15,.15])for(const z of [-.13,.13])box(chair,.032,.45,.032,legs,[x,.22,z]);return chair;};
     makeChair();makeChair();
   }
   function makeCoffeeTable(parent,finish){
@@ -407,7 +407,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     setGroupPose('coffeeTable',[[p.coffee[0],p.coffee[1]]],[0]);
     setGroupPose('rug',[[p.rug[0],p.rug[1]]],[0]);
     setGroupPose('diningTable',[[.58,-1.20]],[0]);
-    setGroupPose('diningChair',[[.39,-.82],[.78,-.82]],[Math.PI,Math.PI]);
+    setGroupPose('diningChair',[[.39,-.62],[.84,-.62]],[Math.PI,Math.PI]);
     setGroupPose('plant',[[p.plant[0],p.plant[1]]],[0]);
   }
   function syncFromConfig(next){const previousLayout=config.layout,previousRepair=config.repair,previousSofaExpanded=config.sofaExpanded,previousView=config.view;config={...config,...next};if(!initialized||!scene)return;if(previousView!==config.view&&config.view)setMode(config.view==='firstPerson'?'firstPerson':'orbit');if(previousRepair!==config.repair)applyRepairLayout(config.repair);if(previousSofaExpanded!==config.sofaExpanded)setSofaBedState(config.sofaExpanded);if(previousLayout!==config.layout){if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson'){fpsPosition.x*=-1;fpsYaw*=-1;}else if(camera){camera.position.x*=-1;if(controls){controls.target.x*=-1;controls.update();}}}updateStyleMaterials();Object.entries(roomLights).forEach(([room,items])=>{const on=config.lightGroups?.[room]!==false,temp=config.roomTemperatures?.[room]||config.temperature||3000,color=new THREE.Color(palette[temp]||palette[3000]);items.forEach(item=>{item.light.color.copy(color);item.light.intensity=on?(room==='bath'?8:room==='kitchen'?10:13):0;if(item.diffuser){item.diffuser.material.emissive.copy(color);item.diffuser.material.emissiveIntensity=on?1.5:.03;}});const sw=roomSwitches[room];if(sw){sw.rocker.material.color.setHex(on?0x9be8bd:0xc4cbc6);sw.knob.material.color.copy(color);sw.knob.material.emissive.copy(color);sw.knob.material.emissiveIntensity=.22;}});const h=Number(config.hour??18),daylight=Math.max(0,Math.sin((h-6)/12*Math.PI)),night=h<5||h>=22,sky=night?0x15263a:h<7?0xc68a7a:h<11?0xa9d2dc:h<17?0x9dcbd7:h<20?0xd58b6d:0x3d4c73;scene.background.setHex(sky);if(outside?.children?.[0]?.material?.color)outside.children[0].material.color.setHex(sky);sun.intensity=night?.12:.35+daylight*2.15;sun.color.setHex(h<7||h>=17?0xffbd91:0xfff4df);hemi.intensity=night?.28:.48+daylight*.62;if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson')applyFpsCamera();const label=document.getElementById('sceneLayoutLabel');if(label)label.textContent='Планировка '+(config.layout||1);}
