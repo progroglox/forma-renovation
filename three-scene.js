@@ -336,14 +336,22 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   function setLookStick(x,y){lookStickX=THREE.MathUtils.clamp(Number(x)||0,-1,1);lookStickY=THREE.MathUtils.clamp(Number(y)||0,-1,1);}
   function isBlocked(x,z){
     const localX=config.layout===2?-x:x;
-    if(localX< -1.86||localX>1.86||z< -2.94||z>4.18)return true;
-    if(z> -1.42&&z< -1.25&&localX< -1.15)return true;
-    if(Math.abs(localX+.47)<.09&&z< -1.34&&z> -3.08)return true;
-    if(z>2.96&&z<3.12&&Math.abs(localX)>.62)return true;
-    const dividerCross=(z< -1.02&&z> -1.15);
-    if(dividerCross&&(localX<.75||localX>1.445))return true;
-    // Furniture and appliances are intentionally non-blocking in first-person mode.
-    // Only the room shell and real partition walls below constrain movement.
+    // Outer shell, with only the entrance and balcony openings passable.
+    if(localX< -1.96||localX>1.96||z< -3.20||z>4.62)return true;
+    if(z< -3.02&&(localX<-.38||localX>.38))return true;
+    if(z>3.03&&z<3.22&&(localX<-.85||localX>.58))return true;
+    // Hall / kitchen partition at the exact runs shown in the 2D drawing.
+    if(Math.abs(z+1.414)<.09&&(localX< -1.175||(localX>-.744&&localX<-.471)))return true;
+    // Short kitchen-niche / living-room returns.
+    if(Math.abs(z-.700)<.09&&(localX<-.994||(localX>-.664&&localX<-.471)))return true;
+    // Bathroom left partition, including its open upper passage.
+    if(Math.abs(localX+.471)<.09&&((z< -2.56)||(z> -1.65&&z<-.70)))return true;
+    // Bathroom lower wall leaves a doorway between x=0 and x=.76.
+    if(Math.abs(z+.70)<.09&&(localX<0||localX>.76))return true;
+    // Balcony side rails and outer railing.
+    if(z>3.20&&(localX< -1.30||localX>1.99))return true;
+    if(z>4.48)return true;
+    // Furniture and appliances remain pass-through; only walls block movement.
     return false;
   }
   function updateFirstPerson(dt){
