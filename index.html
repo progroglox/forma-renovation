@@ -757,27 +757,40 @@
         renderRepairButtons();
       }
       function apply2DLayout(style){
-        const index=(Math.max(1,Number(style.id)||1)-1)%20;
-        const variants=[
-          {x:0,y:0,tableX:18,tableY:0},{x:8,y:0,tableX:20,tableY:-2},
-          {x:-8,y:2,tableX:15,tableY:3},{x:4,y:7,tableX:24,tableY:-3},
-          {x:-4,y:-5,tableX:14,tableY:2},{x:10,y:3,tableX:22,tableY:4},
-          {x:-10,y:3,tableX:12,tableY:-4},{x:5,y:-7,tableX:26,tableY:1},
-          {x:-5,y:6,tableX:16,tableY:-2},{x:0,y:-4,tableX:25,tableY:3},
-          {x:7,y:8,tableX:11,tableY:5},{x:-7,y:-8,tableX:28,tableY:-4},
-          {x:12,y:-3,tableX:19,tableY:2},{x:-12,y:-2,tableX:13,tableY:-3},
-          {x:3,y:10,tableX:23,tableY:4},{x:-3,y:-10,tableX:17,tableY:-4},
-          {x:9,y:-6,tableX:27,tableY:1},{x:-9,y:6,tableX:10,tableY:-2},
-          {x:6,y:4,tableX:21,tableY:5},{x:-6,y:-4,tableX:15,tableY:-5}
+        const layouts=[
+          {sofa:[.55,1.60],tv:[.55,-.35],coffee:[.55,.65],rug:[.55,1.08]},
+          {sofa:[.45,1.55],tv:[.45,-.40],coffee:[.45,.62],rug:[.45,1.02]},
+          {sofa:[.65,1.60],tv:[.65,-.35],coffee:[.65,.65],rug:[.65,1.08]},
+          {sofa:[.55,1.72],tv:[.55,-.25],coffee:[.55,.72],rug:[.55,1.15]},
+          {sofa:[.45,1.65],tv:[.45,-.30],coffee:[.45,.68],rug:[.45,1.12]},
+          {sofa:[.60,1.55],tv:[.60,-.40],coffee:[.60,.62],rug:[.60,1.02]},
+          {sofa:[.35,1.55],tv:[.35,-.40],coffee:[.35,.62],rug:[.35,1.02]},
+          {sofa:[.70,1.62],tv:[.70,-.33],coffee:[.70,.67],rug:[.70,1.10]},
+          {sofa:[.50,1.70],tv:[.50,-.27],coffee:[.50,.70],rug:[.50,1.14]},
+          {sofa:[.60,1.48],tv:[.60,-.47],coffee:[.60,.58],rug:[.60,.98]},
+          {sofa:[.38,1.48],tv:[.38,-.47],coffee:[.38,.55],rug:[.38,.98]},
+          {sofa:[.75,1.50],tv:[.75,-.42],coffee:[.75,.60],rug:[.75,1.00]},
+          {sofa:[.35,1.72],tv:[.35,-.25],coffee:[.35,.72],rug:[.35,1.14]},
+          {sofa:[.82,1.70],tv:[.82,-.27],coffee:[.82,.70],rug:[.82,1.12]},
+          {sofa:[.40,1.45],tv:[.40,-.50],coffee:[.40,.50],rug:[.40,.95]},
+          {sofa:[.78,1.45],tv:[.78,-.50],coffee:[.78,.50],rug:[.78,.95]},
+          {sofa:[.35,1.78],tv:[.35,-.18],coffee:[.35,.82],rug:[.35,1.20]},
+          {sofa:[.85,1.78],tv:[.85,-.18],coffee:[.85,.82],rug:[.85,1.20]},
+          {sofa:[.48,1.38],tv:[.48,-.57],coffee:[.48,.42],rug:[.48,.88]},
+          {sofa:[.72,1.82],tv:[.72,-.14],coffee:[.72,.88],rug:[.72,1.24]}
         ];
-        const v=variants[index],sofaX=v.x,sofaY=v.y;
-        const set=(key,tx,ty,angle,cx,cy)=>svg.querySelector('[data-object="'+key+'"]')?.setAttribute('transform',`translate(${tx} ${ty}) rotate(${angle} ${cx} ${cy})`);
-        // Every renovation has its own layout; the sofa remains aimed at the television.
-        set('sofa',sofaX,sofaY,0,269,401);
-        set('tvConsole',169.5+sofaX,-170+sofaY,0,103.5,432);
-        set('coffeeTable',sofaX,-133+sofaY,0,270,467);
-        set('rug',sofaX,-42+sofaY,0,268,411);
-        // The small dining table remains beside the kitchen niche; chairs sit at opposite ends with a clear working gap.
+        const p=layouts[(Math.max(1,Number(style.id)||1)-1)%20];
+        const sx=4.1/361,sz=6.24/446;
+        const move=(key,point,baseX,baseY)=>{
+          const dx=(point[0]-baseX)/sx,dy=(point[1]-baseY)/sz;
+          svg.querySelector('[data-object="'+key+'"]')?.setAttribute('transform',`translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
+        };
+        // These anchors are the actual furniture centres in the plan SVG.
+        move('sofa',p.sofa,.562,1.567);
+        move('tvConsole',p.tv,.631,-.378);
+        move('coffeeTable',p.coffee,.574,.455);
+        move('rug',p.rug,.551,1.120);
+        // Kitchen table and its two chairs stay at the locations shown in the original plan.
         svg.querySelector('[data-object="diningTable"]')?.setAttribute('transform','translate(0 14)');
         svg.querySelector('[data-object="diningChair"][data-chair-index="1"]')?.setAttribute('transform','translate(22 14)');
         svg.querySelector('[data-object="diningChair"][data-chair-index="2"]')?.setAttribute('transform','translate(0 14)');
