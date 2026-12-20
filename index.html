@@ -793,7 +793,7 @@
         // Kitchen table and its two chairs stay at the locations shown in the original plan.
         svg.querySelector('[data-object="diningTable"]')?.setAttribute('transform','translate(0 14)');
         svg.querySelector('[data-object="diningChair"][data-chair-index="1"]')?.setAttribute('transform','translate(22 14)');
-        svg.querySelector('[data-object="diningChair"][data-chair-index="2"]')?.setAttribute('transform','translate(0 14)');
+        svg.querySelector('[data-object="diningChair"][data-chair-index="2"]')?.setAttribute('transform','translate(0 100)');
       }
       function mirrorX(x){return state.layout===1?x:440-x;}
       function updateLayout(){
