@@ -109,12 +109,12 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     }
     // Sink toward the upper end of the run; four-burner hob toward its lower end.
     const sinkGroup=new THREE.Group();sinkGroup.userData.objectId='kitchenSink';g.add(sinkGroup);
-    box(sinkGroup,.50,.018,.40,mat(0x8e9995,.2,.72),[.52,.995,-.06]);
-    box(sinkGroup,.42,.018,.30,mat(0x27332e,.17,.48),[.52,1.005,-.06]);
-    cylinder(sinkGroup,.014,.16,steel,[.70,1.08,-.16]);
-    const faucetCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(.70,1.15,-.16),new THREE.Vector3(.70,1.25,-.13),new THREE.Vector3(.64,1.28,-.05),new THREE.Vector3(.56,1.22,-.05)]);
+    box(sinkGroup,.50,.018,.40,mat(0x8e9995,.2,.72),[.52,.995,.03]);
+    box(sinkGroup,.42,.018,.30,mat(0x27332e,.17,.48),[.52,1.005,.03]);
+    cylinder(sinkGroup,.014,.16,steel,[.70,1.08,-.07]);
+    const faucetCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(.70,1.15,-.07),new THREE.Vector3(.70,1.25,-.04),new THREE.Vector3(.64,1.28,.04),new THREE.Vector3(.56,1.22,.04)]);
     addMesh(sinkGroup,new THREE.TubeGeometry(faucetCurve,24,.014,10,false),steel,[0,0,0]);
-    const hobGroup=new THREE.Group();hobGroup.userData.objectId='cooktop';g.add(hobGroup);
+    const hobGroup=new THREE.Group();hobGroup.userData.objectId='cooktop';hobGroup.position.z=.03;g.add(hobGroup);
     box(hobGroup,.60,.035,.52,mat(0x202522,.12,.48),[-.48,.968,0]);
     for(const x of [-.61,-.35])for(const z of [-.13,.12])cylinder(hobGroup,.09,.007,mat(0x454a48,.16,.38),[x,.99,z],[0,0,0],40);
     // Hood sits immediately above the hob, following the same vertical line.
