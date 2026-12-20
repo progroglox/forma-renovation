@@ -269,7 +269,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     box(apartment,balconyOpeningWidth,.055,.045,trim,[balconyOpeningX,.04,balconyWallZ],{castShadow:false});
     box(apartment,balconyOpeningWidth,.055,.045,trim,[balconyOpeningX,2.16,balconyWallZ],{castShadow:false});
     for(const x of [planX(145),planX(270),balconyOpeningX])box(apartment,.035,2.08,.055,darkTrim,[x,1.10,balconyWallZ],{castShadow:false});
-    box(apartment,.67,2.03,.018,glass,[planX(145)+.335,1.10,balconyWallZ],{castShadow:false});
+    box(apartment,.67,2.03,.018,glass,[planX(205)+.335,1.10,balconyWallZ],{castShadow:false});
     const balconyWidth=planX(395)-planX(105),balconyDepth=planZ(625)-planZ(512),balconyCenterX=(planX(105)+planX(395))/2,balconyCenterZ=(planZ(625)+planZ(512))/2;
     box(apartment,balconyWidth,.10,balconyDepth,tileMat,[balconyCenterX,-.015,balconyCenterZ]);
     box(apartment,balconyWidth,.06,.055,trim,[balconyCenterX,.52,planZ(625)],{castShadow:false});
