@@ -125,7 +125,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     for(let i=0;i<9;i++)box(hood,.012,.008,.20,mat(0x707b75,.32,.45),[-.23+i*.058,1.413,.12],{castShadow:false});
     box(hood,.18,.12,.12,hoodMetal,[0,1.60,-.04]);
     // Fridge/tall cold-storage column stands at the lower end of the kitchenette.
-    const fridge=selectableGroup(parent,'fridge',.36,.30),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
+    const fridge=selectableGroup(parent,'fridge',.53,.16),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
     fridge.rotation.y=Math.PI/2;
     box(fridge,.56,1.82,.045,white,[0,.94,-.305]);
     box(fridge,.045,1.82,.65,white,[-.28,.94,0]);box(fridge,.045,1.82,.65,white,[.28,.94,0]);
