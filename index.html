@@ -423,12 +423,12 @@
 
               <!-- Kitchen run: countertop and appliances -->
               <g class="furniture" data-object="kitchen" tabindex="0" role="button" aria-label="Кухонный гарнитур">
-                <rect x="151" y="194" width="76" height="140" rx="3" fill="url(#woodGradient)" stroke="#6e705f" stroke-width="2"/>
-                <rect x="155" y="198" width="68" height="132" rx="2" fill="url(#counterGradient)" stroke="#849186" stroke-width="1"/>
+                <rect x="151" y="194" width="54" height="140" rx="3" fill="url(#woodGradient)" stroke="#6e705f" stroke-width="2"/>
+                <rect x="155" y="198" width="46" height="132" rx="2" fill="url(#counterGradient)" stroke="#849186" stroke-width="1"/>
                 <path d="M156 242H222M156 280H222M156 318H222" class="detail-line"/>
                 <path d="M159 202H219" class="bright-line"/>
                 <path d="M164 220H215M164 260H215M164 298H215" class="detail-line" opacity=".8"/>
-                <rect x="146" y="189" width="86" height="151" rx="6" class="selection-line"/>
+                <rect x="146" y="189" width="64" height="151" rx="6" class="selection-line"/>
               </g>
               <g class="furniture" data-object="kitchenSink" tabindex="0" role="button" aria-label="Кухонная мойка">
                 <rect x="157" y="201" width="48" height="50" rx="6" fill="#bac9c1" stroke="#64786d" stroke-width="2"/>
@@ -779,8 +779,8 @@
         move('rug',p.rug,.551,1.120);
         // Compact kitchen table with two seats stays in the open side of the kitchenette.
         svg.querySelector('[data-object="diningTable"]')?.setAttribute('transform','translate(199 -38) scale(.65 .65)');
-        svg.querySelector('[data-object="diningChair"][data-chair-index="1"]')?.setAttribute('transform','translate(174 11) scale(.72 .72)');
-        svg.querySelector('[data-object="diningChair"][data-chair-index="2"]')?.setAttribute('transform','translate(208 11) scale(.72 .72)');
+        svg.querySelector('[data-object="diningChair"][data-chair-index="1"]')?.setAttribute('transform','translate(194 11) scale(.72 .72)');
+        svg.querySelector('[data-object="diningChair"][data-chair-index="2"]')?.setAttribute('transform','translate(238 11) scale(.72 .72)');
       }
       function mirrorX(x){return state.layout===1?x:440-x;}
       function updateLayout(){
