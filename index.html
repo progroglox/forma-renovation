@@ -350,41 +350,46 @@
               </g>
             </g>
             <g id="aptGeometry">
-              <!-- Floor fields -->
+              <!-- Room footprints traced from the original apartment drawing. -->
               <rect class="floor" x="39" y="62" width="361" height="450"/>
               <rect x="39" y="62" width="361" height="450" fill="url(#woodLines)" opacity=".55"/>
-              <rect class="bath-floor" x="178" y="65" width="222" height="174"/>
-              <rect x="178" y="65" width="222" height="174" fill="url(#tileLines)" opacity=".65"/>
-              <rect x="39" y="65" width="139" height="123" fill="rgba(255,255,255,.08)"/>
-              <rect x="39" y="188" width="139" height="151" fill="rgba(255,255,255,.045)"/>
-              <!-- Walls and openings -->
-              <path class="wall" d="M39 66H186 M253 66H400V512H39V66"/>
-              <path class="wall" d="M178 66V106 M178 171V239"/>
-              <path class="wall" d="M178 239H219 M286 239H400"/>
-              <path class="wall-thin" d="M39 188H116 M154 188H178 M39 339H132 M161 339H178"/>
-              <path class="wall-edge" d="M45 73H180 M260 73H393V506H45V73"/>
-              <path class="wall-edge" d="M185 70V105 M185 172V232 M184 245H215 M292 245H393"/>
-              <!-- Entrance door and swing -->
-              <path d="M186 66V133" fill="none" stroke="#c5d3ca" stroke-width="4"/>
-              <path class="door furniture" data-object="entranceDoor" tabindex="0" role="button" aria-label="Входная дверь" d="M186 133A67 67 0 0 1 253 66"/>
-              <path d="M186 133L253 66" fill="none" stroke="#d7e3da" stroke-width="1.5" opacity=".65"/>
-              <!-- Internal doors -->
-
-              <path d="M219 239L219 187" fill="none" stroke="#c7d7cc" stroke-width="3"/>
-              <path class="door furniture" data-object="bathroomDoor" tabindex="0" role="button" aria-label="Дверь ванной" d="M219 187A52 52 0 0 1 271 239"/>
-              <!-- Balcony window / door opening -->
-              <path d="M145 512H270" stroke="#172c21" stroke-width="15"/>
-              <rect x="145" y="503" width="125" height="15" class="window-frame" rx="1"/>
-              <rect x="150" y="505" width="54" height="10" class="window-glass"/>
-              <rect x="210" y="505" width="55" height="10" class="window-glass"/>
-              <path d="M205 504V517" stroke="#587365" stroke-width="2"/>
-              <!-- Balcony rails -->
-              <path d="M105 625H395" stroke="#62776a" stroke-width="6"/>
-              <path d="M105 629H395" stroke="#c3d5ca" stroke-width="1.5"/>
-              <path d="M105 514V625M395 514V625" stroke="#62776a" stroke-width="5"/>
-              <!-- Door arcs -->
-              <path class="door furniture" data-object="balconyDoor" tabindex="0" role="button" aria-label="Балконная дверь" d="M145 512A70 70 0 0 0 75 582"/>
-              <path class="door" d="M270 512A70 70 0 0 1 340 582"/>
+              <!-- Bathroom occupies the upper-right block; kitchen niche is the left middle block. -->
+              <rect class="bath-floor" x="234" y="62" width="166" height="181"/>
+              <rect x="234" y="62" width="166" height="181" fill="url(#tileLines)" opacity=".65"/>
+              <rect x="39" y="188" width="195" height="155" fill="url(#tileGradient)" opacity=".22"/>
+              <rect x="39" y="188" width="195" height="155" fill="url(#tileLines)" opacity=".30"/>
+              <rect x="39" y="62" width="195" height="126" fill="rgba(255,255,255,.035)"/>
+              <!-- Outer perimeter: left entrance opening, bathroom wall on the right, and balcony opening below. -->
+              <path class="wall" d="M39 62H127 M205 62H400V512H299 M147 512H39V62"/>
+              <!-- Hall / kitchenette divider: low wall returns only. No door leaf or swing arcs. -->
+              <path class="wall" d="M39 188H101 M167 188H234"/>
+              <!-- Bathroom left partition and lower partition; entry gap is in the left wall. -->
+              <path class="wall" d="M234 62V138 M234 191V243 M161 243H400"/>
+              <!-- Small kitchen return at the lower end of the niche. -->
+              <path class="wall-thin" d="M39 343H101"/>
+              <path class="wall-edge" d="M45 69H123 M211 69H393V506H45V69"/>
+              <path class="wall-edge" d="M240 69V134 M240 195V237 M167 249H393"/>
+              <!-- Entrance door at the left-shifted top opening. -->
+              <path d="M205 62V138" fill="none" stroke="#c5d3ca" stroke-width="4"/>
+              <path class="door furniture" data-object="entranceDoor" tabindex="0" role="button" aria-label="Входная дверь" d="M205 138A76 76 0 0 0 129 62"/>
+              <path d="M205 138L129 62" fill="none" stroke="#d7e3da" stroke-width="1.5" opacity=".65"/>
+              <!-- Bathroom door is on the left partition, not in the wall to the living room. -->
+              <path d="M234 138L181 191" fill="none" stroke="#c7d7cc" stroke-width="3"/>
+              <path class="door furniture" data-object="bathroomDoor" tabindex="0" role="button" aria-label="Дверь ванной" d="M234 138A53 53 0 0 0 181 191"/>
+              <!-- Balcony window / door opening matches the narrow opening in the source drawing. -->
+              <path d="M147 512H299" stroke="#172c21" stroke-width="15"/>
+              <rect x="147" y="503" width="152" height="15" class="window-frame" rx="1"/>
+              <rect x="151" y="505" width="68" height="10" class="window-glass"/>
+              <rect x="225" y="505" width="70" height="10" class="window-glass"/>
+              <path d="M223 504V517" stroke="#587365" stroke-width="2"/>
+              <!-- Balcony footprint is the lower-right projection in the original plan. -->
+              <path d="M127 548H400V632H127Z" fill="url(#outsideGradient)" opacity=".80" stroke="#62776a" stroke-width="2"/>
+              <path d="M127 632H400" stroke="#62776a" stroke-width="6"/>
+              <path d="M127 635H400" stroke="#c3d5ca" stroke-width="1.5"/>
+              <path d="M127 548V632M400 548V632" stroke="#62776a" stroke-width="5"/>
+              <!-- Balcony door swing remains on the left leaf of the opening. -->
+              <path class="door furniture" data-object="balconyDoor" tabindex="0" role="button" aria-label="Балконная дверь" d="M147 512A70 70 0 0 0 77 582"/>
+              <path class="door" d="M223 512A70 70 0 0 1 293 582"/>
 
               <!-- Wardrobe in entry hall -->
               <g class="furniture" data-object="wardrobe" tabindex="0" role="button" aria-label="Шкаф в прихожей">
