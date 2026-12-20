@@ -125,19 +125,19 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     for(let i=0;i<9;i++)box(hood,.012,.008,.20,mat(0x707b75,.32,.45),[-.23+i*.058,1.413,.12],{castShadow:false});
     box(hood,.18,.12,.12,hoodMetal,[0,1.60,-.04]);
     // Fridge/tall cold-storage column stands at the lower end of the kitchenette.
-    const fridge=selectableGroup(parent,'fridge',.04,-.34),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
+    const fridge=selectableGroup(parent,'fridge',.18,-.34),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
     fridge.rotation.y=Math.PI/2;
     box(fridge,.56,1.82,.045,white,[0,.94,-.305]);
-    box(fridge,.045,1.82,.65,white,[-.28,.94,0]);box(fridge,.045,1.82,.65,white,[.28,.94,0]);
-    box(fridge,.60,.055,.65,white,[0,.035,0]);box(fridge,.60,.055,.65,white,[0,1.845,0]);
-    box(fridge,.56,1.70,.012,inner,[0,.94,-.275],{castShadow:false});
+    box(fridge,.045,1.82,.42,white,[-.28,.94,0]);box(fridge,.045,1.82,.42,white,[.28,.94,0]);
+    box(fridge,.60,.055,.42,white,[0,.035,0]);box(fridge,.60,.055,.42,white,[0,1.845,0]);
+    box(fridge,.56,1.70,.012,inner,[0,.94,-.185],{castShadow:false});
     for(const y of [.48,.91,1.31]){
-      box(fridge,.55,.025,.56,glass,[0,y,0],{castShadow:false});
-      box(fridge,.54,.014,.035,mat(0x9ca9a2,.18,.5),[0,y+.018,.25],{castShadow:false});
+      box(fridge,.55,.025,.38,glass,[0,y,0],{castShadow:false});
+      box(fridge,.54,.014,.035,mat(0x9ca9a2,.18,.5),[0,y+.018,.17],{castShadow:false});
     }
     for(const y of [.16,.34]){
-      box(fridge,.53,.13,.51,bin,[0,y,.045]);
-      box(fridge,.53,.018,.025,mat(0x9daea7,.22,.24),[0,y+.065,.30],{castShadow:false});
+      box(fridge,.53,.13,.38,bin,[0,y,.045]);
+      box(fridge,.53,.018,.025,mat(0x9daea7,.22,.24),[0,y+.065,.21],{castShadow:false});
     }
     const bottle=mat(0x8cb5a2,.2,.08),juice=mat(0xd6a15f,.24,.03),jar=mat(0xdce3dc,.22,.06),food=mat(0x9cae78,.8);
     for(const [x,z] of [[-.16,.08],[.05,.08],[.18,.08]]){
@@ -149,13 +149,13 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     for(const x of [-.15,0,.15])addMesh(fridge,new THREE.SphereGeometry(.055,16,12),food,[x,1.43,.08]);
     const fridgeLamp=new THREE.PointLight(0xffefcf,2.4,1.9,2);fridgeLamp.position.set(-.20,1.62,.12);fridge.add(fridgeLamp);
     const hinge=new THREE.Group();hinge.position.set(-.29,.94,.325);fridge.add(hinge);
-    box(hinge,.60,1.82,.045,mat(0xf0f2ef,.24,.12),[.30,0,0]);
-    box(hinge,.56,1.73,.012,mat(0xf8f8f3,.42),[.30,0,-.026],{castShadow:false});
+    box(hinge,.42,1.82,.045,mat(0xf0f2ef,.24,.12),[.21,0,0]);
+    box(hinge,.38,1.73,.012,mat(0xf8f8f3,.42),[.21,0,-.026],{castShadow:false});
     for(const y of [-.52,.02,.52]){
-      box(hinge,.43,.10,.10,bin,[.29,y,-.095]);
-      box(hinge,.43,.018,.018,steel,[.29,y-.04,-.15],{castShadow:false});
+      box(hinge,.32,.10,.09,bin,[.20,y,-.075]);
+      box(hinge,.32,.018,.018,steel,[.20,y-.04,-.12],{castShadow:false});
     }
-    cylinder(hinge,.014,.58,steel,[.52,0,.045],[0,0,0],16);
+    cylinder(hinge,.014,.58,steel,[.36,0,.045],[0,0,0],16);
     animatedDoors.set(hinge,{open:false,target:0,openAngle:-1.08});
     return g;
   }
@@ -194,10 +194,10 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   }
   function makeDining(parent,finish){
     const table=selectableGroup(parent,'diningTable',-1.0,-.55),top=mat(finish,.35),legs=mat(0x514638,.5);
-    box(table,1.00,.07,.60,top,[0,.74,0]);for(const x of [-.42,.42])for(const z of [-.23,.23])box(table,.055,.72,.055,legs,[x,.36,z]);
+    box(table,.65,.07,.45,top,[0,.74,0]);for(const x of [-.25,.25])for(const z of [-.17,.17])box(table,.045,.72,.045,legs,[x,.36,z]);
     const makeChair=()=>{const chair=selectableGroup(parent,'diningChair',-1,.03),fabric=mat(config.style?.sofa||0x99978c,.85);
-      box(chair,.45,.12,.50,fabric,[0,.47,0]);box(chair,.45,.56,.08,fabric,[0,.78,-.21]);
-      for(const x of [-.17,.17])for(const z of [-.18,.18])box(chair,.035,.45,.035,legs,[x,.22,z]);return chair;};
+      box(chair,.42,.12,.45,fabric,[0,.47,0]);box(chair,.42,.56,.08,fabric,[0,.78,-.18]);
+      for(const x of [-.16,.16])for(const z of [-.16,.16])box(chair,.032,.45,.032,legs,[x,.22,z]);return chair;};
     makeChair();makeChair();
   }
   function makeCoffeeTable(parent,finish){
@@ -405,7 +405,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     setGroupPose('coffeeTable',[[p.coffee[0],p.coffee[1]]],[0]);
     setGroupPose('rug',[[p.rug[0],p.rug[1]]],[0]);
     setGroupPose('diningTable',[[.54,-1.05]],[0]);
-    setGroupPose('diningChair',[[.20,-.55],[.88,-.55]],[0,Math.PI]);
+    setGroupPose('diningChair',[[.32,-.55],[.76,-.55]],[Math.PI,Math.PI]);
     setGroupPose('plant',[[p.plant[0],p.plant[1]]],[0]);
   }
   function syncFromConfig(next){const previousLayout=config.layout,previousRepair=config.repair,previousSofaExpanded=config.sofaExpanded,previousView=config.view;config={...config,...next};if(!initialized||!scene)return;if(previousView!==config.view&&config.view)setMode(config.view==='firstPerson'?'firstPerson':'orbit');if(previousRepair!==config.repair)applyRepairLayout(config.repair);if(previousSofaExpanded!==config.sofaExpanded)setSofaBedState(config.sofaExpanded);if(previousLayout!==config.layout){if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson'){fpsPosition.x*=-1;fpsYaw*=-1;}else if(camera){camera.position.x*=-1;if(controls){controls.target.x*=-1;controls.update();}}}updateStyleMaterials();Object.entries(roomLights).forEach(([room,items])=>{const on=config.lightGroups?.[room]!==false,temp=config.roomTemperatures?.[room]||config.temperature||3000,color=new THREE.Color(palette[temp]||palette[3000]);items.forEach(item=>{item.light.color.copy(color);item.light.intensity=on?(room==='bath'?8:room==='kitchen'?10:13):0;if(item.diffuser){item.diffuser.material.emissive.copy(color);item.diffuser.material.emissiveIntensity=on?1.5:.03;}});const sw=roomSwitches[room];if(sw){sw.rocker.material.color.setHex(on?0x9be8bd:0xc4cbc6);sw.knob.material.color.copy(color);sw.knob.material.emissive.copy(color);sw.knob.material.emissiveIntensity=.22;}});const h=Number(config.hour??18),daylight=Math.max(0,Math.sin((h-6)/12*Math.PI)),night=h<5||h>=22,sky=night?0x15263a:h<7?0xc68a7a:h<11?0xa9d2dc:h<17?0x9dcbd7:h<20?0xd58b6d:0x3d4c73;scene.background.setHex(sky);if(outside?.children?.[0]?.material?.color)outside.children[0].material.color.setHex(sky);sun.intensity=night?.12:.35+daylight*2.15;sun.color.setHex(h<7||h>=17?0xffbd91:0xfff4df);hemi.intensity=night?.28:.48+daylight*.62;if(apartment)apartment.scale.x=config.layout===2?-1:1;if(cameraMode==='firstPerson')applyFpsCamera();const label=document.getElementById('sceneLayoutLabel');if(label)label.textContent='Планировка '+(config.layout||1);}
