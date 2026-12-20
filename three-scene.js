@@ -89,7 +89,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   }
   function makeKitchen(parent,finish){
     // Worktop is on the inner/right side of the left-hand kitchenette, as drawn.
-    const g=selectableGroup(parent,'kitchen',-.47,-.435),base=mat(finish,.4),steel=mat(0x89928d,.24,.82),dark=mat(0x303a36,.22,.38);
+    const g=selectableGroup(parent,'kitchen',-.493,-.435),base=mat(finish,.4),steel=mat(0x89928d,.24,.82),dark=mat(0x303a36,.22,.38);
     g.rotation.y=Math.PI/2;
     box(g,1.88,.86,.54,base,[0,.43,0]);box(g,1.92,.065,.59,mat(0xddd8cd,.25),[0,.89,0]);
     for(let i=0;i<4;i++){
@@ -108,7 +108,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
       animatedDoors.set(door,{open:false,target:0,openAngle:-.76});
     }
     // Sink toward the upper end of the run; four-burner hob toward its lower end.
-    const sinkGroup=new THREE.Group();sinkGroup.userData.objectId='kitchenSink';g.add(sinkGroup);
+    const sinkGroup=new THREE.Group();sinkGroup.userData.objectId='kitchenSink';sinkGroup.position.z=.081;g.add(sinkGroup);
     box(sinkGroup,.50,.018,.40,mat(0x8e9995,.2,.72),[.62,.995,.03]);
     box(sinkGroup,.42,.018,.30,mat(0x27332e,.17,.48),[.62,1.005,.03]);
     cylinder(sinkGroup,.014,.16,steel,[.80,1.08,-.07]);
