@@ -118,7 +118,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     box(hobGroup,.60,.035,.52,mat(0x202522,.12,.48),[-.32,.968,0]);
     for(const x of [-.45,-.19])for(const z of [-.13,.12])cylinder(hobGroup,.09,.007,mat(0x454a48,.16,.38),[x,.99,z],[0,0,0],40);
     // Hood sits immediately above the hob, following the same vertical line.
-    const hood=selectableGroup(parent,'rangeHood',-.47,-.10);hood.rotation.y=Math.PI/2;
+    const hood=selectableGroup(parent,'rangeHood',-.412,-.10);hood.rotation.y=Math.PI/2;
     const hoodMetal=mat(0xaeb8b3,.25,.72),hoodDark=mat(0x3b4540,.24,.42);
     box(hood,.58,.105,.34,hoodMetal,[0,1.48,.12]);
     box(hood,.52,.014,.28,hoodDark,[0,1.421,.12],{castShadow:false});
@@ -281,7 +281,8 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     box(apartment,balconyOpeningWidth,.055,.045,trim,[balconyOpeningX,.04,balconyWallZ],{castShadow:false});
     box(apartment,balconyOpeningWidth,.055,.045,trim,[balconyOpeningX,2.16,balconyWallZ],{castShadow:false});
     for(const x of [planX(127),planX(213),planX(300)])box(apartment,.035,2.08,.055,darkTrim,[x,1.10,balconyWallZ],{castShadow:false});
-    for(const x of [(planX(127)+planX(213))/2,(planX(213)+planX(300))/2])box(apartment,(balconyOpeningWidth/2)-.035,2.03,.018,glass,[x,1.10,balconyWallZ],{castShadow:false});
+    const fixedPaneWidth=planX(300)-planX(213)-.035;
+    box(apartment,fixedPaneWidth,2.03,.018,glass,[(planX(213)+planX(300))/2,1.10,balconyWallZ],{castShadow:false});
     roomFill=new THREE.PointLight(0xffe5c7,5.5,8,2);roomFill.position.set(0,2.25,.25);apartment.add(roomFill);
     apartment.scale.x=config.layout===2?-1:1;
     makeKitchen(apartment,s.cabinet||'#e8dfcb');makeBathroom(apartment,s.cabinet||'#e8dfcb');makeSofa(apartment,s.sofa||'#9ca69a');makeDining(apartment,s.cabinet||'#e8dfcb');makeCoffeeTable(apartment,s.cabinet||'#e8dfcb');makeMedia(apartment,s.cabinet||'#e8dfcb');makePlant(apartment);makeAirConditioner(apartment,s.accent||'#55d69a');
@@ -289,9 +290,10 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     const hallDoor=makeSwingDoor(apartment,'hallDoor',planX(140),planZ(185),planZ(255)-planZ(185),2.05,mat(s.cabinet||'#e8dfcb',.44),1.25);hallDoor.rotation.y=-Math.PI/2;
     const bathDoor=makeSwingDoor(apartment,'bathroomDoor',planX(212),planZ(185),planZ(255)-planZ(185),2.05,mat(s.cabinet||'#e8dfcb',.44),1.18);bathDoor.rotation.y=-Math.PI/2;
     const balconyLeaf=selectableGroup(apartment,'balconyDoor',planX(127),planZ(675)),balconyHinge=new THREE.Group();balconyLeaf.add(balconyHinge);
-    const glassDoor=new THREE.Mesh(new THREE.BoxGeometry(1.05,2.08,.025),glass);glassDoor.position.set(.525,1.04,0);glassDoor.material=glass;glassDoor.castShadow=false;balconyHinge.add(glassDoor);
+    const balconyLeafWidth=planX(213)-planX(127);
+    const glassDoor=new THREE.Mesh(new THREE.BoxGeometry(balconyLeafWidth,2.08,.025),glass);glassDoor.position.set(balconyLeafWidth/2,1.04,0);glassDoor.material=glass;glassDoor.castShadow=false;balconyHinge.add(glassDoor);
     box(balconyHinge,.025,2.08,.045,darkTrim,[.0125,1.04,.008],{castShadow:false});
-    cylinder(balconyHinge,.012,.09,mat(0x9aa9a2,.22,.65),[.63,1.04,.035],[Math.PI/2,0,0],18);
+    cylinder(balconyHinge,.012,.09,mat(0x9aa9a2,.22,.65),[balconyLeafWidth-.10,1.04,.035],[Math.PI/2,0,0],18);
     animatedDoors.set(balconyHinge,{open:false,target:0,openAngle:1.05});
     const rug=selectableGroup(apartment,'rug',.55,1.12);box(rug,2.25,.025,1.65,mat(s.rug||'#dcd4c2',.98),[0,.018,0],{castShadow:false});
     const balcony=selectableGroup(apartment,'balconySet',.95,4.10);box(balcony,.92,.40,.43,mat(s.cabinet||'#d7ccb7',.5),[0,.20,0]);box(balcony,.72,.06,.36,mat(0x435047,.65),[0,.44,0]);
