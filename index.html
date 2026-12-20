@@ -338,10 +338,10 @@
             </defs>
             <g id="outsideScene">
               <rect x="0" y="0" width="440" height="660" fill="#0a110d"/>
-              <rect class="outside" x="105" y="514" width="290" height="111" rx="2"/>
-              <path d="M111 520H389V619H111Z" fill="url(#outsideGradient)" opacity=".8"/>
-              <path d="M111 553Q165 530 216 550T389 545V619H111Z" fill="#526b5c" opacity=".19"/>
-              <path d="M112 584Q178 563 235 585T389 576" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+              <rect class="outside" x="127" y="548" width="273" height="84" rx="2"/>
+              <path d="M133 554H394V626H133Z" fill="url(#outsideGradient)" opacity=".8"/>
+              <path d="M133 582Q185 560 245 582T394 578V626H133Z" fill="#526b5c" opacity=".19"/>
+              <path d="M134 604Q205 584 267 605T394 598" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
               <g id="balconyObjects">
                 <path d="M130 590h52v15h-52z" fill="var(--cabinet)" stroke="#5d685f" stroke-width="2"/>
                 <path d="M137 590v-15h38v15" fill="none" stroke="#5d685f" stroke-width="2"/>
@@ -795,9 +795,9 @@
         move('coffeeTable',p.coffee,.574,.455);
         move('rug',p.rug,.551,1.120);
         // Compact kitchen table with two seats stays in the open side of the kitchenette.
-        svg.querySelector('[data-object="diningTable"]')?.setAttribute('transform','translate(-10 -120) scale(.82 .82)');
-        svg.querySelector('[data-object="diningChair"][data-chair-index="1"]')?.setAttribute('transform','translate(-10 -91)');
-        svg.querySelector('[data-object="diningChair"][data-chair-index="2"]')?.setAttribute('transform','translate(-10 -27)');
+        svg.querySelector('[data-object="diningTable"]')?.setAttribute('transform','translate(15 -48) scale(.82 .82)');
+        svg.querySelector('[data-object="diningChair"][data-chair-index="1"]')?.setAttribute('transform','translate(15 -105)');
+        svg.querySelector('[data-object="diningChair"][data-chair-index="2"]')?.setAttribute('transform','translate(15 -45)');
       }
       function mirrorX(x){return state.layout===1?x:440-x;}
       function updateLayout(){
