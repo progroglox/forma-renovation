@@ -338,10 +338,10 @@
             </defs>
             <g id="outsideScene">
               <rect x="0" y="0" width="440" height="660" fill="#0a110d"/>
-              <rect class="outside" x="124" y="520" width="276" height="88" rx="2"/>
-              <path d="M130 526H394V602H130Z" fill="url(#outsideGradient)" opacity=".8"/>
-              <path d="M130 550Q185 529 250 552T394 548V602H130Z" fill="#526b5c" opacity=".19"/>
-              <path d="M130 578Q200 560 270 579T394 574" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+              <rect class="outside" x="122" y="544" width="273" height="100" rx="2"/>
+              <path d="M128 550H389V638H128Z" fill="url(#outsideGradient)" opacity=".8"/>
+              <path d="M128 580Q185 556 250 582T389 578V638H128Z" fill="#526b5c" opacity=".19"/>
+              <path d="M128 610Q200 588 270 611T389 606" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
               <g id="balconyObjects">
                 <path d="M130 590h52v15h-52z" fill="var(--cabinet)" stroke="#5d685f" stroke-width="2"/>
                 <path d="M137 590v-15h38v15" fill="none" stroke="#5d685f" stroke-width="2"/>
@@ -350,109 +350,109 @@
               </g>
             </g>
             <g id="aptGeometry">
-              <!-- Traced from the left-hand apartment in the supplied paired floor plan. Option 2 mirrors this entire group. -->
-              <rect class="floor" x="39" y="62" width="361" height="450"/>
-              <rect x="39" y="62" width="361" height="450" fill="url(#woodLines)" opacity=".55"/>
-              <!-- Actual room footprints: hall 3.83, bathroom 3.99, kitchenette 4.47, living room 14.02. -->
-              <rect x="39" y="62" width="182" height="134" fill="rgba(255,255,255,.025)"/>
-              <rect class="bath-floor" x="219" y="62" width="181" height="134"/>
-              <rect x="219" y="62" width="181" height="134" fill="url(#tileLines)" opacity=".65"/>
-              <rect x="39" y="196" width="183" height="139" fill="url(#tileGradient)" opacity=".22"/>
-              <rect x="39" y="196" width="183" height="139" fill="url(#tileLines)" opacity=".30"/>
-              <!-- Perimeter walls, with the original entrance and wide balcony glazing openings. -->
-              <path class="wall" d="M39 62H122 M199 62H400V512H373 M143 512H39V62"/>
-              <!-- Hall to kitchenette: a real doorway is shown on the plan; it is not an open arch. -->
-              <path class="wall" d="M39 196H89"/>
-              <!-- Bathroom left partition and lower wall. The door gap is in the left partition. -->
-              <path class="wall" d="M219 62V142 M219 196H400"/>
-              <path class="wall-edge" d="M45 68H117 M213 68H393V506H45V68"/>
-              <path class="wall-edge" d="M225 74V136 M225 202H393"/>
-              <!-- Entry door: top edge, left side of the apartment. -->
-              <path d="M199 62V-5" fill="none" stroke="#c5d3ca" stroke-width="4"/>
-              <path class="door furniture" data-object="entranceDoor" tabindex="0" role="button" aria-label="Входная дверь" d="M199 -1A85 85 0 0 0 122 62"/>
-              <path d="M199 -1L199 62" fill="none" stroke="#d7e3da" stroke-width="1.5" opacity=".65"/>
-              <!-- Hall to kitchen doorway, matching the first dashed swing arc in the drawing. -->
-              <path d="M89 196V130" fill="none" stroke="#c7d7cc" stroke-width="3"/>
-              <path class="door furniture" data-object="hallDoor" tabindex="0" role="button" aria-label="Дверь между прихожей и кухней" d="M89 130A66 55 0 0 1 155 196"/>
-              <!-- Bathroom doorway in the left partition, matching the second dashed swing arc. -->
-              <path d="M219 141L164 196" fill="none" stroke="#c7d7cc" stroke-width="3"/>
-              <path class="door furniture" data-object="bathroomDoor" tabindex="0" role="button" aria-label="Дверь ванной" d="M219 141A55 55 0 0 0 164 196"/>
-              <!-- The long lower window/door group opens toward the balcony. -->
-              <path d="M143 512H373" stroke="#172c21" stroke-width="15"/>
-              <rect x="143" y="504" width="230" height="15" class="window-frame" rx="1"/>
-              <rect x="148" y="506" width="106" height="10" class="window-glass"/>
-              <rect x="260" y="506" width="108" height="10" class="window-glass"/>
-              <path d="M257 505V518" stroke="#587365" stroke-width="2"/>
-              <!-- Balcony is the lower projection of the source drawing, not a full-width strip. -->
-              <path d="M124 520H400V608H124Z" fill="url(#outsideGradient)" opacity=".80" stroke="#62776a" stroke-width="2"/>
-              <path d="M124 608H400" stroke="#62776a" stroke-width="6"/>
-              <path d="M124 611H400" stroke="#c3d5ca" stroke-width="1.5"/>
-              <path d="M124 520V608M400 520V608" stroke="#62776a" stroke-width="5"/>
-              <path class="door furniture" data-object="balconyDoor" tabindex="0" role="button" aria-label="Балконная дверь" d="M143 512A70 70 0 0 0 73 582"/>
+              <!-- Apartment shell traced from the supplied source plan. Layout 2 mirrors this entire geometry. -->
+              <rect class="floor" x="39" y="20" width="356" height="523"/>
+              <rect x="39" y="20" width="356" height="523" fill="url(#woodLines)" opacity=".55"/>
+              <!-- Hall, bathroom, kitchenette and living room keep their source-plan proportions. -->
+              <rect x="39" y="20" width="177" height="144" fill="rgba(255,255,255,.025)"/>
+              <rect class="bath-floor" x="216" y="20" width="179" height="144"/>
+              <rect x="216" y="20" width="179" height="144" fill="url(#tileLines)" opacity=".65"/>
+              <rect x="39" y="164" width="183" height="162" fill="url(#tileGradient)" opacity=".22"/>
+              <rect x="39" y="164" width="183" height="162" fill="url(#tileLines)" opacity=".30"/>
+              <!-- Exterior walls and entry opening at the top. -->
+              <path class="wall" d="M39 20H123 M197 20H395V543H296 M122 543H39V20"/>
+              <path class="wall-edge" d="M45 26H117 M203 26H389V537H45V26"/>
+              <!-- The hall-to-kitchen wall has the original door opening at its lower edge. -->
+              <path class="wall" d="M39 164H89"/>
+              <!-- Bathroom left partition with its doorway gap and full lower wall. -->
+              <path class="wall" d="M216 20V105 M216 164H395"/>
+              <path class="wall-edge" d="M222 26V99 M222 170H389"/>
+              <!-- Entry door on the top exterior wall. -->
+              <path d="M197 20V-58" fill="none" stroke="#c5d3ca" stroke-width="4"/>
+              <path class="door furniture" data-object="entranceDoor" tabindex="0" role="button" aria-label="Входная дверь" d="M197 -58A78 78 0 0 0 123 20"/>
+              <path d="M197 -58L197 20" fill="none" stroke="#d7e3da" stroke-width="1.5" opacity=".65"/>
+              <!-- Door from the hall into the kitchenette, at the exact doorway shown on the plan. -->
+              <path d="M152 105V164" fill="none" stroke="#c7d7cc" stroke-width="3"/>
+              <path class="door furniture" data-object="hallDoor" tabindex="0" role="button" aria-label="Дверь между прихожей и кухней" d="M152 105A59 59 0 0 0 93 164"/>
+              <!-- Bathroom door in the left partition. -->
+              <path d="M216 105L157 164" fill="none" stroke="#c7d7cc" stroke-width="3"/>
+              <path class="door furniture" data-object="bathroomDoor" tabindex="0" role="button" aria-label="Дверь ванной" d="M216 105A59 59 0 0 0 157 164"/>
+              <!-- Glazed balcony opening at the bottom wall. -->
+              <path d="M122 543H296" stroke="#172c21" stroke-width="15"/>
+              <rect x="122" y="535" width="174" height="15" class="window-frame" rx="1"/>
+              <rect x="127" y="537" width="81" height="10" class="window-glass"/>
+              <rect x="213" y="537" width="78" height="10" class="window-glass"/>
+              <path d="M210 536V549" stroke="#587365" stroke-width="2"/>
+              <!-- Balcony is the lower-right projection in the original plan. -->
+              <path d="M122 544H395V644H122Z" fill="url(#outsideGradient)" opacity=".80" stroke="#62776a" stroke-width="2"/>
+              <path d="M122 644H395" stroke="#62776a" stroke-width="6"/>
+              <path d="M122 647H395" stroke="#c3d5ca" stroke-width="1.5"/>
+              <path d="M122 544V644M395 544V644" stroke="#62776a" stroke-width="5"/>
+              <path class="door furniture" data-object="balconyDoor" tabindex="0" role="button" aria-label="Балконная дверь" d="M122 543A70 70 0 0 0 52 613"/>
               <!-- Bathroom: bathtub, WC, vanity, washing machine -->
               <g class="furniture" data-object="bathtub" tabindex="0" role="button" aria-label="Ванна">
-                <rect x="342" y="87" width="53" height="108" rx="10" fill="url(#tubGradient)" stroke="#71877b" stroke-width="2.5"/>
-                <rect x="347" y="92" width="43" height="98" rx="9" fill="#e6f0ed" stroke="#9caea6" stroke-width="1.4"/>
-                <path d="M351 102Q368 95 386 102" fill="none" stroke="white" stroke-width="3" opacity=".85"/>
-                <path d="M351 181Q369 188 386 181" fill="none" stroke="#a4b9b1" stroke-width="1.4"/>
-                <circle cx="368" cy="184" r="2.5" fill="#81968d"/>
-                <path d="M368 92v-5q0-5 5-5h6" fill="none" stroke="#87998f" stroke-width="3" stroke-linecap="round"/>
-                <rect x="337" y="82" width="63" height="118" rx="11" class="selection-line"/>
+                <rect x="318" y="35" width="76" height="128" rx="10" fill="url(#tubGradient)" stroke="#71877b" stroke-width="2.5"/>
+                <rect x="324" y="41" width="64" height="116" rx="9" fill="#e6f0ed" stroke="#9caea6" stroke-width="1.4"/>
+                <path d="M329 51Q356 43 383 51" fill="none" stroke="white" stroke-width="3" opacity=".85"/>
+                <path d="M329 147Q356 156 383 147" fill="none" stroke="#a4b9b1" stroke-width="1.4"/>
+                <circle cx="356" cy="153" r="2.5" fill="#81968d"/>
+                <path d="M356 41v-5q0-5 5-5h6" fill="none" stroke="#87998f" stroke-width="3" stroke-linecap="round"/>
+                <rect x="313" y="30" width="86" height="138" rx="11" class="selection-line"/>
               </g>
               <g class="furniture" data-object="toilet" tabindex="0" role="button" aria-label="Унитаз">
-                <rect x="247" y="87" width="39" height="22" rx="4" fill="#f1f5ef" stroke="#8c9d93" stroke-width="2"/>
-                <path d="M253 108Q249 115 251 128Q254 140 267 140Q280 140 283 128Q285 115 279 108Z" fill="#f6f7f2" stroke="#879a90" stroke-width="2"/>
-                <ellipse cx="267" cy="121" rx="8" ry="11" fill="#c6d6cf" stroke="#94a99d" stroke-width="1.4"/>
-                <path d="M255 131Q267 135 279 131" fill="none" stroke="#b0c1b8" stroke-width="1.5"/>
-                <rect x="242" y="82" width="48" height="63" rx="8" class="selection-line"/>
+                <rect x="245" y="43" width="40" height="22" rx="4" fill="#f1f5ef" stroke="#8c9d93" stroke-width="2"/>
+                <path d="M251 64Q247 71 249 84Q252 96 265 96Q278 96 281 84Q283 71 277 64Z" fill="#f6f7f2" stroke="#879a90" stroke-width="2"/>
+                <ellipse cx="265" cy="77" rx="8" ry="11" fill="#c6d6cf" stroke="#94a99d" stroke-width="1.4"/>
+                <path d="M253 87Q265 91 277 87" fill="none" stroke="#b0c1b8" stroke-width="1.5"/>
+                <rect x="240" y="38" width="50" height="63" rx="8" class="selection-line"/>
               </g>
               <g class="furniture" data-object="vanity" tabindex="0" role="button" aria-label="Тумба с раковиной">
-                <rect x="291" y="90" width="43" height="33" rx="5" class="furn-base"/>
-                <rect x="295" y="94" width="35" height="25" rx="6" fill="#e9f1ed" stroke="#8b9f94" stroke-width="1.5"/>
-                <path d="M311 94v-6q0-5 5-5h5" fill="none" stroke="#738a7d" stroke-width="2.2"/>
-                <ellipse cx="312" cy="106" rx="12" ry="7" fill="#c7d7d0" opacity=".8"/>
-                <rect x="286" y="85" width="53" height="43" rx="6" class="selection-line"/>
+                <rect x="288" y="28" width="43" height="34" rx="5" class="furn-base"/>
+                <rect x="292" y="32" width="35" height="26" rx="6" fill="#e9f1ed" stroke="#8b9f94" stroke-width="1.5"/>
+                <path d="M308 32v-6q0-5 5-5h5" fill="none" stroke="#738a7d" stroke-width="2.2"/>
+                <ellipse cx="309" cy="45" rx="12" ry="7" fill="#c7d7d0" opacity=".8"/>
+                <rect x="283" y="23" width="53" height="44" rx="6" class="selection-line"/>
               </g>
               <g class="furniture" data-object="washer" tabindex="0" role="button" aria-label="Стиральная машина">
-                <rect x="246" y="156" width="43" height="31" rx="4" fill="url(#woodGradient)" stroke="#7c8479" stroke-width="2"/>
-                <rect x="250" y="160" width="35" height="23" rx="3" fill="#d5ded8" stroke="#87968d"/>
-                <circle cx="267.5" cy="171" r="7" fill="#758b83" stroke="#e7efeb" stroke-width="2"/>
-                <circle cx="267.5" cy="171" r="4" fill="#a9c3ba"/>
-                <rect x="241" y="151" width="53" height="41" rx="5" class="selection-line"/>
+                <rect x="218" y="25" width="27" height="27" rx="3" fill="url(#woodGradient)" stroke="#7c8479" stroke-width="2"/>
+                <rect x="221" y="28" width="21" height="21" rx="2" fill="#d5ded8" stroke="#87968d"/>
+                <circle cx="231.5" cy="38.5" r="5" fill="#758b83" stroke="#e7efeb" stroke-width="1.5"/>
+                <circle cx="231.5" cy="38.5" r="3" fill="#a9c3ba"/>
+                <rect x="214" y="21" width="35" height="35" rx="5" class="selection-line"/>
               </g>
 
               <!-- Kitchen run: countertop and appliances -->
               <g class="furniture" data-object="kitchen" tabindex="0" role="button" aria-label="Кухонный гарнитур">
-                <rect x="151" y="194" width="54" height="140" rx="3" fill="url(#woodGradient)" stroke="#6e705f" stroke-width="2"/>
-                <rect x="155" y="198" width="46" height="132" rx="2" fill="url(#counterGradient)" stroke="#849186" stroke-width="1"/>
-                <path d="M156 242H222M156 280H222M156 318H222" class="detail-line"/>
-                <path d="M159 202H219" class="bright-line"/>
-                <path d="M164 220H215M164 260H215M164 298H215" class="detail-line" opacity=".8"/>
-                <rect x="146" y="189" width="64" height="151" rx="6" class="selection-line"/>
+                <rect x="150" y="164" width="48" height="162" rx="3" fill="url(#woodGradient)" stroke="#6e705f" stroke-width="2"/>
+                <rect x="154" y="168" width="40" height="154" rx="2" fill="url(#counterGradient)" stroke="#849186" stroke-width="1"/>
+                <path d="M155 214H193M155 268H193" class="detail-line"/>
+                <path d="M158 172H190" class="bright-line"/>
+                <path d="M160 238H190M160 288H190" class="detail-line" opacity=".8"/>
+                <rect x="145" y="159" width="58" height="172" rx="6" class="selection-line"/>
               </g>
               <g class="furniture" data-object="kitchenSink" tabindex="0" role="button" aria-label="Кухонная мойка">
-                <rect x="157" y="201" width="48" height="50" rx="6" fill="#bac9c1" stroke="#64786d" stroke-width="2"/>
-                <rect x="162" y="206" width="38" height="40" rx="5" fill="#dae4df" stroke="#97aaa0"/>
-                <path d="M180 206v-7q0-6 7-6h7" fill="none" stroke="#62786a" stroke-width="2.4"/>
-                <circle cx="193" cy="239" r="2" fill="#7b9185"/>
-                <rect x="152" y="196" width="58" height="60" rx="6" class="selection-line"/>
+                <rect x="157" y="168" width="48" height="50" rx="6" fill="#bac9c1" stroke="#64786d" stroke-width="2"/>
+                <rect x="162" y="173" width="38" height="40" rx="5" fill="#dae4df" stroke="#97aaa0"/>
+                <path d="M180 173v-7q0-6 7-6h7" fill="none" stroke="#62786a" stroke-width="2.4"/>
+                <circle cx="193" cy="206" r="2" fill="#7b9185"/>
+                <rect x="152" y="163" width="58" height="60" rx="6" class="selection-line"/>
               </g>
               <g class="furniture" data-object="cooktop" tabindex="0" role="button" aria-label="Варочная панель">
-                <rect x="157" y="266" width="48" height="57" rx="3" fill="#242e29" stroke="#78867d" stroke-width="1.8"/>
-                <circle cx="170" cy="282" r="7" fill="none" stroke="#d5ddd7" stroke-width="1.5"/><circle cx="192" cy="282" r="7" fill="none" stroke="#d5ddd7" stroke-width="1.5"/>
-                <circle cx="170" cy="307" r="7" fill="none" stroke="#d5ddd7" stroke-width="1.5"/><circle cx="192" cy="307" r="7" fill="none" stroke="#d5ddd7" stroke-width="1.5"/>
-                <rect x="152" y="261" width="58" height="67" rx="5" class="selection-line"/>
+                <rect x="157" y="232" width="48" height="80" rx="3" fill="#242e29" stroke="#78867d" stroke-width="1.8"/>
+                <circle cx="170" cy="252" r="7" fill="none" stroke="#d5ddd7" stroke-width="1.5"/><circle cx="192" cy="252" r="7" fill="none" stroke="#d5ddd7" stroke-width="1.5"/>
+                <circle cx="170" cy="290" r="7" fill="none" stroke="#d5ddd7" stroke-width="1.5"/><circle cx="192" cy="290" r="7" fill="none" stroke="#d5ddd7" stroke-width="1.5"/>
+                <rect x="152" y="227" width="58" height="90" rx="5" class="selection-line"/>
               </g>
               <g class="furniture" data-object="rangeHood" tabindex="0" role="button" aria-label="Кухонная вытяжка">
-                <path d="M157 295H205" stroke="#77857c" stroke-width="2.4" stroke-linecap="round"/>
-                <rect x="152" y="290" width="58" height="10" rx="2" class="selection-line"/>
+                <path d="M198 230H231" stroke="#77857c" stroke-width="2.4" stroke-linecap="round"/>
+                <rect x="194" y="224" width="40" height="12" rx="2" class="selection-line"/>
               </g>
               <g class="furniture" data-object="fridge" tabindex="0" role="button" aria-label="Холодильник">
-                <rect x="207" y="236" width="34" height="53" rx="4" fill="url(#woodGradient)" stroke="#6e7c70" stroke-width="2"/>
-                <rect x="211" y="240" width="26" height="45" rx="2" fill="#c8d4cd" stroke="#85958b"/>
-                <path d="M211 262H237" stroke="#7f9286" stroke-width="1.5"/>
-                <path d="M233 243V258M233 266V281" stroke="#61786a" stroke-width="2" stroke-linecap="round"/>
-                <rect x="202" y="231" width="44" height="63" rx="6" class="selection-line"/>
+                <rect x="202" y="216" width="36" height="106" rx="4" fill="url(#woodGradient)" stroke="#6e7c70" stroke-width="2"/>
+                <rect x="206" y="220" width="28" height="98" rx="2" fill="#c8d4cd" stroke="#85958b"/>
+                <path d="M206 266H234" stroke="#7f9286" stroke-width="1.5"/>
+                <path d="M230 225V255M230 282V313" stroke="#61786a" stroke-width="2" stroke-linecap="round"/>
+                <rect x="197" y="211" width="46" height="116" rx="6" class="selection-line"/>
               </g>
 
               <!-- Living room rug and sofa -->
@@ -490,16 +490,21 @@
                 <rect x="221" y="245" width="109" height="34" rx="5" class="selection-line"/>
               </g>
               <g class="furniture" data-object="diningTable" tabindex="0" role="button" aria-label="Кухонный стол">
-                <rect x="237" y="199" width="61" height="32" rx="5" fill="url(#woodGradient)" stroke="#625e51" stroke-width="2"/>
-                <rect x="241" y="203" width="53" height="24" rx="4" fill="var(--cabinet)" stroke="rgba(255,255,255,.3)"/>
-                <path d="M246 206H289" class="bright-line" opacity=".35"/>
-                <path d="M242 228V235M293 228V235" stroke="#5d6259" stroke-width="3"/>
-                <rect x="232" y="194" width="71" height="46" rx="7" class="selection-line"/>
+                <rect x="238" y="164" width="60" height="35" rx="5" fill="url(#woodGradient)" stroke="#625e51" stroke-width="2"/>
+                <rect x="242" y="168" width="52" height="27" rx="4" fill="var(--cabinet)" stroke="rgba(255,255,255,.3)"/>
+                <path d="M247 171H289" class="bright-line" opacity=".35"/>
+                <path d="M243 196V203M293 196V203" stroke="#5d6259" stroke-width="3"/>
+                <rect x="233" y="159" width="70" height="48" rx="7" class="selection-line"/>
               </g>
               <g class="furniture" data-object="diningChair" tabindex="0" role="button" aria-label="Обеденный стул">
-                <rect x="83" y="326" width="51" height="23" rx="7" fill="var(--sofa)" stroke="#4c5d51" stroke-width="2"/>
-                <path d="M89 329V344M128 329V344" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/>
-                <rect x="78" y="322" width="61" height="31" rx="9" class="selection-line"/>
+                <rect x="241" y="204" width="20" height="20" rx="5" fill="var(--sofa)" stroke="#4c5d51" stroke-width="2"/>
+                <path d="M245 207V221M257 207V221" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/>
+                <rect x="237" y="200" width="28" height="28" rx="6" class="selection-line"/>
+              </g>
+              <g class="furniture" data-object="diningChair" tabindex="0" role="button" aria-label="Второй кухонный стул">
+                <rect x="274" y="204" width="20" height="20" rx="5" fill="var(--sofa)" stroke="#4c5d51" stroke-width="2"/>
+                <path d="M278 207V221M290 207V221" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/>
+                <rect x="270" y="200" width="28" height="28" rx="6" class="selection-line"/>
               </g>
               <g class="furniture" data-object="plant" tabindex="0" role="button" aria-label="Комнатное растение">
                 <path d="M365 448h23l-3 27h-17z" fill="var(--cabinet)" stroke="#635f51" stroke-width="2"/>
@@ -523,13 +528,13 @@
             </g>
             <!-- Labels are outside the mirrored group so text remains readable in both layouts -->
             <g id="roomLabels">
-              <text class="label" x="80" y="80">ПРИХОЖАЯ</text><text class="area-label" x="80" y="96">3,83 м²</text>
-              <text class="label" x="290" y="80">ВАННАЯ</text><text class="area-label" x="290" y="96">3,99 м²</text>
-              <text class="label" x="73" y="205">КУХНЯ-НИША</text><text class="area-label" x="73" y="219">4,47 м²</text>
-              <text class="label" x="228" y="327" text-anchor="middle">ЖИЛАЯ КОМНАТА</text><text class="area-label" x="228" y="341" text-anchor="middle">14,02 м²</text>
-              <text class="label" x="240" y="644" text-anchor="middle">БАЛКОН · 4,14 м²</text>
+              <text class="label" x="78" y="90">ПРИХОЖАЯ</text><text class="area-label" x="78" y="106">3,83 м²</text>
+              <text class="label" x="306" y="90">ВАННАЯ</text><text class="area-label" x="306" y="106">3,99 м²</text>
+              <text class="label" x="74" y="240">КУХНЯ-НИША</text><text class="area-label" x="74" y="256">4,47 м²</text>
+              <text class="label" x="222" y="414" text-anchor="middle">ЖИЛАЯ КОМНАТА</text><text class="area-label" x="222" y="430" text-anchor="middle">14,02 м²</text>
+              <text class="label" x="258" y="631" text-anchor="middle">БАЛКОН · 4,14 м²</text>
             </g>
-            <rect id="lightOverlay" x="39" y="62" width="361" height="450"/>
+            <rect id="lightOverlay" x="39" y="20" width="356" height="523"/>
           </svg>
           <div class="three-root" id="threeRoot" hidden>
             <div class="scene-actions"><button class="scene-action-btn" type="button" id="sceneExitBtn" aria-label="Выйти из 3D и вернуться к плану">← К плану</button><button class="scene-action-btn" type="button" id="sceneResetBtn" aria-label="Сбросить положение камеры">↻ Вид</button></div>
@@ -767,20 +772,19 @@
           {sofa:[.72,1.82],tv:[.72,-.14],coffee:[.72,.88],rug:[.72,1.24]}
         ];
         const p=layouts[(Math.max(1,Number(style.id)||1)-1)%20];
-        const sx=4.1/361,sz=6.24/450;
+        const sx=4.1/356,sz=6.24/523;
         const move=(key,point,baseX,baseY)=>{
           const dx=(point[0]-baseX)/sx,dy=(point[1]-baseY)/sz;
           svg.querySelector('[data-object="'+key+'"]')?.setAttribute('transform',`translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
         };
         // These anchors are the actual furniture centres in the plan SVG.
-        move('sofa',p.sofa,.562,1.567);
-        move('tvConsole',p.tv,.631,-.378);
-        move('coffeeTable',p.coffee,.574,.455);
-        move('rug',p.rug,.551,1.120);
+        move('sofa',p.sofa,.599,1.426);
+        move('tvConsole',p.tv,.674,-.233);
+        move('coffeeTable',p.coffee,.611,.471);
+        move('rug',p.rug,.588,1.044);
         // Compact kitchen table with two seats stays in the open side of the kitchenette.
-        svg.querySelector('[data-object="diningTable"]')?.setAttribute('transform','translate(199 -38) scale(.65 .65)');
-        svg.querySelector('[data-object="diningChair"][data-chair-index="1"]')?.setAttribute('transform','translate(197 11) scale(.72 .72)');
-        svg.querySelector('[data-object="diningChair"][data-chair-index="2"]')?.setAttribute('transform','translate(241 11) scale(.72 .72)');
+        svg.querySelector('[data-object="diningTable"]')?.removeAttribute('transform');
+        svg.querySelectorAll('[data-object="diningChair"]').forEach(node=>node.removeAttribute('transform'));
       }
       function mirrorX(x){return state.layout===1?x:440-x;}
       function updateLayout(){
@@ -788,8 +792,8 @@
         // Room names remain upright while following the mirrored room positions.
         const labels = roomLabels.querySelectorAll('text');
         const positions = [
-          [85,112,'ПРИХОЖАЯ'],[85,128,'3,83 м²'],[308,112,'ВАННАЯ'],[308,128,'3,99 м²'],
-          [80,252,'КУХНЯ-НИША'],[80,268,'4,47 м²'],[223,376,'ЖИЛАЯ КОМНАТА'],[223,392,'14,02 м²'],[260,574,'БАЛКОН · 4,14 м²']
+          [78,90,'ПРИХОЖАЯ'],[78,106,'3,83 м²'],[306,90,'ВАННАЯ'],[306,106,'3,99 м²'],
+          [74,240,'КУХНЯ-НИША'],[74,256,'4,47 м²'],[222,414,'ЖИЛАЯ КОМНАТА'],[222,430,'14,02 м²'],[258,631,'БАЛКОН · 4,14 м²']
         ];
         labels.forEach((el,i)=>{
           el.setAttribute('x',mirrorX(positions[i][0]));
