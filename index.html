@@ -462,8 +462,8 @@
                 <rect x="165" y="276" width="53" height="59" rx="5" class="selection-line"/>
               </g>
               <g class="furniture" data-object="rangeHood" tabindex="0" role="button" aria-label="Кухонная вытяжка">
-                <path d="M178 275H205" stroke="#77857c" stroke-width="2.4" stroke-linecap="round"/>
-                <rect x="174" y="271" width="35" height="9" rx="2" class="selection-line"/>
+                <path d="M178 305H205" stroke="#77857c" stroke-width="2.4" stroke-linecap="round"/>
+                <rect x="174" y="300" width="35" height="10" rx="2" class="selection-line"/>
               </g>
               <g class="furniture" data-object="fridge" tabindex="0" role="button" aria-label="Холодильник">
                 <rect x="239" y="255" width="54" height="91" rx="4" fill="url(#woodGradient)" stroke="#6e7c70" stroke-width="2"/>
@@ -682,7 +682,7 @@
         toilet:{name:'Унитаз',category:'Ванная · сантехника',w:'40 см',d:'62 см',h:'80 см',clearance:'60 см перед чашей',material:'Санфарфор, подвесной или компакт',description:'Компактная модель с плавной геометрией. Для монтажа подвесной версии потребуется инсталляция и проверка глубины стены.',icon:'toilet'},
         vanity:{name:'Тумба с раковиной',category:'Ванная · мебель',w:'60 см',d:'45 см',h:'85 см',clearance:'60 см перед тумбой',material:'Влагостойкий МДФ, керамика',description:'Подвесная или напольная тумба с раковиной. Внутренние ящики рассчитаны на хранение бытовых принадлежностей.',icon:'sink'},
         washer:{name:'Стиральная машина',category:'Ванная · техника',w:'60 см',d:'48 см',h:'84 см',clearance:'Для открытия люка — 60 см',material:'Нержавеющий барабан, эмалированный корпус',description:'Узкая стиральная машина глубиной около 48 см с учётом лицевой панели. Точные размеры выбранной модели нужно проверить вместе с выступом люка и шлангов.',icon:'washer'},
-        kitchen:{name:'Кухонный гарнитур',category:'Кухня-ниша · мебель',w:'135 см',d:'61 см',h:'90 см',clearance:'90–100 см перед фасадами',material:'МДФ / ЛДСП, столешница 38 мм',description:'Компактный линейный гарнитур с рабочей поверхностью, местами хранения и встроенной техникой. Состав модулей можно адаптировать под выводы коммуникаций.',icon:'kitchen'},
+        kitchen:{name:'Кухонный гарнитур',category:'Кухня-ниша · мебель',w:'172 см',d:'61 см',h:'90 см',clearance:'90–100 см перед фасадами',material:'МДФ / ЛДСП, столешница 38 мм',description:'Компактный линейный гарнитур с рабочей поверхностью, местами хранения и встроенной техникой. Состав модулей можно адаптировать под выводы коммуникаций.',icon:'kitchen'},
         kitchenSink:{name:'Мойка кухонная',category:'Кухня-ниша · сантехника',w:'50 см',d:'40 см',h:'20 см',clearance:'Рабочая зона от 40 см рядом',material:'Нержавеющая сталь или композит',description:'Одна чаша с компактным смесителем. Положение привязано к существующей зоне кухонной мойки на плане.',icon:'sink'},
         cooktop:{name:'Варочная панель',category:'Кухня-ниша · техника',w:'60 см',d:'52 см',h:'5 см',clearance:'Не менее 30 см до боковой стены',material:'Закалённое стекло / стеклокерамика',description:'Двух- или четырёхконфорочная панель подбирается по фактической ширине модуля и доступной электрической мощности.',icon:'cooktop'},
         rangeHood:{name:'Кухонная вытяжка',category:'Кухня-ниша · техника',w:'60 см',d:'35 см',h:'20 см',clearance:'Высоту монтажа сверить с паспортом вытяжки и варочной панели',material:'Матовый металл, алюминиевый фильтр',description:'Компактная вытяжка расположена непосредственно над варочной панелью по исходной схеме кухни. Высоту монтажа и диаметр воздуховода необходимо сверить с выбранной моделью.',icon:'rangeHood'},
@@ -795,9 +795,9 @@
         move('coffeeTable',p.coffee,.574,.455);
         move('rug',p.rug,.551,1.120);
         // Compact kitchen table with two seats stays in the open side of the kitchenette.
-        svg.querySelector('[data-object="diningTable"]')?.setAttribute('transform','translate(15 -48) scale(.82 .82)');
-        svg.querySelector('[data-object="diningChair"][data-chair-index="1"]')?.setAttribute('transform','translate(15 -105)');
-        svg.querySelector('[data-object="diningChair"][data-chair-index="2"]')?.setAttribute('transform','translate(15 -45)');
+        svg.querySelector('[data-object="diningTable"]')?.setAttribute('transform','translate(22.5 -55) scale(.82 .82)');
+        svg.querySelector('[data-object="diningChair"][data-chair-index="1"]')?.setAttribute('transform','translate(4 -119)');
+        svg.querySelector('[data-object="diningChair"][data-chair-index="2"]')?.setAttribute('transform','translate(4 -38)');
       }
       function mirrorX(x){return state.layout===1?x:440-x;}
       function updateLayout(){
