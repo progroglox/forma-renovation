@@ -89,7 +89,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
   }
   function makeKitchen(parent,finish){
     // Worktop is on the inner/right side of the left-hand kitchenette, as drawn.
-    const g=selectableGroup(parent,'kitchen',-.34,-.34),base=mat(finish,.4),steel=mat(0x89928d,.24,.82),dark=mat(0x303a36,.22,.38);
+    const g=selectableGroup(parent,'kitchen',-.47,-.34),base=mat(finish,.4),steel=mat(0x89928d,.24,.82),dark=mat(0x303a36,.22,.38);
     g.rotation.y=Math.PI/2;
     box(g,1.88,.86,.61,base,[0,.43,0]);box(g,1.92,.065,.66,mat(0xddd8cd,.25),[0,.89,0]);
     for(let i=0;i<4;i++){
@@ -118,14 +118,14 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/exam
     box(hobGroup,.60,.035,.52,mat(0x202522,.12,.48),[-.57,.968,0]);
     for(const x of [-.70,-.44])for(const z of [-.13,.12])cylinder(hobGroup,.09,.007,mat(0x454a48,.16,.38),[x,.99,z],[0,0,0],40);
     // Hood sits immediately above the hob, following the same vertical line.
-    const hood=selectableGroup(parent,'rangeHood',-.34,.22);hood.rotation.y=Math.PI/2;
+    const hood=selectableGroup(parent,'rangeHood',-.47,.22);hood.rotation.y=Math.PI/2;
     const hoodMetal=mat(0xaeb8b3,.25,.72),hoodDark=mat(0x3b4540,.24,.42);
     box(hood,.58,.105,.34,hoodMetal,[0,1.48,.12]);
     box(hood,.52,.014,.28,hoodDark,[0,1.421,.12],{castShadow:false});
     for(let i=0;i<9;i++)box(hood,.012,.008,.20,mat(0x707b75,.32,.45),[-.23+i*.058,1.413,.12],{castShadow:false});
     box(hood,.18,.12,.12,hoodMetal,[0,1.60,-.04]);
     // Fridge/tall cold-storage column stands at the lower end of the kitchenette.
-    const fridge=selectableGroup(parent,'fridge',.18,-.34),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
+    const fridge=selectableGroup(parent,'fridge',.05,-.34),white=mat(0xe4e7e4,.31,.12),inner=mat(0xf7f7f1,.48),glass=mat(0xc9d8d3,.14,.22,{transparent:true,opacity:.58}),bin=mat(0xdce5df,.28,.12,{transparent:true,opacity:.88});
     fridge.rotation.y=Math.PI/2;
     box(fridge,.56,1.82,.045,white,[0,.94,-.305]);
     box(fridge,.045,1.82,.42,white,[-.28,.94,0]);box(fridge,.045,1.82,.42,white,[.28,.94,0]);
